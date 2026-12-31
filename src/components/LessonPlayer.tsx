@@ -944,7 +944,7 @@ export function LessonPlayer({
                       onClick={() => {
                         if (flippedMemoryIds.includes(card.cardId)) return;
                         if (card.kind === 'en') {
-                          void speakEnglish(card.label, state.profile.preferredTeacher, false).catch(() => undefined);
+                          void speakEnglish(card.label, state.profile.preferredTeacher, true).catch(() => undefined);
                         }
                         const nextFlipped = [...flippedMemoryIds, card.cardId];
                         setFlippedMemoryIds(nextFlipped);

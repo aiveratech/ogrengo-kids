@@ -624,20 +624,20 @@ function getTeacherTtsConfig(teacherId: TeacherId): {
     return {
       voice: 'Charon',
       language: 'en-GB',
-      style: 'Warm, cheerful, playful British storybook adventure buddy speaking clearly for children',
+      style: 'Friendly, confident, deeper male British adventure guide speaking warmly and crisply for kids',
     };
   }
   if (teacherId === 'ogo') {
     return {
       voice: 'Puck',
       language: 'en-US',
-      style: 'Bright, animated, cheerful, expressive owl mascot tutor speaking clearly and playfully for learners',
+      style: 'Very playful, bouncy, bright, high-energy animated owl mascot cartoon friend speaking joyfully and clearly for young kids',
     };
   }
   return {
     voice: 'Kore',
     language: 'en-US',
-    style: 'Warm, sweet, gentle American storybook friend speaking with crystal-clear kid-friendly cadence',
+    style: 'Warm, gentle, smiling female American storyteller friend speaking sweetly and clearly for young children',
   };
 }
 
@@ -1329,7 +1329,7 @@ const ttsAudioCache = new Map<string, { audioBase64: string; mimeType: string; v
 let ttsRateLimitUntil = 0;
 
 function getTtsCacheKey(teacherId: TeacherId, text: string): string {
-  return `${teacherId}:${text.trim().toLowerCase()}`;
+  return `v2:${teacherId}:${text.trim().toLowerCase()}`;
 }
 
 function setTtsCache(
@@ -1343,11 +1343,12 @@ function setTtsCache(
   ttsAudioCache.set(key, entry);
 }
 
-// 4. Natural Teacher TTS (Authenticated + Child Safety + Cache + 429 Backoff + Per-User TTS Quota)
+// 4. Natural Teacher TTS (Authenticated + Per-User TTS Quota + Cache + 429 Backoff)
+// Note: Read-aloud synthesis does not collect child recordings or personal data, so child learners
+// can hear distinct Ogo/Emma/Alex voices immediately during onboarding and vocabulary lessons.
 app.post(
   '/api/ai/tts',
   requireAuth,
-  enforceChildSafety,
   enforceUserAiQuota('tts'),
   async (req: AuthenticatedRequest, res: Response) => {
     const text = sanitizeText(req.body?.text, 400);

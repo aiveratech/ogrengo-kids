@@ -84,7 +84,7 @@ function loadBrowserVoices(): Promise<SpeechSynthesisVoice[]> {
       resolve(window.speechSynthesis.getVoices());
     };
     window.speechSynthesis.addEventListener('voiceschanged', done, { once: true });
-    window.setTimeout(done, 250);
+    window.setTimeout(done, 400);
   });
 }
 
@@ -101,8 +101,12 @@ function pickDistinctVoice(
     return 0;
   };
 
-  const pickBest = (patterns: RegExp[], exclude?: SpeechSynthesisVoice | null) => {
-    const candidates = enVoices.filter((v) => !exclude || v.voiceURI !== exclude.voiceURI);
+  const pickBest = (
+    patterns: RegExp[],
+    excludeVoices: Array<SpeechSynthesisVoice | null | undefined> = []
+  ) => {
+    const excluded = new Set(excludeVoices.filter(Boolean).map((v) => v!.voiceURI));
+    const candidates = enVoices.filter((v) => !excluded.has(v.voiceURI));
     let best: SpeechSynthesisVoice | null = null;
     let bestScore = 0;
     for (const v of candidates) {
@@ -132,36 +136,37 @@ function pickDistinctVoice(
       /en[-_ ]us/i,
       /(female|woman|kate|serena|susan|heather|libby|sonia)/i,
     ],
-    alexVoice
+    [alexVoice]
   );
 
-  // Try to assign a third distinct voice for Ogo (bright/friendly mascot voice).
+  // Exclude BOTH Alex and Emma so Ogo gets a genuine third voice whenever available.
   const ogoVoice =
     pickBest(
       [
         /en[-_ ](au|ie|nz|ca)/i,
-        /moira|tessa|karen|fiona|junior|reed|eddy|shelley|sandy|flo|rocko|grandpa|grandma/i,
+        /moira|tessa|fiona|junior|reed|eddy|shelley|sandy|flo|rocko|grandpa|grandma/i,
         /en[-_ ]gb.*female|google uk english female/i,
         /en[-_ ]us/i,
       ],
-      emmaVoice || alexVoice
+      [alexVoice, emmaVoice]
     ) ||
     enVoices.find(
       (v) => v.voiceURI !== alexVoice?.voiceURI && v.voiceURI !== emmaVoice?.voiceURI
     ) ||
+    emmaVoice ||
     enVoices[0] ||
     null;
 
   if (teacherId === 'alex') {
     const v = alexVoice || enVoices[0] || null;
-    return { voice: v, lang: v?.lang || 'en-GB', rate: 1.0, pitch: 0.8 };
+    return { voice: v, lang: v?.lang || 'en-GB', rate: 1.02, pitch: 0.74 };
   }
   if (teacherId === 'ogo') {
     const v = ogoVoice;
-    return { voice: v, lang: v?.lang || 'en-US', rate: 0.86, pitch: 1.24 };
+    return { voice: v, lang: v?.lang || 'en-US', rate: 0.88, pitch: 1.42 };
   }
   const v = emmaVoice || enVoices[0] || null;
-  return { voice: v, lang: v?.lang || 'en-US', rate: 0.98, pitch: 1.06 };
+  return { voice: v, lang: v?.lang || 'en-US', rate: 0.96, pitch: 1.08 };
 }
 
 const CLIENT_TTS_CACHE_MAX = 80;
@@ -218,22 +223,6 @@ export async function speakEnglish(
 ): Promise<'native' | 'gemini' | 'browser' | 'none'> {
   stopAllSpeech();
 
-  // Android's system TTS works offline and avoids WebView speechSynthesis failures.
-  if (Capacitor.getPlatform() === 'android') {
-    try {
-      const lang = teacherId === 'alex' ? 'en-GB' : 'en-US';
-      const rate = teacherId === 'ogo' ? 0.86 : teacherId === 'alex' ? 0.98 : 0.94;
-      const pitch = teacherId === 'ogo' ? 1.2 : teacherId === 'alex' ? 0.88 : 1.06;
-      notifySpeaking(true);
-      await NativeTTS.speak({ text, lang, rate, pitch });
-      notifySpeaking(false);
-      return 'native';
-    } catch {
-      notifySpeaking(false);
-      // Fall through to the existing online/browser providers if no voice is installed.
-    }
-  }
-
   const cacheKey = `${teacherId}:${text.trim().toLowerCase()}`;
   const cached = clientTtsCache.get(cacheKey);
   if (preferAiVoice && cached) {
@@ -243,6 +232,8 @@ export async function speakEnglish(
     if (played) return 'gemini';
   }
 
+  // Try Gemini TTS first on both Web and Android so Ogo (Puck), Emma (Kore), and Alex (Charon)
+  // always speak with three genuinely distinct studio character voices when online.
   if (preferAiVoice && Date.now() >= aiTtsCooldownUntil) {
     try {
       const result = await requestTeacherTts(text, teacherId);
@@ -257,7 +248,7 @@ export async function speakEnglish(
         if (played) return 'gemini';
       }
       if (result.fallbackToBrowser) {
-        const waitSec = result.retryAfterSeconds && result.retryAfterSeconds > 0 ? result.retryAfterSeconds : 60;
+        const waitSec = result.retryAfterSeconds && result.retryAfterSeconds > 0 ? result.retryAfterSeconds : 30;
         aiTtsCooldownUntil = Date.now() + waitSec * 1000;
       }
     } catch (err) {
@@ -265,7 +256,23 @@ export async function speakEnglish(
       if (status === 429) {
         aiTtsCooldownUntil = Date.now() + 60_000;
       }
-      // Gracefully fall back to distinct browser speech synthesis voices.
+      // Fall back to offline Android/browser voices with sharply separated pitch, rate, and locale.
+    }
+  }
+
+  // Offline / fallback Android system TTS with clearly separated character pitch, rate, and accent.
+  if (Capacitor.getPlatform() === 'android') {
+    try {
+      const lang = teacherId === 'alex' ? 'en-GB' : 'en-US';
+      const rate = teacherId === 'ogo' ? 0.90 : teacherId === 'alex' ? 1.00 : 0.96;
+      const pitch = teacherId === 'ogo' ? 1.45 : teacherId === 'alex' ? 0.72 : 1.12;
+      notifySpeaking(true);
+      await NativeTTS.speak({ text, lang, rate, pitch });
+      notifySpeaking(false);
+      return 'native';
+    } catch {
+      notifySpeaking(false);
+      // Fall through to browser speechSynthesis if NativeTTS fails.
     }
   }
 

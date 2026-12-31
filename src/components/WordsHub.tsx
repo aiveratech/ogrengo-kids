@@ -172,7 +172,7 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                void speakEnglish(activeCard.vocab.term, state.profile.preferredTeacher, false).catch(() => undefined);
+                void speakEnglish(activeCard.vocab.term, state.profile.preferredTeacher, true).catch(() => undefined);
               }}
               className="min-h-[38px] px-4 rounded-xl bg-white border border-[#DCE6F5] text-xs font-semibold text-[#287CF5] inline-flex items-center gap-1.5 cursor-pointer"
             >
@@ -265,7 +265,7 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
                 )}
                 <button
                   onClick={() => {
-                    void speakEnglish(vocab.term, state.profile.preferredTeacher, false).catch(() => undefined);
+                    void speakEnglish(vocab.term, state.profile.preferredTeacher, true).catch(() => undefined);
                   }}
                   className="min-w-[40px] min-h-[40px] rounded-xl bg-[#EAF2FD] flex items-center justify-center text-[#287CF5] hover:bg-[#D5E6FB] cursor-pointer shrink-0"
                   aria-label={`Listen to ${vocab.term}`}

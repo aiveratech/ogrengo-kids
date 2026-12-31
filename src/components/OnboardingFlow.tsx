@@ -561,7 +561,7 @@ export function OnboardingFlow({
                         onClick={(e) => {
                           e.stopPropagation();
                           setTeacher(id);
-                          void speakEnglish(t.greetingEn, id, false);
+                          void speakEnglish(t.greetingEn, id, true);
                         }}
                         className="min-h-[34px] px-3 rounded-xl bg-[#EAF2FD] hover:bg-[#D5E6FB] text-[#0D2B6B] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                       >
