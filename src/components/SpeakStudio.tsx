@@ -471,7 +471,7 @@ export function SpeakStudio({
                       <ResilientImage
                         src={scTeacher.avatar}
                         alt={scTeacher.name}
-                        className="w-12 h-12 rounded-xl object-cover bg-[#F4F8FD] shrink-0"
+                        className="w-12 h-12 rounded-xl object-cover object-top bg-[#FFFDF7] shrink-0"
                       />
                     )}
                     <div>
@@ -829,7 +829,7 @@ export function SpeakStudio({
                             alt={t.name}
                           />
                         ) : (
-                          <ResilientImage src={t.avatar} alt={t.name} className="w-10 h-10 rounded-xl object-cover bg-[#F4F8FD]" />
+                          <ResilientImage src={t.avatar} alt={t.name} className="w-10 h-10 rounded-xl object-cover object-top bg-[#FFFDF7]" />
                         )}
                         <span className="font-display font-bold text-[11px] text-[#0D2B6B]">{t.name}</span>
                         <span className="text-[9px] font-medium text-[#52678E] text-center leading-tight">

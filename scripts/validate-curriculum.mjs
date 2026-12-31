@@ -20,7 +20,12 @@ const targetKey = (target) => {
 };
 
 const lexiconSource = await readFile(join(process.cwd(), 'src', 'data', 'preA1Lexicon.ts'), 'utf8');
-const illustrationSource = await readFile(join(process.cwd(), 'src', 'components', 'WordIllustration.tsx'), 'utf8');
+const wordVisualsDir = join(process.cwd(), 'src', 'components', 'wordVisuals');
+const wordVisualFiles = (await readdir(wordVisualsDir)).filter((name) => name.endsWith('.tsx')).sort();
+const illustrationSources = [
+  await readFile(join(process.cwd(), 'src', 'components', 'WordIllustration.tsx'), 'utf8'),
+  ...(await Promise.all(wordVisualFiles.map((name) => readFile(join(wordVisualsDir, name), 'utf8')))),
+].join('\n');
 
 const lexiconMatch = lexiconSource.match(/export const PRE_A1_WORD_LEXICON:[\s\S]*?= \{([\s\S]*?)\n\};/);
 if (!lexiconMatch) throw new Error('PRE_A1_WORD_LEXICON mapping was not found in src/data/preA1Lexicon.ts.');
@@ -37,10 +42,19 @@ if (animalAssetMatch) {
     illustratedWords.add((match[1] ?? match[2]).trim().toLowerCase());
   }
 }
-for (const match of illustrationSource.matchAll(/\b(?:word|normalized) === '([^']+)'/g)) {
+for (const match of illustrationSources.matchAll(/\b(?:word|normalized) === '([^']+)'/g)) {
   illustratedWords.add(match[1].trim().toLowerCase());
 }
-for (const match of illustrationSource.matchAll(/\[([^\]]+)\]\.includes\((?:word|normalized)\)/g)) {
+for (const match of illustrationSources.matchAll(/\bcase '([^']+)':/g)) {
+  illustratedWords.add(match[1].trim().toLowerCase());
+}
+for (const match of illustrationSources.matchAll(/(?:ILLUSTRATED_WORD_SLUGS|NUMBER_MAP|SHAPE_COLORS)[\s\S]*?(?:\];|\};)/g)) {
+  for (const word of match[0].matchAll(/'([^']+)'|([a-z]+)\s*:/g)) {
+    const val = (word[1] ?? word[2] ?? '').trim().toLowerCase();
+    if (val) illustratedWords.add(val);
+  }
+}
+for (const match of illustrationSources.matchAll(/\[([^\]]+)\]\.includes\((?:word|normalized)\)/g)) {
   for (const word of match[1].matchAll(/'([^']+)'/g)) {
     illustratedWords.add(word[1].trim().toLowerCase());
   }

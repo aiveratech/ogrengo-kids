@@ -318,7 +318,7 @@ export function HomeDashboard({
                       <ResilientImage
                         src={teacher.avatar}
                         alt={teacher.name}
-                        className="w-12 h-12 rounded-xl object-cover bg-[#F4F8FD] shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        className="w-12 h-12 rounded-xl object-cover object-top bg-[#FFFDF7] shrink-0 transition-transform duration-200 group-hover:scale-105"
                         fallbackLabel={teacher.name}
                       />
                     )}

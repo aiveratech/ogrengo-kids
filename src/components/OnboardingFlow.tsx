@@ -236,9 +236,9 @@ export function OnboardingFlow({
     ];
 
     const teacherSubtitles: Record<TeacherId, { tr: string; en: string }> = {
-      ogo: { tr: 'Eğlenceli · Motive Edici', en: 'Playful · Encouraging' },
-      emma: { tr: 'Akıcı · Doğal · Samimi', en: 'Fluent · Natural · Warm' },
-      alex: { tr: 'Pratik · Güncel · Etkileşimli', en: 'Practical · Crisp · Interactive' },
+      ogo: { tr: 'Oyun Arkadaşı · Neşeli', en: 'Playful Buddy · Encouraging' },
+      emma: { tr: 'Hikâye Dostu · Sıcak & Tatlı', en: 'Storyteller · Warm & Gentle' },
+      alex: { tr: 'Macera Kaşifi · Enerjik', en: 'Adventure Guide · Lively' },
     };
 
     return (
@@ -534,7 +534,7 @@ export function OnboardingFlow({
                           <ResilientImage
                             src={t.avatar}
                             alt={t.name}
-                            className="w-24 h-24 rounded-2xl object-cover shadow-sm"
+                            className="w-24 h-24 rounded-2xl object-cover object-top shadow-sm bg-[#FFFDF7]"
                             fallbackLabel={t.name}
                           />
                           <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-[#0D2B6B] text-white text-[10px] font-bold tracking-wide">
@@ -1074,7 +1074,7 @@ export function OnboardingFlow({
                   <ResilientImage
                     src={TEACHERS[teacher].avatar}
                     alt={TEACHERS[teacher].name}
-                    className="w-16 h-16 rounded-2xl object-cover bg-[#F4F8FD] shrink-0"
+                    className="w-16 h-16 rounded-2xl object-cover object-top bg-[#FFFDF7] shrink-0"
                   />
                 )}
                 <div>
@@ -1111,7 +1111,7 @@ export function OnboardingFlow({
                         <ResilientImage
                           src={t.avatar}
                           alt={t.name}
-                          className="w-14 h-14 rounded-xl object-cover shrink-0 bg-[#F4F8FD]"
+                          className="w-14 h-14 rounded-xl object-cover object-top shrink-0 bg-[#FFFDF7]"
                         />
                       )}
                       <div className="min-w-0 flex-1">

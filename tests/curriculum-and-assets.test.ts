@@ -5,10 +5,13 @@ import { join } from 'node:path';
 import { PRE_A1_KIDS_UNITS, PRE_A1_KIDS_VOCAB } from '../src/data/preA1KidsAdapter.ts';
 import {
   ANIMAL_ASSET_MAP,
+  PRE_A1_COLOR_SWATCHES,
+  PRE_A1_WORD_LEXICON,
   getAnimalIllustrationUrl,
   getPreA1WordMeta,
   normalizePreA1Word,
 } from '../src/data/preA1Lexicon.ts';
+import { ILLUSTRATED_WORD_SLUGS } from '../src/components/WordIllustration.tsx';
 import { CURRICULUM_UNITS } from '../src/data/curriculum.ts';
 
 const root = process.cwd();
@@ -96,6 +99,19 @@ test('All 24 animal assets exist on disk as valid non-truncated WebP files', () 
     assert.ok(buf.length >= declaredLength, `Animal asset WebP truncated: ${filePath}`);
   }
   assert.equal(existsSync(join(root, 'public', 'assets', 'animals', 'animal-atlas.webp')), false);
+});
+
+test('Every Pre-A1 lexicon word has dedicated illustration coverage', () => {
+  const supportedNonAnimal = new Set<string>(ILLUSTRATED_WORD_SLUGS);
+  for (const word of Object.keys(PRE_A1_WORD_LEXICON)) {
+    const hasAnimal = Boolean(ANIMAL_ASSET_MAP[word]);
+    const hasColor = Boolean(PRE_A1_COLOR_SWATCHES[word]);
+    const hasDedicatedScene = supportedNonAnimal.has(word);
+    assert.ok(
+      hasAnimal || hasColor || hasDedicatedScene,
+      `Missing dedicated illustration for Pre-A1 word: "${word}"`
+    );
+  }
 });
 
 test('Brand name never appears as ÖGRENGÖ, ÖğrenGO, or ÖGRENGO in application UI or docs', () => {

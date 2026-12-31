@@ -672,7 +672,7 @@ export function LessonPlayer({
                     style={{ backgroundColor: colorSwatch.fill, borderColor: colorSwatch.border }}
                   />
                 ) : (
-                  <WordIllustration word={targetWord} size="large" />
+                  <WordIllustration word={targetWord} size="large" context={lesson.id} />
                 )}
               </div>
               <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-[#0D2B6B]">
@@ -715,7 +715,7 @@ export function LessonPlayer({
             const displayMeta = getPreA1WordMeta(normalizedDisplay);
             return displayMeta ? (
               <div className="mx-auto w-full max-w-xs rounded-3xl bg-gradient-to-br from-[#F4F8FD] to-[#EAF2FD] border border-[#DCE6F5] px-5 py-5 text-center space-y-2">
-                <WordIllustration word={normalizedDisplay} size="large" />
+                <WordIllustration word={normalizedDisplay} size="large" context={lesson.id} />
                 <p className="font-display text-xl font-extrabold tracking-wide text-[#0D2B6B]">
                   {exercise.displayText.toUpperCase()}
                 </p>
@@ -782,7 +782,7 @@ export function LessonPlayer({
                   ) : optMeta ? (
                     <span className="flex items-center gap-3 py-1">
                       <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F4F8FD] border border-[#DCE6F5] flex items-center justify-center shrink-0 overflow-hidden">
-                        <WordIllustration word={normalizedOpt} size="small" />
+                        <WordIllustration word={normalizedOpt} size="small" context={lesson.id} />
                       </span>
                       <span className="flex flex-col gap-0.5">
                         <span className="text-sm sm:text-base font-display font-bold tracking-wide text-[#0D2B6B]">{opt.toUpperCase()}</span>
@@ -819,7 +819,7 @@ export function LessonPlayer({
                           : 'border-[#DCE6F5] bg-white text-[#0D2B6B]'
                     }`}
                   >
-                    {hasVisual && <WordIllustration word={p.left} size="small" className="w-9 h-9" />}
+                    {hasVisual && <WordIllustration word={p.left} size="small" className="w-9 h-9" context={lesson.id} />}
                     <span>{p.left}</span>
                   </button>
                 );
@@ -924,7 +924,7 @@ export function LessonPlayer({
                       {isFlipped ? (
                         <>
                           {card.wordForVisual && getPreA1WordMeta(card.wordForVisual) && (
-                            <WordIllustration word={card.wordForVisual} size="small" className="w-12 h-12" />
+                            <WordIllustration word={card.wordForVisual} size="small" className="w-12 h-12" context={lesson.id} />
                           )}
                           <span className="font-display font-bold text-sm text-[#0D2B6B] text-center">
                             {card.label}
@@ -1114,7 +1114,7 @@ export function LessonPlayer({
                       {answerMeta ? (
                         <div className="flex items-center gap-2 mt-1">
                           <div className="w-12 h-12 rounded-xl bg-white/70 border border-[#FCD34D] flex items-center justify-center overflow-hidden">
-                            <WordIllustration word={normalizedAnswer} size="small" />
+                            <WordIllustration word={normalizedAnswer} size="small" context={lesson.id} />
                           </div>
                           <div className="min-w-0">
                             <p className="font-display text-base font-extrabold">{exercise.answerKey}</p>

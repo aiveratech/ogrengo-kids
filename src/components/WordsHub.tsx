@@ -165,7 +165,7 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
             className="min-h-[190px] rounded-2xl bg-[#F4F8FD] border border-[#DCE6F5] p-6 flex flex-col items-center justify-center text-center gap-3 cursor-pointer"
           >
             {getPreA1WordMeta(activeCard.vocab.term) && (
-              <WordIllustration word={activeCard.vocab.term} size="large" />
+              <WordIllustration word={activeCard.vocab.term} size="large" context={activeCard.vocab.translationTr} />
             )}
             <p className="font-display text-3xl font-bold text-[#0D2B6B]">{activeCard.vocab.term}</p>
             <p className="text-sm text-[#52678E]">{activeCard.vocab.phonetic} · {activeCard.vocab.partOfSpeech}</p>
@@ -261,7 +261,7 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
             <div key={vocab.id} className="py-3.5 flex items-center justify-between gap-4">
               <div className="min-w-0 flex items-center gap-3">
                 {getPreA1WordMeta(vocab.term) && (
-                  <WordIllustration word={vocab.term} size="small" className="w-11 h-11" />
+                  <WordIllustration word={vocab.term} size="small" className="w-11 h-11" context={vocab.translationTr} />
                 )}
                 <button
                   onClick={() => {
