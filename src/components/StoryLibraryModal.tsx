@@ -1,4 +1,5 @@
-import { X, BookOpen, CheckCircle2, Music } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { X, BookOpen, CheckCircle2, Music, Search } from 'lucide-react';
 import { MINI_STORIES, type MiniStory } from '../data/miniStories';
 import { TEACHERS } from '../data/assets';
 import type { UILanguage } from '../types';
@@ -18,7 +19,25 @@ export function StoryLibraryModal({
   onClose,
 }: StoryLibraryModalProps) {
   const isTr = uiLang === 'tr';
+  const [filter, setFilter] = useState<'all' | 'todo' | 'done'>('all');
+  const [query, setQuery] = useState('');
+
   const doneCount = MINI_STORIES.filter((s) => completedStoryIds.includes(s.id)).length;
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return MINI_STORIES.filter((s) => {
+      const done = completedStoryIds.includes(s.id);
+      if (filter === 'todo' && done) return false;
+      if (filter === 'done' && !done) return false;
+      if (!q) return true;
+      return (
+        s.titleTr.toLowerCase().includes(q) ||
+        s.titleEn.toLowerCase().includes(q) ||
+        s.scenes.some((sc) => sc.words.some((w) => w.toLowerCase().includes(q)))
+      );
+    });
+  }, [completedStoryIds, filter, query]);
 
   return (
     <div
@@ -28,29 +47,63 @@ export function StoryLibraryModal({
       aria-label={isTr ? 'Hikâye Kütüphanesi' : 'Story Library'}
     >
       <div className="bg-white rounded-3xl border border-[#DCE6F5] w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-xl">
-        <div className="p-5 sm:p-6 border-b border-[#DCE6F5] flex items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-medium text-[#52678E] tabular-nums">
-              {isTr
-                ? `${doneCount} / ${MINI_STORIES.length} hikâye tamamlandı · sesli sahne ve ritmik şarkı`
-                : `${doneCount} / ${MINI_STORIES.length} stories completed · read-aloud & chant`}
-            </p>
-            <h2 className="font-display text-2xl font-bold text-[#0D2B6B]">
-              {isTr ? 'Mini Hikâye ve Şarkı Kütüphanesi' : 'Mini Story & Chant Library'}
-            </h2>
+        <div className="p-5 sm:p-6 border-b border-[#DCE6F5] space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-medium text-[#52678E] tabular-nums">
+                {isTr
+                  ? `${doneCount} / ${MINI_STORIES.length} hikâye tamamlandı · sesli sahne ve ritmik şarkı`
+                  : `${doneCount} / ${MINI_STORIES.length} stories completed · read-aloud & chant`}
+              </p>
+              <h2 className="font-display text-2xl font-bold text-[#0D2B6B]">
+                {isTr ? 'Mini Hikâye ve Şarkı Kütüphanesi' : 'Mini Story & Chant Library'}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-w-[40px] min-h-[40px] rounded-xl bg-[#F4F8FD] hover:bg-[#EAF2FD] flex items-center justify-center text-[#52678E] hover:text-[#0D2B6B] cursor-pointer shrink-0"
+              aria-label={isTr ? 'Kapat' : 'Close'}
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-w-[40px] min-h-[40px] rounded-xl bg-[#F4F8FD] hover:bg-[#EAF2FD] flex items-center justify-center text-[#52678E] hover:text-[#0D2B6B] cursor-pointer shrink-0"
-            aria-label={isTr ? 'Kapat' : 'Close'}
-          >
-            <X className="w-5 h-5" />
-          </button>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="relative flex-1 max-w-sm">
+              <Search className="w-4 h-4 text-[#52678E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={isTr ? 'Hikâye veya kelime ara...' : 'Search stories or words...'}
+                className="w-full min-h-[40px] pl-10 pr-4 rounded-xl bg-[#F4F8FD] border border-[#DCE6F5] text-sm outline-none focus:border-[#287CF5]"
+              />
+            </div>
+
+            <div className="inline-flex p-1 bg-[#F4F8FD] rounded-xl gap-1 self-start sm:self-auto">
+              {[
+                { id: 'all' as const, label: isTr ? `Tümü (${MINI_STORIES.length})` : `All (${MINI_STORIES.length})` },
+                { id: 'todo' as const, label: isTr ? `Okunacak (${MINI_STORIES.length - doneCount})` : `To Read (${MINI_STORIES.length - doneCount})` },
+                { id: 'done' as const, label: isTr ? `Tamamlanan (${doneCount})` : `Done (${doneCount})` },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setFilter(t.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap tabular-nums ${
+                    filter === t.id ? 'bg-white text-[#0D2B6B] shadow-sm' : 'text-[#52678E]'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          {MINI_STORIES.map((story) => {
+          {filtered.map((story) => {
             const done = completedStoryIds.includes(story.id);
             const narrator = TEACHERS[story.narrator];
             const coverWord = story.scenes[0]?.words[0] ?? 'sun';
@@ -100,6 +153,11 @@ export function StoryLibraryModal({
               </button>
             );
           })}
+          {filtered.length === 0 && (
+            <p className="md:col-span-2 py-8 text-center text-sm text-[#52678E]">
+              {isTr ? 'Aramana uygun hikâye bulunamadı.' : 'No matching stories found.'}
+            </p>
+          )}
         </div>
       </div>
     </div>

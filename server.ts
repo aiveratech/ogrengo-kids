@@ -2284,6 +2284,79 @@ async function buildAuthoritativeLearningState(adminClient: SupabaseClient, user
   };
 }
 
+// GET & PUT multi-child family profiles (up to 4 sibling profiles per family account)
+app.get('/api/family/profiles', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  if (!supabaseAdmin) {
+    res.json({ ok: true, configured: false, profiles: [] });
+    return;
+  }
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('family_child_profiles')
+      .select('client_profile_id, display_name, age_group, preferred_teacher, accent_color, total_xp, current_streak, completed_lessons, updated_at')
+      .eq('owner_user_id', req.auth!.userId)
+      .order('created_at', { ascending: true })
+      .limit(4);
+    if (error) {
+      res.json({ ok: true, configured: false, profiles: [], migrationPending: true });
+      return;
+    }
+    res.json({ ok: true, configured: true, profiles: data || [] });
+  } catch {
+    res.json({ ok: true, configured: false, profiles: [] });
+  }
+});
+
+app.put('/api/family/profiles', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  if (!supabaseAdmin) {
+    res.json({ ok: true, configured: false, savedCount: 0 });
+    return;
+  }
+  const rawProfiles = Array.isArray(req.body?.profiles) ? req.body.profiles.slice(0, 4) : [];
+  const ownerId = req.auth!.userId;
+  const rows = rawProfiles
+    .map((p: Record<string, unknown>) => {
+      const clientId = sanitizeText(p?.clientProfileId ?? p?.id, 80);
+      const displayName = sanitizeText(p?.name ?? p?.displayName, 40);
+      if (!clientId || !displayName) return null;
+      const ageGroup = p?.ageGroup === 'teen' || p?.ageGroup === 'adult' ? p.ageGroup : 'child';
+      const teacher = p?.preferredTeacher === 'emma' || p?.preferredTeacher === 'alex' ? p.preferredTeacher : 'ogo';
+      const accentColor = sanitizeText(p?.accentColor, 20) || '#287CF5';
+      return {
+        owner_user_id: ownerId,
+        client_profile_id: clientId,
+        display_name: displayName,
+        age_group: ageGroup,
+        preferred_teacher: teacher,
+        accent_color: accentColor,
+        total_xp: Math.max(0, Math.floor(Number(p?.totalXp) || 0)),
+        current_streak: Math.max(0, Math.floor(Number(p?.streak) || 0)),
+        completed_lessons: Math.max(0, Math.floor(Number(p?.completedLessons) || 0)),
+        state_snapshot: typeof p?.stateSnapshot === 'object' && p.stateSnapshot ? p.stateSnapshot : {},
+        updated_at: new Date().toISOString(),
+      };
+    })
+    .filter((r: unknown): r is Record<string, unknown> => Boolean(r));
+
+  if (rows.length === 0) {
+    res.status(400).json({ error: 'No valid profiles provided.', errorTr: 'Geçerli profil bulunamadı.' });
+    return;
+  }
+
+  try {
+    const { error } = await supabaseAdmin
+      .from('family_child_profiles')
+      .upsert(rows, { onConflict: 'owner_user_id,client_profile_id' });
+    if (error) {
+      res.json({ ok: false, configured: false, savedCount: 0, migrationPending: true });
+      return;
+    }
+    res.json({ ok: true, configured: true, savedCount: rows.length });
+  } catch {
+    res.json({ ok: false, configured: false, savedCount: 0 });
+  }
+});
+
 // GET authoritative learning state directly from Supabase PostgreSQL
 app.get('/api/learning/state', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
   const adminClient = requireServiceRole(res);

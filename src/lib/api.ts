@@ -110,7 +110,7 @@ async function ensureBearerToken(): Promise<string> {
 
 async function authenticatedRequest<T>(
   url: string,
-  options: { method: 'GET' | 'POST'; body?: unknown; signal?: AbortSignal },
+  options: { method: 'GET' | 'POST' | 'PUT'; body?: unknown; signal?: AbortSignal },
   allowRetry = true
 ): Promise<T> {
   const token = await ensureBearerToken();
@@ -403,3 +403,35 @@ export async function checkBackendHealth(): Promise<{
     return { ok: false, aiConfigured: false, supabaseConfigured: false };
   }
 }
+
+export interface CloudFamilyProfilePayload {
+  clientProfileId: string;
+  name: string;
+  ageGroup: AgeGroup;
+  preferredTeacher: TeacherId;
+  accentColor: string;
+  totalXp: number;
+  streak: number;
+  completedLessons: number;
+}
+
+export async function saveCloudFamilyProfiles(
+  profiles: CloudFamilyProfilePayload[]
+): Promise<{ ok: boolean; configured: boolean; savedCount: number; migrationPending?: boolean }> {
+  return authenticatedRequest('/api/family/profiles', {
+    method: 'PUT',
+    body: { profiles: profiles.slice(0, 4) },
+  });
+}
+
+export async function fetchCloudFamilyProfiles(): Promise<{
+  ok: boolean;
+  configured: boolean;
+  profiles: Array<Record<string, unknown>>;
+  migrationPending?: boolean;
+}> {
+  return authenticatedRequest('/api/family/profiles', {
+    method: 'GET',
+  });
+}
+

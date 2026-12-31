@@ -109,3 +109,87 @@ export function playCelebrationSound(): void {
   playTone(ctx, 783.99, 0.18, 0.18, 0.09, 'triangle'); // G5
   playTone(ctx, 1046.5, 0.28, 0.42, 0.1, 'sine'); // C6
 }
+
+/** Crisp tactile card flip sound for memory match cards. */
+export function playFlipSound(): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(280, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(620, ctx.currentTime + 0.065);
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime);
+  osc.stop(ctx.currentTime + 0.1);
+}
+
+/** Sparkling harmonic chime when matching a memory pair. */
+export function playMatchSound(): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  playTone(ctx, 587.33, 0, 0.14, 0.08, 'sine'); // D5
+  playTone(ctx, 880, 0.07, 0.24, 0.085, 'triangle'); // A5
+  playTone(ctx, 1174.66, 0.14, 0.3, 0.065, 'sine'); // D6
+}
+
+/** Escalating pitch chime that rewards consecutive correct answers. */
+export function playComboSound(streak: number): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const step = Math.min(Math.max(streak - 1, 0), 6);
+  const ratio = Math.pow(2, step / 12);
+  playTone(ctx, 523.25 * ratio, 0, 0.12, 0.085, 'triangle');
+  playTone(ctx, 659.25 * ratio, 0.07, 0.16, 0.09, 'triangle');
+  playTone(ctx, 783.99 * ratio, 0.14, 0.22, 0.085, 'sine');
+}
+
+/** Playful bubble pop effect for the Balloon Pop game. */
+export function playPopSound(): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(420, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(1180, ctx.currentTime + 0.055);
+  osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.11);
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime);
+  osc.stop(ctx.currentTime + 0.13);
+}
+
+/** Ascending twinkle for each earned star on the victory screen (index 0..2). */
+export function playStarSound(index: number): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const freqs = [659.25, 880, 1174.66];
+  const base = freqs[Math.min(Math.max(index, 0), 2)];
+  playTone(ctx, base, 0, 0.22, 0.09, 'triangle');
+  playTone(ctx, base * 1.5, 0.05, 0.26, 0.045, 'sine');
+}
+
+/** Soft reverse click when removing a selected word tile. */
+export function playUndoSound(): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  playTone(ctx, 380, 0, 0.06, 0.04, 'triangle');
+  playTone(ctx, 290, 0.04, 0.06, 0.035, 'sine');
+}
+
+/** Soft swoosh feedback when sorting an item into a basket. */
+export function playDropSound(): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  playTone(ctx, 440, 0, 0.07, 0.055, 'triangle');
+  playTone(ctx, 554.37, 0.05, 0.11, 0.05, 'sine');
+}
+

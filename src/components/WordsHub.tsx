@@ -155,7 +155,12 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
       )}
 
       {mode === 'games' && (
-        <MiniGameArcade uiLang={state.profile.uiLang} teacherId={state.profile.preferredTeacher} />
+        <MiniGameArcade
+          uiLang={state.profile.uiLang}
+          teacherId={state.profile.preferredTeacher}
+          ogoVariant={state.ogoShop.equippedOutfit}
+          ogoAccessory={state.ogoShop.equippedAccessory}
+        />
       )}
 
       {mode === 'words' && (

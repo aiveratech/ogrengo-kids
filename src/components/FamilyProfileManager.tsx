@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Plus, Check, Trash2, Users } from 'lucide-react';
+import { Plus, Check, Trash2, Users, RefreshCw } from 'lucide-react';
 import type { AgeGroup, FamilyProfileMeta, LearnerState, TeacherId } from '../types';
 import { MAX_FAMILY_PROFILES, getProfileQuickStats } from '../lib/familyProfiles';
+import { saveCloudFamilyProfiles } from '../lib/api';
 import { TEACHERS } from '../data/assets';
 
 interface FamilyProfileManagerProps {
@@ -27,6 +28,52 @@ export function FamilyProfileManager({
   const [ageGroup, setAgeGroup] = useState<AgeGroup>('child');
   const [teacher, setTeacher] = useState<TeacherId>('ogo');
   const [confirmRemoveId, setConfirmRemoveId] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [syncMsg, setSyncMsg] = useState('');
+
+  async function handleCloudSync() {
+    setSyncing(true);
+    setSyncMsg('');
+    try {
+      const payload = profiles.map((p) => {
+        const stats = getProfileQuickStats(p.id, activeState);
+        return {
+          clientProfileId: p.id,
+          name: p.name,
+          ageGroup: p.ageGroup,
+          preferredTeacher: p.preferredTeacher,
+          accentColor: p.accentColor,
+          totalXp: stats.totalXp,
+          streak: stats.streak,
+          completedLessons: stats.completedLessons,
+        };
+      });
+      const res = await saveCloudFamilyProfiles(payload);
+      if (res.configured && res.ok) {
+        setSyncMsg(isTr ? `${res.savedCount} profil buluta eşitlendi.` : `${res.savedCount} profiles synced to cloud.`);
+      } else if (res.migrationPending) {
+        setSyncMsg(
+          isTr
+            ? 'Bulut tablosu hazır değil (012 migrasyonu uygulanmadı). Profiller cihazda güvende.'
+            : 'Cloud table pending migration (012). Profiles remain safely stored on this device.'
+        );
+      } else {
+        setSyncMsg(
+          isTr
+            ? 'Bulut bağlantısı şu an kapalı; profiller bu cihazda güvenle saklanıyor.'
+            : 'Cloud sync is not configured right now; profiles are safely stored on this device.'
+        );
+      }
+    } catch {
+      setSyncMsg(
+        isTr
+          ? 'Şu an buluta ulaşılamadı; profiller cihazda saklanmaya devam ediyor.'
+          : 'Could not reach cloud right now; profiles remain stored on this device.'
+      );
+    } finally {
+      setSyncing(false);
+    }
+  }
 
   function handleCreate() {
     if (!name.trim()) return;
@@ -55,17 +102,34 @@ export function FamilyProfileManager({
           </div>
         </div>
 
-        {profiles.length < MAX_FAMILY_PROFILES && !adding && (
+        <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
           <button
             type="button"
-            onClick={() => setAdding(true)}
-            className="min-h-[42px] px-4 rounded-xl bg-[#287CF5] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+            disabled={syncing}
+            onClick={() => void handleCloudSync()}
+            className="min-h-[42px] px-3.5 rounded-xl bg-[#F4F8FD] hover:bg-[#EAF2FD] border border-[#DCE6F5] text-[#0D2B6B] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
-            {isTr ? 'Yeni Profil Ekle' : 'Add Child Profile'}
+            <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
+            {isTr ? 'Buluta Eşitle' : 'Sync Cloud'}
           </button>
-        )}
+          {profiles.length < MAX_FAMILY_PROFILES && !adding && (
+            <button
+              type="button"
+              onClick={() => setAdding(true)}
+              className="min-h-[42px] px-4 rounded-xl bg-[#287CF5] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              {isTr ? 'Yeni Profil Ekle' : 'Add Child Profile'}
+            </button>
+          )}
+        </div>
       </div>
+
+      {syncMsg && (
+        <p className="text-xs font-medium text-[#52678E] bg-[#F4F8FD] border border-[#DCE6F5] rounded-xl px-3.5 py-2.5">
+          {syncMsg}
+        </p>
+      )}
 
       {adding && (
         <div className="p-4 rounded-2xl bg-[#F4F8FD] border border-[#DCE6F5] space-y-3">
