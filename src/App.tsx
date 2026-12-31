@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Home, BookOpen, Mic, Library, User, Flame, LogOut } from 'lucide-react';
 import type {
   AgeGroup,
@@ -48,6 +49,7 @@ import { WordsHub } from './components/WordsHub';
 import { ProfileHub } from './components/ProfileHub';
 import { AdminPortal } from './components/AdminPortal';
 import { PWAInstallButton, PWAOfflineAndUpdateBanner } from './components/PWAStatus';
+import { PageTransition, SPRING_PLAYFUL } from './components/motion/MotionPrimitives';
 
 function evaluateAchievements(next: LearnerState): LearnerState {
   const earned = new Set(next.earnedAchievements);
@@ -874,6 +876,7 @@ export default function App() {
   ];
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#F4F8FD] flex flex-col lg:flex-row">
       {authCallbackNotice && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md px-4 py-3 rounded-2xl border shadow-sm flex items-center justify-between gap-3 text-xs font-medium bg-white border-[#DCE6F5] text-[#0D2B6B]">
@@ -905,14 +908,27 @@ export default function App() {
                     setActiveTab(item.id);
                     if (item.id === 'profile') setProfileSub('overview');
                   }}
-                  className={`w-full min-h-[46px] px-4 rounded-2xl flex items-center gap-3 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative w-full min-h-[46px] px-4 rounded-2xl flex items-center gap-3 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-[#EAF2FD] text-[#287CF5]'
+                      ? 'text-[#287CF5]'
                       : 'text-[#52678E] hover:bg-[#F4F8FD] hover:text-[#0D2B6B]'
                   }`}
                 >
-                  <Icon className="w-5 h-5 shrink-0" />
-                  <span>{item.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="desktop-nav-active"
+                      transition={SPRING_PLAYFUL}
+                      className="absolute inset-0 rounded-2xl bg-[#EAF2FD] -z-0"
+                    />
+                  )}
+                  <motion.span
+                    animate={active ? { scale: 1.12 } : { scale: 1 }}
+                    transition={SPRING_PLAYFUL}
+                    className="relative z-10 flex items-center"
+                  >
+                    <Icon className="w-5 h-5 shrink-0" />
+                  </motion.span>
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}
@@ -1025,6 +1041,8 @@ export default function App() {
                 )}
               </div>
             )}
+          <AnimatePresence mode="wait">
+          <PageTransition pageKey={activeLessonId ? `lesson-${activeLessonId}` : `tab-${activeTab}`}>
           {activeLessonId ? (
             <LessonPlayer
               lessonId={activeLessonId}
@@ -1119,6 +1137,8 @@ export default function App() {
               authEmail={authEmail}
             />
           )}
+          </PageTransition>
+          </AnimatePresence>
         </div>
       </main>
 
@@ -1139,11 +1159,23 @@ export default function App() {
                 setActiveTab(item.id);
                 if (item.id === 'profile') setProfileSub('overview');
               }}
-              className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
+              className={`relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
                 active ? 'text-[#287CF5]' : 'text-[#52678E]'
               }`}
             >
-              <Icon className={`w-5 h-5 ${active ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
+              {active && (
+                <motion.span
+                  layoutId="mobile-nav-indicator"
+                  transition={SPRING_PLAYFUL}
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-[#287CF5]"
+                />
+              )}
+              <motion.span
+                animate={active ? { y: -2, scale: 1.14 } : { y: 0, scale: 1 }}
+                transition={SPRING_PLAYFUL}
+              >
+                <Icon className={`w-5 h-5 ${active ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
+              </motion.span>
               <span className="text-[10px] font-semibold tracking-tight whitespace-nowrap truncate max-w-[68px]">
                 {item.label}
               </span>
@@ -1154,5 +1186,6 @@ export default function App() {
       )}
       <PWAOfflineAndUpdateBanner lang={state.profile.uiLang} />
     </div>
+    </MotionConfig>
   );
 }

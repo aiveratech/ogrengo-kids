@@ -281,7 +281,16 @@
   .game-floating-xp,
   .game-bubble-float,
   .game-star-reveal,
-  .game-bubble-pop {
+  .game-bubble-pop,
+  .ambient-star-glint,
+  .ambient-mote-drift,
+  .ambient-note-rise,
+  .progress-shimmer-sheen,
+  .story-ken-burns,
+  .map-path-flow,
+  .map-beacon-ring,
+  .cta-sheen-sweep,
+  .accessory-float {
     animation: none !important;
     transition: none !important;
   }
@@ -424,6 +433,154 @@
   will-change: transform, opacity;
 }
 
+
+/* ===== Studio Motion & Living World FX (compositor-only) ===== */
+@keyframes ambientStarGlint {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(var(--dx, 4px), var(--dy, -10px), 0) scale(1.18) rotate(24deg);
+  }
+}
+
+.ambient-star-glint {
+  animation: ambientStarGlint 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ambientMoteDrift {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 12px), var(--dy, 24px), 0) rotate(35deg);
+  }
+}
+
+.ambient-mote-drift {
+  animation: ambientMoteDrift 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ambientNoteRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.65) rotate(-10deg);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 8px), var(--dy, -46px), 0) scale(1.12) rotate(14deg);
+  }
+}
+
+.ambient-note-rise {
+  animation: ambientNoteRise 3s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes progressShimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+.progress-shimmer-sheen {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  animation: progressShimmer 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes storyKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-1.4%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1.2%, -0.5%, 0);
+  }
+}
+
+.story-ken-burns {
+  animation: storyKenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes mapPathFlow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -16; }
+}
+
+.map-path-flow {
+  animation: mapPathFlow 1.6s linear infinite;
+}
+
+@keyframes mapBeaconRing {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.62);
+  }
+}
+
+.map-beacon-ring {
+  animation: mapBeaconRing 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ctaSheenSweep {
+  0%, 62% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  72% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.cta-sheen-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: ctaSheenSweep 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes accessoryFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, -4px, 0) rotate(5deg); }
+}
+
+.accessory-float {
+  animation: accessoryFloat 2.4s ease-in-out infinite;
+  will-change: transform;
+}
 
 /* Smooth custom scrollbar */
 ::-webkit-scrollbar {

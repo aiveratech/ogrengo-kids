@@ -599,15 +599,23 @@ export function SpeakStudio({
             );
           })() : (
             <div className="space-y-3">
-              <div>
-                <h2 className="font-display text-lg font-bold text-[#0D2B6B]">
-                  {isTr ? 'Görevli Maceralar (3 Adımlı)' : 'Guided Voice Missions (3 Steps)'}
-                </h2>
-                <p className="text-xs text-[#52678E]">
-                  {isTr
-                    ? 'Görsel ipuçlu kısa görevlerle cesurca konuşma pratiği yap.'
-                    : 'Build speaking confidence with visual 3-step mini quests.'}
-                </p>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 className="font-display text-lg font-bold text-[#0D2B6B]">
+                    {isTr
+                      ? `Görevli Maceralar (${GUIDED_ADVENTURE_MISSIONS.length})`
+                      : `Guided Voice Missions (${GUIDED_ADVENTURE_MISSIONS.length})`}
+                  </h2>
+                  <p className="text-xs text-[#52678E]">
+                    {isTr
+                      ? 'Görsel ipuçlu 3 adımlı kısa görevlerle cesurca konuşma pratiği yap.'
+                      : 'Build speaking confidence with visual 3-step mini quests.'}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-[#52678E] tabular-nums">
+                  {state.completedGuidedMissionIds.length} / {GUIDED_ADVENTURE_MISSIONS.length}{' '}
+                  {isTr ? 'tamamlandı' : 'done'}
+                </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {GUIDED_ADVENTURE_MISSIONS.map((gm) => {

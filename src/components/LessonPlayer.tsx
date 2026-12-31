@@ -36,6 +36,7 @@ import { playCelebrationSound, playCorrectSound, playRetrySound } from '../lib/s
 import { OgoCharacter, type OgoState } from './OgoCharacter';
 import { WordIllustration } from './WordIllustration';
 import { CelebrationBurst } from './CelebrationBurst';
+import { AmbientParticles } from './motion/MotionPrimitives';
 
 interface MemoryCardItem {
   cardId: string;
@@ -463,7 +464,8 @@ export function LessonPlayer({
     const score = Math.round((correctCount / Math.max(1, lesson.exercises.length)) * 100);
     const xpEarned = Math.max(10, Math.round(lesson.xpReward * (score / 100)));
     return (
-      <div className="max-w-xl mx-auto bg-white rounded-3xl border border-[#DCE6F5] p-8 text-center space-y-6 shadow-sm lesson-results-reveal">
+      <div className="relative overflow-hidden max-w-xl mx-auto bg-white rounded-3xl border border-[#DCE6F5] p-8 text-center space-y-6 shadow-sm lesson-results-reveal">
+        <AmbientParticles theme="sparkles" />
         <CelebrationBurst active />
         <div className="flex justify-center pt-2">
           <OgoCharacter

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2,
   Lock,
@@ -18,6 +19,7 @@ import { ResilientImage } from './Brand';
 import { OgoCharacter } from './OgoCharacter';
 import { MiniStoryModal } from './MiniStoryModal';
 import { UnitActivityPackModal } from './UnitActivityPackModal';
+import { EASE_OUT_EXPO, ShimmerProgressBar, SPRING_PLAYFUL } from './motion/MotionPrimitives';
 
 interface LearningMapProps {
   state: LearnerState;
@@ -210,6 +212,7 @@ export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitO
                     strokeWidth="2.4"
                     strokeLinecap="round"
                     strokeDasharray="4 4"
+                    className="map-path-flow"
                   />
                 </svg>
 
@@ -224,8 +227,13 @@ export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitO
                   const topPx = i * 108 + 14;
 
                   return (
-                    <button
-                      key={unit.id}
+                    <motion.button
+                      key={`${selectedCefr}-${unit.id}`}
+                      initial={{ opacity: 0, scale: 0.72, y: 12 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      transition={{ duration: 0.34, delay: Math.min(i * 0.04, 0.36), ease: EASE_OUT_EXPO }}
+                      whileHover={{ scale: 1.07, y: -3 }}
+                      whileTap={{ scale: 0.93 }}
                       onClick={() => setActiveUnit(unit)}
                       style={{ left: `${x}%`, top: `${topPx}px` }}
                       className="absolute -translate-x-1/2 flex flex-col items-center gap-1.5 group cursor-pointer focus-visible:outline-none"
@@ -242,28 +250,36 @@ export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitO
                           />
                         </div>
                       )}
-                      <div
-                        className={`w-16 h-16 rounded-full flex items-center justify-center font-display font-extrabold text-lg transition-transform duration-200 group-hover:scale-105 shadow-md border-4 ${
-                          isUnitComplete
-                            ? 'bg-[#19C6C5] text-white border-white'
-                            : isRecommended
-                              ? 'bg-[#287CF5] text-white border-[#FFAB45] ring-4 ring-[#FFAB45]/35'
-                              : isSelected
-                                ? 'bg-[#0D2B6B] text-white border-white ring-4 ring-[#287CF5]/40'
-                                : unit.status === 'preview'
-                                  ? 'bg-[#FFAB45] text-[#0D2B6B] border-white'
-                                  : 'bg-white text-[#0D2B6B] border-[#DCE6F5]'
-                        }`}
-                      >
-                        {isUnitComplete ? (
-                          <CheckCircle2 className="w-7 h-7" />
-                        ) : isRecommended ? (
-                          <Play className="w-6 h-6 fill-current ml-0.5" />
-                        ) : i === unitsForLevel.length - 1 ? (
-                          <Flag className="w-5 h-5" />
-                        ) : (
-                          <span className="tabular-nums">{unit.unitNumber}</span>
+                      <div className="relative">
+                        {isRecommended && (
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#FFAB45] map-beacon-ring"
+                          />
                         )}
+                        <div
+                          className={`relative z-10 w-16 h-16 rounded-full flex items-center justify-center font-display font-extrabold text-lg shadow-md border-4 ${
+                            isUnitComplete
+                              ? 'bg-[#19C6C5] text-white border-white'
+                              : isRecommended
+                                ? 'bg-[#287CF5] text-white border-[#FFAB45] ring-4 ring-[#FFAB45]/35'
+                                : isSelected
+                                  ? 'bg-[#0D2B6B] text-white border-white ring-4 ring-[#287CF5]/40'
+                                  : unit.status === 'preview'
+                                    ? 'bg-[#FFAB45] text-[#0D2B6B] border-white'
+                                    : 'bg-white text-[#0D2B6B] border-[#DCE6F5]'
+                          }`}
+                        >
+                          {isUnitComplete ? (
+                            <CheckCircle2 className="w-7 h-7" />
+                          ) : isRecommended ? (
+                            <Play className="w-6 h-6 fill-current ml-0.5" />
+                          ) : i === unitsForLevel.length - 1 ? (
+                            <Flag className="w-5 h-5" />
+                          ) : (
+                            <span className="tabular-nums">{unit.unitNumber}</span>
+                          )}
+                        </div>
                       </div>
 
                       <div className="bg-white/95 backdrop-blur-sm border border-[#DCE6F5] px-2.5 py-1 rounded-xl shadow-sm text-center max-w-[148px]">
@@ -275,7 +291,7 @@ export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitO
                           {unit.status === 'preview' ? (isTr ? ' · Önizleme' : ' · Preview') : ''}
                         </p>
                       </div>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -291,11 +307,8 @@ export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitO
                       : `Unit ${currentRecommendedUnit.unitNumber}: ${currentRecommendedUnit.titleEn}`}
                   </p>
                   <div className="flex items-center gap-2.5">
-                    <div className="flex-1 h-2 bg-[#EAF2FD] rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-[#287CF5] to-[#19C6C5] rounded-full transition-[width] duration-300"
-                        style={{ width: `${pct}%` }}
-                      />
+                    <div className="flex-1">
+                      <ShimmerProgressBar percent={pct} heightClass="h-2.5" />
                     </div>
                     <span className="text-[11px] font-bold text-[#287CF5] tabular-nums shrink-0">
                       {pct}%
@@ -315,7 +328,15 @@ export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitO
 
           {/* Right Unit Details Panel (Desktop sticky, mobile below map) */}
           <div className="lg:col-span-5 lg:sticky lg:top-6">
+            <AnimatePresence mode="wait">
             {activeUnit ? (
+              <motion.div
+                key={activeUnit.id}
+                initial={{ opacity: 0, y: 14, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.985 }}
+                transition={SPRING_PLAYFUL}
+              >
               <UnitDetailCard
                 unit={activeUnit}
                 state={state}
@@ -325,8 +346,14 @@ export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitO
                 onOpenStory={(story) => setActiveStory(story)}
                 onOpenActivityPack={(unit) => setActivityPackUnit(unit)}
               />
+              </motion.div>
             ) : (
-              <div className="bg-white rounded-3xl border border-[#DCE6F5] p-6 space-y-3">
+              <motion.div
+                key="empty-unit"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="bg-white rounded-3xl border border-[#DCE6F5] p-6 space-y-3"
+              >
                 <div className="w-12 h-12 rounded-2xl bg-[#EAF2FD] flex items-center justify-center text-[#287CF5]">
                   <BookOpen className="w-6 h-6" />
                 </div>
@@ -338,8 +365,9 @@ export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitO
                     ? 'Dil bilgisi özeti, hedef kelimeler ve etkileşimli dersleri görmek için kıvrımlı yol üzerindeki herhangi bir üniteye tıkla.'
                     : 'Select any stepping-stone unit on the winding path to inspect its grammar topic, core vocabulary, and interactive lessons.'}
                 </p>
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         </div>
       )}

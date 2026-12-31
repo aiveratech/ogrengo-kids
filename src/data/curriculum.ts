@@ -1,8 +1,10 @@
 import type { CurriculumUnit, ExerciseItem, LessonItem, VocabItem } from '../types';
 import { PRE_A1_KIDS_UNITS, PRE_A1_KIDS_VOCAB } from './preA1KidsAdapter';
+import { A1_KIDS_UNITS, A1_KIDS_VOCAB } from './a1KidsCurriculum';
 
 export const VOCABULARY_BANK: VocabItem[] = [
   ...PRE_A1_KIDS_VOCAB,
+  ...A1_KIDS_VOCAB,
   // Pre-A1
   { id: 'v_hello', unitId: 'u_pre_1', cefr: 'Pre-A1', term: 'Hello', translationTr: 'Merhaba', phonetic: '/həˈloʊ/', partOfSpeech: 'interjection', exampleEn: 'Hello! I am Ali.', exampleTr: 'Merhaba! Ben Ali.', icon: 'Wave', difficulty: 1 },
   { id: 'v_book', unitId: 'u_pre_1', cefr: 'Pre-A1', term: 'Book', translationTr: 'Kitap', phonetic: '/bʊk/', partOfSpeech: 'noun', exampleEn: 'This is my English book.', exampleTr: 'Bu benim İngilizce kitabım.', icon: 'Book', difficulty: 1 },
@@ -1026,6 +1028,7 @@ const LEGACY_CURRICULUM_UNITS: CurriculumUnit[] = [
 export const CURRICULUM_UNITS: CurriculumUnit[] = [
   ...LEGACY_CURRICULUM_UNITS,
   ...PRE_A1_KIDS_UNITS,
+  ...A1_KIDS_UNITS,
 ];
 
 export const PLACEMENT_QUESTIONS = [

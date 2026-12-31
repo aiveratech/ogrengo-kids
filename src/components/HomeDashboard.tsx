@@ -12,8 +12,10 @@ import {
   Volume2,
   VolumeX,
   Library,
+  Music,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import type { LearnerState, NavTab, TeacherId } from '../types';
 import { TEACHERS } from '../data/assets';
 import { UI_COPY } from '../data/i18n';
@@ -21,6 +23,8 @@ import { CURRICULUM_UNITS, getAllLessons } from '../data/curriculum';
 import { DAILY_MISSIONS } from '../data/gamification';
 import { VOCABULARY_BANK } from '../data/curriculum';
 import { MINI_STORIES, type MiniStory } from '../data/miniStories';
+import { KIDS_SONGS } from '../data/kidsSongs';
+import { GUIDED_ADVENTURE_MISSIONS } from '../data/guidedMissions';
 import { getAvailableOgoStars } from '../data/ogoShop';
 import { isCardDue } from '../lib/srs';
 import { isSoundFxEnabled, playTapSound, setSoundFxEnabled, subscribeSoundFx } from '../lib/soundFx';
@@ -29,6 +33,15 @@ import { ResilientImage, ProgressRing } from './Brand';
 import { OgoCharacter } from './OgoCharacter';
 import { MiniStoryModal } from './MiniStoryModal';
 import { StoryLibraryModal } from './StoryLibraryModal';
+import { KidsSongsModal } from './KidsSongsModal';
+import {
+  AmbientParticles,
+  AnimatedCounter,
+  ShimmerProgressBar,
+  SPRING_PLAYFUL,
+  StaggerGroup,
+  StaggerItem,
+} from './motion/MotionPrimitives';
 
 interface HomeDashboardProps {
   state: LearnerState;
@@ -51,6 +64,7 @@ export function HomeDashboard({
   const t = UI_COPY[state.profile.uiLang];
   const [activeStory, setActiveStory] = useState<MiniStory | null>(null);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [songsOpen, setSongsOpen] = useState(false);
   const [soundOn, setSoundOn] = useState<boolean>(() => isSoundFxEnabled());
   useEffect(() => subscribeSoundFx(setSoundOn), []);
   const availableStars = getAvailableOgoStars(state.totalXp, state.ogoShop);
@@ -86,8 +100,9 @@ export function HomeDashboard({
   const activeTeacher = TEACHERS[state.profile.preferredTeacher];
 
   return (
-    <div className="space-y-6">
+    <StaggerGroup className="space-y-6" stagger={0.055}>
       {/* Greeting Header matching Reference Phone #2 */}
+      <StaggerItem>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
           <OgoCharacter
@@ -141,12 +156,16 @@ export function HomeDashboard({
             className="flex items-center gap-1.5 hover:text-[#287CF5] transition-colors cursor-pointer whitespace-nowrap"
           >
             <Award className="w-4 h-4 text-[#FFAB45]" />
-            <span>{availableStars} ★</span>
+            <span>
+              <AnimatedCounter value={availableStars} /> ★
+            </span>
           </button>
         </div>
       </div>
+      </StaggerItem>
 
       {/* Guided 3-Step Daily Routine Strip */}
+      <StaggerItem>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
           {
@@ -169,24 +188,34 @@ export function HomeDashboard({
             step: '3',
             title: isTr ? 'Sesli Görev' : 'Voice Mission',
             meta: isTr
-              ? `${state.completedGuidedMissionIds.length} / 5 macera`
-              : `${state.completedGuidedMissionIds.length} / 5 missions`,
+              ? `${state.completedGuidedMissionIds.length} / ${GUIDED_ADVENTURE_MISSIONS.length} macera`
+              : `${state.completedGuidedMissionIds.length} / ${GUIDED_ADVENTURE_MISSIONS.length} missions`,
             done: todayStats.speakingTurns > 0 || state.completedGuidedMissionIds.length > 0,
             onClick: () => onNavigate('speak'),
           },
         ].map((item) => (
-          <button
+          <motion.button
             key={item.step}
             type="button"
+            whileHover={{ y: -3, scale: 1.015 }}
+            whileTap={{ scale: 0.97 }}
+            transition={SPRING_PLAYFUL}
             onClick={() => {
               playTapSound();
               item.onClick();
             }}
-            className="bg-white hover:bg-[#EAF2FD]/60 border border-[#DCE6F5] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors"
+            className="bg-white hover:bg-[#EAF2FD]/60 border border-[#DCE6F5] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors hover:shadow-sm"
           >
             <div className="flex items-center gap-3 min-w-0">
               {item.done ? (
-                <CheckCircle2 className="w-5 h-5 text-[#19C6C5] shrink-0" />
+                <motion.span
+                  initial={{ scale: 0.4, rotate: -25 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={SPRING_PLAYFUL}
+                  className="shrink-0"
+                >
+                  <CheckCircle2 className="w-5 h-5 text-[#19C6C5]" />
+                </motion.span>
               ) : (
                 <span className="w-6 h-6 rounded-full bg-[#EAF2FD] text-[#287CF5] font-display font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">
                   {item.step}
@@ -198,16 +227,23 @@ export function HomeDashboard({
               </div>
             </div>
             <ChevronRight className="w-4 h-4 text-[#52678E] shrink-0" />
-          </button>
+          </motion.button>
         ))}
       </div>
+      </StaggerItem>
 
       {/* Main Responsive Grid */}
+      <StaggerItem>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Dominant Column */}
         <div className="lg:col-span-7 flex flex-col gap-5">
           {/* Continue Learning Hero Card (Electric Blue + Animated Ogo + Orange Play Button) */}
-          <div className="rounded-3xl bg-gradient-to-br from-[#287CF5] to-[#1D68D8] text-white p-4 sm:p-6 shadow-md relative overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
+          <motion.div
+            whileHover={{ y: -3 }}
+            transition={SPRING_PLAYFUL}
+            className="rounded-3xl bg-gradient-to-br from-[#287CF5] to-[#1D68D8] text-white p-4 sm:p-6 shadow-md relative overflow-hidden"
+          >
+            <AmbientParticles theme="sparkles" />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative z-10">
               <div className="flex items-center gap-4 min-w-0">
                 <div className="flex shrink-0">
@@ -237,43 +273,56 @@ export function HomeDashboard({
                   </p>
                 </div>
               </div>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.045, y: -1 }}
+                whileTap={{ scale: 0.94 }}
+                transition={SPRING_PLAYFUL}
                 onClick={() => onStartLesson(nextLesson.id)}
-                className="min-h-[56px] px-6 rounded-2xl bg-[#FFAB45] hover:bg-[#F59724] text-[#0D2B6B] font-display font-bold text-base inline-flex items-center justify-center gap-2.5 shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
+                className="relative overflow-hidden min-h-[56px] px-6 rounded-2xl bg-[#FFAB45] hover:bg-[#F59724] text-[#0D2B6B] font-display font-bold text-base inline-flex items-center justify-center gap-2.5 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <Play className="w-5 h-5 fill-current" />
-                {t.startLesson}
-              </button>
+                <span aria-hidden="true" className="cta-sheen-sweep absolute inset-0 pointer-events-none" />
+                <Play className="relative z-10 w-5 h-5 fill-current" />
+                <span className="relative z-10">{t.startLesson}</span>
+              </motion.button>
             </div>
-          </div>
+          </motion.div>
 
           {/* 3 Quick Action Buttons matching Reference Phone #2 (Speak / Words / Review) */}
           <div className="grid grid-cols-3 gap-3">
-            <button
+            <motion.button
+              whileHover={{ y: -4, scale: 1.025 }}
+              whileTap={{ scale: 0.94 }}
+              transition={SPRING_PLAYFUL}
               onClick={() => onNavigate('speak')}
-              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] cursor-pointer min-h-[104px] justify-center"
+              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 hover:shadow-sm cursor-pointer min-h-[104px] justify-center"
             >
-              <div className="w-11 h-11 rounded-2xl bg-[#E6F9F9] flex items-center justify-center text-[#0D2B6B] transition-transform duration-200 group-hover:scale-105">
+              <div className="w-11 h-11 rounded-2xl bg-[#E6F9F9] flex items-center justify-center text-[#0D2B6B] transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 <Mic className="w-5 h-5 text-[#19C6C5]" />
               </div>
               <span className="font-display font-semibold text-sm text-[#0D2B6B]">{t.quickSpeak}</span>
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
+              whileHover={{ y: -4, scale: 1.025 }}
+              whileTap={{ scale: 0.94 }}
+              transition={SPRING_PLAYFUL}
               onClick={() => onNavigate('words')}
-              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] cursor-pointer min-h-[104px] justify-center"
+              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 hover:shadow-sm cursor-pointer min-h-[104px] justify-center"
             >
-              <div className="w-11 h-11 rounded-2xl bg-[#EAF2FD] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+              <div className="w-11 h-11 rounded-2xl bg-[#EAF2FD] flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:rotate-6">
                 <BookOpen className="w-5 h-5 text-[#287CF5]" />
               </div>
               <span className="font-display font-semibold text-sm text-[#0D2B6B]">{t.quickWords}</span>
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
+              whileHover={{ y: -4, scale: 1.025 }}
+              whileTap={{ scale: 0.94 }}
+              transition={SPRING_PLAYFUL}
               onClick={() => onNavigate('words')}
-              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] cursor-pointer min-h-[104px] justify-center"
+              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 hover:shadow-sm cursor-pointer min-h-[104px] justify-center"
             >
-              <div className="w-11 h-11 rounded-2xl bg-[#FFAB45]/15 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+              <div className="w-11 h-11 rounded-2xl bg-[#FFAB45]/15 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-12">
                 <RotateCcw className="w-5 h-5 text-[#E08A1E]" />
               </div>
               <span className="font-display font-semibold text-sm text-[#0D2B6B]">
@@ -282,7 +331,7 @@ export function HomeDashboard({
                   {dueWordsCount} {isTr ? 'bekleyen' : 'due'}
                 </span>
               </span>
-            </button>
+            </motion.button>
           </div>
 
           {/* Daily Missions matching Reference Phone #2 */}
@@ -355,6 +404,17 @@ export function HomeDashboard({
                   type="button"
                   onClick={() => {
                     playTapSound();
+                    setSongsOpen(true);
+                  }}
+                  className="min-h-[44px] px-4 rounded-xl bg-[#FFF4E5] hover:bg-[#FFE6C2] border border-[#FDBA74] text-[#0D2B6B] font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                >
+                  <Music className="w-4 h-4 text-[#F59724]" />
+                  {isTr ? `Şarkılar (${KIDS_SONGS.length})` : `Songs (${KIDS_SONGS.length})`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
                     setLibraryOpen(true);
                   }}
                   className="min-h-[44px] px-4 rounded-xl bg-[#F4F8FD] hover:bg-[#EAF2FD] border border-[#DCE6F5] text-[#0D2B6B] font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
@@ -413,14 +473,9 @@ export function HomeDashboard({
                     {todayStats.xp} / {state.profile.dailyGoalXp} XP
                   </span>
                 </div>
-                <div className="w-full h-3 bg-[#EAF2FD] rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#287CF5] to-[#19C6C5] rounded-full transition-[width] duration-700 ease-out"
-                    style={{ width: `${dailyPct}%` }}
-                  />
-                </div>
+                <ShimmerProgressBar percent={dailyPct} />
                 <p className="text-xs text-[#52678E] tabular-nums">
-                  {completedCount} / {allLessons.length} {isTr ? 'ders tamamlandı' : 'lessons completed'}
+                  <AnimatedCounter value={completedCount} /> / {allLessons.length} {isTr ? 'ders tamamlandı' : 'lessons completed'}
                 </p>
               </div>
               <ProgressRing value={dailyPct} max={100} size={58} stroke={6} color="#19C6C5" label={`${dailyPct}%`} />
@@ -485,6 +540,7 @@ export function HomeDashboard({
           </section>
         </div>
       </div>
+      </StaggerItem>
       {activeStory && (
         <MiniStoryModal
           story={activeStory}
@@ -505,6 +561,12 @@ export function HomeDashboard({
           onClose={() => setLibraryOpen(false)}
         />
       )}
-    </div>
+      {songsOpen && (
+        <KidsSongsModal
+          uiLang={state.profile.uiLang}
+          onClose={() => setSongsOpen(false)}
+        />
+      )}
+    </StaggerGroup>
   );
 }
