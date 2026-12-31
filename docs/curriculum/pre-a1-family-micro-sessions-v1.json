@@ -1,0 +1,444 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-family-micro-sessions-v1",
+  "title": "Family and Friends",
+  "domain": "vocabulary",
+  "level_design_label": "Pre-A1",
+  "target_age": {
+    "min": 5,
+    "max": 7
+  },
+  "language": {
+    "learning": "en",
+    "scaffolding": "tr",
+    "voice_locale": "en-US"
+  },
+  "status": "editorial_draft",
+  "instructional_intent": "Introduce nine familiar people-and-relationship words through short, respectful visual listening activities. Present varied family structures and caring relationships without implying that every learner has the same family members or home situation.",
+  "learning_outcomes": [
+    "Recognise nine familiar family and relationship words when spoken clearly.",
+    "Match each spoken word to a clear, respectful illustration.",
+    "Review previously modelled words in a low-pressure listening activity."
+  ],
+  "inclusion_and_safety": {
+    "family_representation": "Show varied family structures, including single-parent, multigenerational, adoptive, blended and other caring households. Do not suggest that one family structure is the normal or complete one.",
+    "emotional_safety": "Do not ask learners to identify, name, draw, photograph or disclose their own family members or living arrangements.",
+    "caregiver_language": "Use 'the grown-ups who care for you' as optional adult-facing scaffolding. Do not assume that a learner lives with a mother, father or grandparents.",
+    "friend_representation": "Show friendship as a caring peer relationship, distinct from family membership.",
+    "dignity": "Avoid stereotypes about gender, age, culture, disability, appearance or family roles.",
+    "camera_or_sensor_required": false,
+    "reading_required": false,
+    "writing_required": false,
+    "speaking_required": false,
+    "personal_disclosure_required": false,
+    "replay": "Learner-controlled replay is available for every model and prompt.",
+    "feedback": "Warm, neutral feedback. Incorrect choices are invitations to listen again, never failures.",
+    "assessment_constraints": [
+      "No countdowns",
+      "No lives or penalty points",
+      "No public ranking",
+      "No forced repetition or recording"
+    ]
+  },
+  "production_guidance": {
+    "visuals": "Use friendly, inclusive illustrations with varied skin tones, ages, abilities and family arrangements. Keep each target person visually clear without relying on gender stereotypes, clothing stereotypes or written labels. A target should be identifiable from the relationship context, not from appearance alone.",
+    "audio": "Neutral adult en-US voice; calm pace; consistent pronunciation; clean recording; no music or sound effects.",
+    "turkish_support": "Turkish support is for adult/guardian scaffolding and should not replace the English audio model.",
+    "accessibility": "Use large touch targets, sufficient contrast and non-colour visual cues. Avoid visual clutter and emotionally loaded family scenes.",
+    "asset_status": "No audio or illustration assets are included in this editorial JSON."
+  },
+  "sessions": [
+    {
+      "id": "family-01",
+      "title": "People in a Family",
+      "duration_seconds": 300,
+      "new_targets": [
+        "mother",
+        "father",
+        "sister"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look and listen.",
+          "support_tr": "Bakalım ve dinleyelim.",
+          "interaction": "Show a small set of varied, friendly family illustrations; no response required."
+        },
+        {
+          "id": "mother-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "mother",
+          "teacher_en": "Mother. This is a mother.",
+          "support_tr": "Anne.",
+          "interaction": "Show one clear illustration of a mother in an everyday caring interaction. Do not imply every child has a mother at home."
+        },
+        {
+          "id": "mother-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "mother",
+          "teacher_en": "Listen. Mother. Which picture shows a mother?",
+          "support_tr": "Dinle. Mother. Hangi resimde bir anne var?",
+          "choices": [
+            "mother",
+            "father"
+          ],
+          "correct": "mother",
+          "feedback": "That's a mother. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit and no reference to the learner's own family."
+        },
+        {
+          "id": "father-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "father",
+          "teacher_en": "Father. This is a father.",
+          "support_tr": "Baba.",
+          "interaction": "Show one clear illustration of a father in an everyday caring interaction. Do not imply every child has a father at home."
+        },
+        {
+          "id": "father-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "father",
+          "teacher_en": "Listen. Father. Which picture shows a father?",
+          "support_tr": "Dinle. Father. Hangi resimde bir baba var?",
+          "choices": [
+            "father",
+            "sister"
+          ],
+          "correct": "father",
+          "feedback": "Yes, a father. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "sister-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "sister",
+          "teacher_en": "Sister. This is a sister.",
+          "support_tr": "Kız kardeş.",
+          "interaction": "Show a sister as one member of a varied family scene. Avoid implying that sisters must look or behave a particular way."
+        },
+        {
+          "id": "sister-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "sister",
+          "teacher_en": "Listen. Sister. Which picture shows a sister?",
+          "support_tr": "Dinle. Sister. Hangi resimde bir kız kardeş var?",
+          "choices": [
+            "sister",
+            "mother"
+          ],
+          "correct": "sister",
+          "feedback": "You found a sister. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "family-02",
+      "title": "Brothers and Babies",
+      "duration_seconds": 300,
+      "new_targets": [
+        "brother",
+        "baby",
+        "grandmother"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look and listen.",
+          "support_tr": "Bakalım ve dinleyelim.",
+          "interaction": "Show varied family illustrations; no response required."
+        },
+        {
+          "id": "brother-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "brother",
+          "teacher_en": "Brother. This is a brother.",
+          "support_tr": "Erkek kardeş.",
+          "interaction": "Show a brother in a friendly everyday scene; avoid gender-role stereotypes."
+        },
+        {
+          "id": "brother-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "brother",
+          "teacher_en": "Listen. Brother. Which picture shows a brother?",
+          "support_tr": "Dinle. Brother. Hangi resimde bir erkek kardeş var?",
+          "choices": [
+            "brother",
+            "baby"
+          ],
+          "correct": "brother",
+          "feedback": "That's a brother. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "baby-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "baby",
+          "teacher_en": "Baby. This is a baby.",
+          "support_tr": "Bebek.",
+          "interaction": "Show a safely supported baby with a caring adult nearby; no unsafe handling or distress."
+        },
+        {
+          "id": "baby-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "baby",
+          "teacher_en": "Listen. Baby. Which picture shows a baby?",
+          "support_tr": "Dinle. Baby. Hangi resimde bir bebek var?",
+          "choices": [
+            "baby",
+            "grandmother"
+          ],
+          "correct": "baby",
+          "feedback": "Yes, a baby. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "grandmother-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "grandmother",
+          "teacher_en": "Grandmother. This is a grandmother.",
+          "support_tr": "Büyükanne; babaanne veya anneanne.",
+          "interaction": "Show a grandmother in a warm everyday interaction. Avoid suggesting all grandmothers have the same age, appearance or role."
+        },
+        {
+          "id": "grandmother-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "grandmother",
+          "teacher_en": "Listen. Grandmother. Which picture shows a grandmother?",
+          "support_tr": "Dinle. Grandmother. Hangi resimde bir büyükanne var?",
+          "choices": [
+            "grandmother",
+            "brother"
+          ],
+          "correct": "grandmother",
+          "feedback": "You found a grandmother. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "family-03",
+      "title": "Grandfathers and Friends",
+      "duration_seconds": 300,
+      "new_targets": [
+        "grandfather",
+        "family",
+        "friend"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look and listen.",
+          "support_tr": "Bakalım ve dinleyelim.",
+          "interaction": "Show a range of family and friendship scenes; no response required."
+        },
+        {
+          "id": "grandfather-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "grandfather",
+          "teacher_en": "Grandfather. This is a grandfather.",
+          "support_tr": "Büyükbaba; dede.",
+          "interaction": "Show a grandfather in a warm everyday interaction. Avoid suggesting all grandfathers have the same age, appearance or role."
+        },
+        {
+          "id": "grandfather-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "grandfather",
+          "teacher_en": "Listen. Grandfather. Which picture shows a grandfather?",
+          "support_tr": "Dinle. Grandfather. Hangi resimde bir büyükbaba var?",
+          "choices": [
+            "grandfather",
+            "grandmother"
+          ],
+          "correct": "grandfather",
+          "feedback": "That's a grandfather. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "family-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "family",
+          "teacher_en": "Family. People in a family.",
+          "support_tr": "Aile. Bir ailedeki insanlar.",
+          "interaction": "Show more than one varied family arrangement. Do not imply that a family must contain a mother, father and children."
+        },
+        {
+          "id": "family-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "family",
+          "teacher_en": "Listen. Family. Which picture shows a family?",
+          "support_tr": "Dinle. Family. Hangi resim bir aileyi gösteriyor?",
+          "choices": [
+            "family",
+            "friend"
+          ],
+          "correct": "family",
+          "feedback": "Yes, a family. Let's listen again.",
+          "interaction": "Two clear picture choices; do not ask the learner to compare with their own household."
+        },
+        {
+          "id": "friend-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "friend",
+          "teacher_en": "Friend. This is a friend.",
+          "support_tr": "Arkadaş.",
+          "interaction": "Show two children sharing a friendly, inclusive activity; avoid implying friendship depends on appearance or ability."
+        },
+        {
+          "id": "friend-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "friend",
+          "teacher_en": "Listen. Friend. Which picture shows a friend?",
+          "support_tr": "Dinle. Friend. Hangi resimde bir arkadaş var?",
+          "choices": [
+            "friend",
+            "family"
+          ],
+          "correct": "friend",
+          "feedback": "You found a friend. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "family-04",
+      "title": "Family and Friends – Review",
+      "duration_seconds": 270,
+      "new_targets": [],
+      "review_targets": [
+        "mother",
+        "father",
+        "sister",
+        "brother",
+        "baby",
+        "grandmother",
+        "grandfather",
+        "family",
+        "friend"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Let's remember our people words.",
+          "support_tr": "İnsanlarla ilgili kelimelerimizi hatırlayalım.",
+          "interaction": "Show varied family and friendship illustrations without asking about the learner's own relationships."
+        },
+        {
+          "id": "review-close-family",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "mother",
+            "father",
+            "sister"
+          ],
+          "teacher_en": "Listen. Mother. Father. Sister.",
+          "support_tr": "Dinle. Anne, baba, kız kardeş.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "review-family-members",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "brother",
+            "baby",
+            "grandmother"
+          ],
+          "teacher_en": "Listen. Brother. Baby. Grandmother.",
+          "support_tr": "Dinle. Erkek kardeş, bebek, büyükanne.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "review-people",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "grandfather",
+            "family",
+            "friend"
+          ],
+          "teacher_en": "Listen. Grandfather. Family. Friend.",
+          "support_tr": "Dinle. Büyükbaba, aile, arkadaş.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 30,
+          "teacher_en": "You listened carefully. Well done!",
+          "support_tr": "Dikkatle dinledin. Aferin!",
+          "interaction": "Warm close; no grade, rank or performance claim."
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "All nine targets are introduced with clear spoken models before their guided two-choice checks.",
+    "The review session includes only previously modelled targets.",
+    "Family illustrations show varied structures and avoid presenting one household type as the default.",
+    "Learners are never asked to disclose, identify or photograph their own family members.",
+    "The word friend is taught as a peer relationship and is not conflated with family.",
+    "Grandmother and grandfather illustrations avoid age, appearance and role stereotypes.",
+    "No learner speech, reading, writing, camera or microphone is required.",
+    "Turkish support is concise and appropriate for adult/guardian scaffolding.",
+    "A 5–6 and 6–7 developmental review should be completed before production.",
+    "Audio pronunciation, illustration clarity and task usability require human QA before release."
+  ],
+  "limitations": [
+    "This is an editorial curriculum draft, not a CEFR certification.",
+    "No audio or illustration assets are included.",
+    "This file is not integrated into the app runtime.",
+    "The content has not been tested with children or guardians."
+  ]
+}

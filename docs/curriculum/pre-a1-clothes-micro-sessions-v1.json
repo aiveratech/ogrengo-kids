@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-clothes-micro-sessions-v1",
+  "title": "Clothes",
+  "domain": "everyday_english_vocabulary",
+  "level_design_label": "Pre-A1",
+  "target_age": {
+    "min": 5,
+    "max": 7
+  },
+  "language": {
+    "learning": "en",
+    "scaffolding": "tr",
+    "voice_locale": "en-US"
+  },
+  "status": "editorial_draft",
+  "instructional_intent": "Introduce nine familiar clothing words through spoken models and clear picture recognition. Teach clothing vocabulary without prescribing gender roles, fashion preferences, family resources or what a child should wear.",
+  "learning_outcomes": [
+    "Recognise nine familiar clothing words when spoken clearly.",
+    "Match each spoken word to a clear clothing illustration.",
+    "Distinguish selected clothing items through simple visual features.",
+    "Review the words in a low-pressure listening activity."
+  ],
+  "vocabulary_notes": [
+    {
+      "word": "shirt",
+      "part_of_speech": "noun",
+      "number": "singular",
+      "article_model": "a shirt",
+      "note": "Use a neutral everyday shirt illustration."
+    },
+    {
+      "word": "trousers",
+      "part_of_speech": "noun",
+      "number": "plural",
+      "article_model": "trousers",
+      "note": "British English term; common US equivalent is 'pants'. Keep 'trousers' as the target word for this sequence and optionally expose 'pants' in guardian notes, not as a second target."
+    },
+    {
+      "word": "dress",
+      "part_of_speech": "noun",
+      "number": "singular",
+      "article_model": "a dress",
+      "note": "Present as one clothing option, not as clothing only for a particular gender."
+    },
+    {
+      "word": "shoes",
+      "part_of_speech": "noun",
+      "number": "plural",
+      "article_model": "shoes",
+      "note": "Teach as a pair; do not force the singular 'shoe' in this target."
+    },
+    {
+      "word": "socks",
+      "part_of_speech": "noun",
+      "number": "plural",
+      "article_model": "socks",
+      "note": "Teach as a pair; avoid requiring the learner to remove footwear."
+    },
+    {
+      "word": "hat",
+      "part_of_speech": "noun",
+      "number": "singular",
+      "article_model": "a hat",
+      "note": "Use a simple everyday hat rather than a culturally specific costume."
+    },
+    {
+      "word": "coat",
+      "part_of_speech": "noun",
+      "number": "singular",
+      "article_model": "a coat",
+      "note": "Longer outerwear; distinguish from the shorter jacket by visual shape, not by a rigid length rule."
+    },
+    {
+      "word": "jacket",
+      "part_of_speech": "noun",
+      "number": "singular",
+      "article_model": "a jacket",
+      "note": "Shorter outerwear example; jacket styles vary."
+    },
+    {
+      "word": "skirt",
+      "part_of_speech": "noun",
+      "number": "singular",
+      "article_model": "a skirt",
+      "note": "Present as one clothing option, not as clothing only for a particular gender."
+    }
+  ],
+  "instructional_principles": {
+    "concrete_visuals": "Begin with a single isolated item on a plain background before showing clothing in everyday contexts.",
+    "language_load": "Teach one target word at a time. Model singular and plural forms naturally without formal grammar explanations.",
+    "distinction": "Where two items are similar, such as coat and jacket, use clear visual examples and avoid presenting a single style as universal.",
+    "cultural_inclusion": "Clothing styles vary across cultures, climates, families and personal preferences. Avoid treating one style as the standard.",
+    "no_personal_assumptions": "Do not assume what the learner owns, wears, can afford, prefers or is expected to wear."
+  },
+  "accessibility_and_safety": {
+    "dignity": "Do not comment on body shape, attractiveness, size, gender expression or fashion choices.",
+    "privacy": "Do not ask learners to photograph themselves, show their clothing, disclose household resources or identify what they own.",
+    "physical_activity": "No changing clothes, removing shoes or touching clothing is required.",
+    "weather": "Do not imply that a single clothing choice is always required for a particular weather condition; use context-sensitive examples.",
+    "replay": "Learner-controlled replay for every model and prompt.",
+    "feedback": "Warm, neutral feedback. Incorrect choices invite another listen, never failure.",
+    "reading_required": false,
+    "writing_required": false,
+    "speaking_required": false,
+    "physical_items_required": false,
+    "camera_or_sensor_required": false,
+    "assessment_constraints": [
+      "No countdowns",
+      "No lives or penalty points",
+      "No public ranking",
+      "No speed-based scoring"
+    ]
+  },
+  "production_guidance": {
+    "visuals": "Use simple, inclusive illustrations of clothing items displayed flat or on neutral mannequins. Avoid body-focused imagery, brand logos, prices, uniforms tied to specific institutions, and gender-coded colour conventions. Use shape and construction details rather than colour alone.",
+    "audio": "Neutral adult en-US voice; calm pace; consistent pronunciation; clean recording; no music or sound effects.",
+    "pronunciation": "Use a consistent en-US voice. Preserve the British English target 'trousers' and optionally include the US synonym 'pants' only in adult-facing notes.",
+    "turkish_support": "Turkish support is for adult/guardian scaffolding and should not replace the English audio model.",
+    "accessibility": "Use large touch targets, high contrast and non-colour visual cues. Ensure each answer pair is visually distinct.",
+    "asset_status": "No audio or illustration assets are included in this editorial JSON."
+  },
+  "sessions": [
+    {
+      "id": "clothes-01",
+      "title": "Everyday Clothes",
+      "duration_seconds": 300,
+      "new_targets": [
+        "shirt",
+        "trousers",
+        "dress"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at clothes.",
+          "support_tr": "Giysilere bakalım.",
+          "interaction": "Show the three target clothing illustrations one at a time. No response or personal clothing disclosure is required."
+        },
+        {
+          "id": "clothes-01-shirt-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "shirt",
+          "teacher_en": "Shirt. A shirt.",
+          "support_tr": "Gömlek / üst.",
+          "pronunciation_ipa": "/ʃɝːt/",
+          "interaction": "Show a simple everyday shirt shown flat, front-facing, with sleeves and collar clearly visible. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-01-shirt-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "shirt",
+          "teacher_en": "Listen. shirt. Which picture shows shirt?",
+          "support_tr": "Dinle. shirt. Hangi resim gömlek / üst gösteriyor?",
+          "choices": [
+            "shirt",
+            "dress"
+          ],
+          "correct": "shirt",
+          "feedback": "Yes, shirt. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "clothes-01-trousers-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "trousers",
+          "teacher_en": "Trousers. Trousers.",
+          "support_tr": "Pantolon.",
+          "pronunciation_ipa": "/ˈtraʊzərz/",
+          "interaction": "Show a pair of full-length trousers shown flat with two separate legs clearly visible. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-01-trousers-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "trousers",
+          "teacher_en": "Listen. trousers. Which picture shows trousers?",
+          "support_tr": "Dinle. trousers. Hangi resim pantolon gösteriyor?",
+          "choices": [
+            "trousers",
+            "skirt"
+          ],
+          "correct": "trousers",
+          "feedback": "Yes, trousers. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "clothes-01-dress-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "dress",
+          "teacher_en": "Dress. A dress.",
+          "support_tr": "Elbise.",
+          "pronunciation_ipa": "/dres/",
+          "interaction": "Show a simple dress shown flat, with upper body and skirt section clearly visible. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-01-dress-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "dress",
+          "teacher_en": "Listen. dress. Which picture shows dress?",
+          "support_tr": "Dinle. dress. Hangi resim elbise gösteriyor?",
+          "choices": [
+            "dress",
+            "shirt"
+          ],
+          "correct": "dress",
+          "feedback": "Yes, dress. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "clothes-02",
+      "title": "Shoes and Accessories",
+      "duration_seconds": 300,
+      "new_targets": [
+        "shoes",
+        "socks",
+        "hat"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at clothes.",
+          "support_tr": "Giysilere bakalım.",
+          "interaction": "Show the three target clothing illustrations one at a time. No response or personal clothing disclosure is required."
+        },
+        {
+          "id": "clothes-02-shoes-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "shoes",
+          "teacher_en": "Shoes. Shoes.",
+          "support_tr": "Ayakkabılar.",
+          "pronunciation_ipa": "/ʃuːz/",
+          "interaction": "Show a pair of shoes shown side by side, clearly distinct from socks. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-02-shoes-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "shoes",
+          "teacher_en": "Listen. shoes. Which picture shows shoes?",
+          "support_tr": "Dinle. shoes. Hangi resim ayakkabılar gösteriyor?",
+          "choices": [
+            "shoes",
+            "socks"
+          ],
+          "correct": "shoes",
+          "feedback": "Yes, shoes. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "clothes-02-socks-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "socks",
+          "teacher_en": "Socks. Socks.",
+          "support_tr": "Çoraplar.",
+          "pronunciation_ipa": "/sɑːks/",
+          "interaction": "Show a pair of socks shown side by side, without feet or body parts required. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-02-socks-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "socks",
+          "teacher_en": "Listen. socks. Which picture shows socks?",
+          "support_tr": "Dinle. socks. Hangi resim çoraplar gösteriyor?",
+          "choices": [
+            "socks",
+            "shoes"
+          ],
+          "correct": "socks",
+          "feedback": "Yes, socks. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "clothes-02-hat-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "hat",
+          "teacher_en": "Hat. A hat.",
+          "support_tr": "Şapka.",
+          "pronunciation_ipa": "/hæt/",
+          "interaction": "Show a simple everyday hat with a clearly visible brim or crown. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-02-hat-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "hat",
+          "teacher_en": "Listen. hat. Which picture shows hat?",
+          "support_tr": "Dinle. hat. Hangi resim şapka gösteriyor?",
+          "choices": [
+            "hat",
+            "coat"
+          ],
+          "correct": "hat",
+          "feedback": "Yes, hat. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "clothes-03",
+      "title": "Clothes for Different Weather",
+      "duration_seconds": 300,
+      "new_targets": [
+        "coat",
+        "jacket",
+        "skirt"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at clothes.",
+          "support_tr": "Giysilere bakalım.",
+          "interaction": "Show the three target clothing illustrations one at a time. No response or personal clothing disclosure is required."
+        },
+        {
+          "id": "clothes-03-coat-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "coat",
+          "teacher_en": "Coat. A coat.",
+          "support_tr": "Palto / kaban.",
+          "pronunciation_ipa": "/koʊt/",
+          "interaction": "Show a longer outer coat shown flat, with front opening and sleeves clearly visible. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-03-coat-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "coat",
+          "teacher_en": "Listen. coat. Which picture shows coat?",
+          "support_tr": "Dinle. coat. Hangi resim palto / kaban gösteriyor?",
+          "choices": [
+            "coat",
+            "jacket"
+          ],
+          "correct": "coat",
+          "feedback": "Yes, coat. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "clothes-03-jacket-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "jacket",
+          "teacher_en": "Jacket. A jacket.",
+          "support_tr": "Ceket.",
+          "pronunciation_ipa": "/ˈdʒækɪt/",
+          "interaction": "Show a shorter outer jacket shown flat, clearly shorter than the coat illustration. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-03-jacket-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "jacket",
+          "teacher_en": "Listen. jacket. Which picture shows jacket?",
+          "support_tr": "Dinle. jacket. Hangi resim ceket gösteriyor?",
+          "choices": [
+            "jacket",
+            "coat"
+          ],
+          "correct": "jacket",
+          "feedback": "Yes, jacket. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "clothes-03-skirt-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "skirt",
+          "teacher_en": "Skirt. A skirt.",
+          "support_tr": "Etek.",
+          "pronunciation_ipa": "/skɝːt/",
+          "interaction": "Show a simple skirt shown flat, with a clear waistband and hem. Play the spoken word twice. Do not show brand names, prices or written labels."
+        },
+        {
+          "id": "clothes-03-skirt-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "skirt",
+          "teacher_en": "Listen. skirt. Which picture shows skirt?",
+          "support_tr": "Dinle. skirt. Hangi resim etek gösteriyor?",
+          "choices": [
+            "skirt",
+            "trousers"
+          ],
+          "correct": "skirt",
+          "feedback": "Yes, skirt. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "clothes-04",
+      "title": "Clothes Review",
+      "duration_seconds": 270,
+      "new_targets": [],
+      "review_targets": [
+        "shirt",
+        "trousers",
+        "dress",
+        "shoes",
+        "socks",
+        "hat",
+        "coat",
+        "jacket",
+        "skirt"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Let's remember our clothes words.",
+          "support_tr": "Giysi kelimelerimizi hatırlayalım.",
+          "interaction": "Show a calm overview of all nine clothing cards; no response required."
+        },
+        {
+          "id": "review-everyday",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "shirt",
+            "trousers",
+            "dress"
+          ],
+          "teacher_en": "Shirt. Trousers. Dress.",
+          "support_tr": "Gömlek. Pantolon. Elbise.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word is introduced."
+        },
+        {
+          "id": "review-accessories",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "shoes",
+            "socks",
+            "hat"
+          ],
+          "teacher_en": "Shoes. Socks. Hat.",
+          "support_tr": "Ayakkabılar. Çoraplar. Şapka.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word is introduced."
+        },
+        {
+          "id": "review-outerwear",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "coat",
+            "jacket",
+            "skirt"
+          ],
+          "teacher_en": "Coat. Jacket. Skirt.",
+          "support_tr": "Kaban. Ceket. Etek.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 30,
+          "teacher_en": "You listened carefully. Well done!",
+          "support_tr": "Dikkatle dinledin. Aferin!",
+          "interaction": "Warm close; no grade, rank or performance claim."
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "All nine target words are modelled before their guided two-choice checks.",
+    "Singular and plural forms are represented and spoken consistently.",
+    "The term 'trousers' is retained as the target; 'pants' is documented as a US synonym only.",
+    "Shoes and socks are shown as pairs and not confused with the singular forms.",
+    "Coat and jacket illustrations are clearly distinguishable without implying fixed universal styles.",
+    "Dress and skirt are not gender-restricted in the illustrations or teacher language.",
+    "No body judgement, fashion judgement, income assumption or clothing ownership disclosure appears.",
+    "No learner is asked to change clothes, remove footwear, show their body or use a camera.",
+    "The review session includes only previously modelled target words.",
+    "A 5–6 and 6–7 developmental review should be completed before production.",
+    "Audio pronunciation, illustration clarity, cultural neutrality and task usability require human QA before release."
+  ],
+  "limitations": [
+    "This is an editorial curriculum draft, not a CEFR certification.",
+    "No audio or illustration assets are included.",
+    "This file is not integrated into the app runtime.",
+    "The content has not been tested with children or guardians."
+  ]
+}

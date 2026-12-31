@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-greetings-micro-sessions-v1",
+  "title": {
+    "en": "Greetings",
+    "tr": "Selamlaşma ve Nezaket"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "modules": [
+    {
+      "id": "pre-a1-greetings",
+      "title": { "en": "Greetings", "tr": "Selamlaşma" },
+      "sessions": [
+        {
+          "id": "greetings-01",
+          "title": { "en": "Hello and Hi", "tr": "Merhaba ve Selam" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "hello", "en": "hello", "tr": "merhaba", "pronunciation": "/həˈloʊ/" },
+            { "id": "hi", "en": "hi", "tr": "selam", "pronunciation": "/haɪ/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's say hello!", "support_tr": "Hadi merhaba diyelim!" },
+            { "id": "model-hello", "stage": "model", "seconds": 45, "target": "hello", "teacher_en": "Say: Hello!", "support_tr": "Merhaba!" },
+            { "id": "model-hi", "stage": "model", "seconds": 45, "target": "hi", "teacher_en": "Say: Hi!", "support_tr": "Selam!" },
+            { "id": "guided-hello", "stage": "guided_choice", "seconds": 60, "target": "hello", "teacher_en": "Choose hello.", "support_tr": "Merhaba anlamına gelen kelimeyi seç.", "options": ["hello", "hi"], "correct": "hello", "feedback_correct_en": "Yes! Hello!" },
+            { "id": "guided-hi", "stage": "guided_choice", "seconds": 60, "target": "hi", "teacher_en": "Choose hi.", "support_tr": "Selam anlamına gelen kelimeyi seç.", "options": ["hi", "hello"], "correct": "hi", "feedback_correct_en": "Great! Hi!" },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Aferin!" }
+          ]
+        },
+        {
+          "id": "greetings-02",
+          "title": { "en": "Goodbye and Bye", "tr": "Hoşça Kal ve Görüşürüz" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "goodbye", "en": "goodbye", "tr": "hoşça kal", "pronunciation": "/ɡʊdˈbaɪ/" },
+            { "id": "bye", "en": "bye", "tr": "görüşürüz", "pronunciation": "/baɪ/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "How do we wave goodbye?", "support_tr": "Nasıl vedalaşırız?" },
+            { "id": "model-goodbye", "stage": "model", "seconds": 45, "target": "goodbye", "teacher_en": "Say: Goodbye!", "support_tr": "Hoşça kal!" },
+            { "id": "model-bye", "stage": "model", "seconds": 45, "target": "bye", "teacher_en": "Say: Bye!", "support_tr": "Görüşürüz!" },
+            { "id": "guided-goodbye", "stage": "guided_choice", "seconds": 60, "target": "goodbye", "teacher_en": "Choose goodbye.", "support_tr": "Hoşça kal seç.", "options": ["goodbye", "bye"], "correct": "goodbye", "feedback_correct_en": "Yes! Goodbye!" },
+            { "id": "guided-bye", "stage": "guided_choice", "seconds": 60, "target": "bye", "teacher_en": "Choose bye.", "support_tr": "Görüşürüz seç.", "options": ["bye", "goodbye"], "correct": "bye", "feedback_correct_en": "Great! Bye!" },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Harika!" }
+          ]
+        },
+        {
+          "id": "greetings-03",
+          "title": { "en": "Please and Thank You", "tr": "Lütfen ve Teşekkür Ederim" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "please", "en": "please", "tr": "lütfen", "pronunciation": "/pliːz/" },
+            { "id": "thank you", "en": "thank you", "tr": "teşekkür ederim", "pronunciation": "/θæŋk juː/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Magic polite words!", "support_tr": "Nazik kelimeler!" },
+            { "id": "model-please", "stage": "model", "seconds": 45, "target": "please", "teacher_en": "Say: Please.", "support_tr": "Lütfen." },
+            { "id": "model-thankyou", "stage": "model", "seconds": 45, "target": "thank you", "teacher_en": "Say: Thank you.", "support_tr": "Teşekkür ederim." },
+            { "id": "guided-please", "stage": "guided_choice", "seconds": 60, "target": "please", "teacher_en": "Find please.", "support_tr": "Lütfen ifadesini bul.", "options": ["please", "thank you"], "correct": "please", "feedback_correct_en": "Yes! Please." },
+            { "id": "guided-thankyou", "stage": "guided_choice", "seconds": 60, "target": "thank you", "teacher_en": "Find thank you.", "support_tr": "Teşekkür ederim ifadesini bul.", "options": ["thank you", "please"], "correct": "thank you", "feedback_correct_en": "Awesome! Thank you." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Very polite!", "support_tr": "Çok nazik!" }
+          ]
+        },
+        {
+          "id": "greetings-04",
+          "title": { "en": "Greetings Review", "tr": "Selamlaşma Tekrarı" },
+          "duration_seconds": 240,
+          "new_targets": [],
+          "review_targets": ["hello", "hi", "goodbye", "bye", "please", "thank you"],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review greetings!", "support_tr": "Selamlaşma kelimelerini tekrar edelim!" },
+            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["hello", "hi", "goodbye"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["hello", "hi", "goodbye"] },
+            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["bye", "please", "thank you"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["bye", "please", "thank you"] },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Greetings complete!", "support_tr": "Selamlaşma ünitesi tamamlandı!" }
+          ]
+        }
+      ]
+    }
+  ]
+}

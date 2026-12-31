@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-home-micro-sessions-v1",
+  "title": {
+    "en": "My Home",
+    "tr": "Evim"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "modules": [
+    {
+      "id": "pre-a1-home",
+      "title": { "en": "Home", "tr": "Ev" },
+      "sessions": [
+        {
+          "id": "home-01",
+          "title": { "en": "House and Door", "tr": "Ev ve Kapı" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "house", "en": "house", "tr": "ev", "pronunciation": "/haʊs/" },
+            { "id": "door", "en": "door", "tr": "kapı", "pronunciation": "/dɔːr/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's visit a cozy house!", "support_tr": "Sevimli bir eve bakalım!" },
+            { "id": "model-house", "stage": "model", "seconds": 45, "target": "house", "teacher_en": "Look! A house.", "support_tr": "Bak! Bir ev." },
+            { "id": "model-door", "stage": "model", "seconds": 45, "target": "door", "teacher_en": "Look! A door.", "support_tr": "Bak! Bir kapı." },
+            { "id": "guided-house", "stage": "guided_choice", "seconds": 60, "target": "house", "teacher_en": "Find the house.", "support_tr": "Evi bul.", "options": ["house", "door"], "correct": "house", "feedback_correct_en": "Yes! House." },
+            { "id": "guided-door", "stage": "guided_choice", "seconds": 60, "target": "door", "teacher_en": "Find the door.", "support_tr": "Kapıyı bul.", "options": ["door", "house"], "correct": "door", "feedback_correct_en": "Great! Door." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Aferin!" }
+          ]
+        },
+        {
+          "id": "home-02",
+          "title": { "en": "Window and Bed", "tr": "Pencere ve Yatak" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "window", "en": "window", "tr": "pencere", "pronunciation": "/ˈwɪndoʊ/" },
+            { "id": "bed", "en": "bed", "tr": "yatak", "pronunciation": "/bed/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Inside the bedroom!", "support_tr": "Odanın içine bakalım!" },
+            { "id": "model-window", "stage": "model", "seconds": 45, "target": "window", "teacher_en": "Look! A window.", "support_tr": "Bak! Pencere." },
+            { "id": "model-bed", "stage": "model", "seconds": 45, "target": "bed", "teacher_en": "Look! A bed.", "support_tr": "Bak! Yatak." },
+            { "id": "guided-window", "stage": "guided_choice", "seconds": 60, "target": "window", "teacher_en": "Choose window.", "support_tr": "Pencereyi seç.", "options": ["window", "bed"], "correct": "window", "feedback_correct_en": "Spot on! Window." },
+            { "id": "guided-bed", "stage": "guided_choice", "seconds": 60, "target": "bed", "teacher_en": "Choose bed.", "support_tr": "Yatağı seç.", "options": ["bed", "window"], "correct": "bed", "feedback_correct_en": "Yes! Bed." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Great job!", "support_tr": "Harika!" }
+          ]
+        },
+        {
+          "id": "home-03",
+          "title": { "en": "Table and Chair", "tr": "Masa ve Sandalye" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "table", "en": "table", "tr": "masa", "pronunciation": "/ˈteɪbəl/" },
+            { "id": "chair", "en": "chair", "tr": "sandalye", "pronunciation": "/tʃer/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Time to sit together!", "support_tr": "Birlikte oturma zamanı!" },
+            { "id": "model-table", "stage": "model", "seconds": 45, "target": "table", "teacher_en": "Look! A table.", "support_tr": "Bak! Masa." },
+            { "id": "model-chair", "stage": "model", "seconds": 45, "target": "chair", "teacher_en": "Look! A chair.", "support_tr": "Bak! Sandalye." },
+            { "id": "guided-table", "stage": "guided_choice", "seconds": 60, "target": "table", "teacher_en": "Find table.", "support_tr": "Masayı bul.", "options": ["table", "chair"], "correct": "table", "feedback_correct_en": "Yes! Table." },
+            { "id": "guided-chair", "stage": "guided_choice", "seconds": 60, "target": "chair", "teacher_en": "Find chair.", "support_tr": "Sandalyeyi bul.", "options": ["chair", "table"], "correct": "chair", "feedback_correct_en": "Awesome! Chair." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Nice work!", "support_tr": "Çok güzel!" }
+          ]
+        },
+        {
+          "id": "home-04",
+          "title": { "en": "Home Review", "tr": "Ev Tekrarı" },
+          "duration_seconds": 240,
+          "new_targets": [],
+          "review_targets": ["house", "door", "window", "bed", "table", "chair"],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review home words!", "support_tr": "Ev kelimelerini tekrar edelim!" },
+            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["house", "door", "window"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["house", "door", "window"] },
+            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["bed", "table", "chair"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["bed", "table", "chair"] },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Home unit complete!", "support_tr": "Ev ünitesi tamamlandı!" }
+          ]
+        }
+      ]
+    }
+  ]
+}

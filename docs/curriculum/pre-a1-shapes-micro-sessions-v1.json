@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-shapes-micro-sessions-v1",
+  "title": "Shapes",
+  "domain": "early_mathematical_vocabulary_and_visual_discrimination",
+  "level_design_label": "Pre-A1",
+  "target_age": {
+    "min": 5,
+    "max": 7
+  },
+  "language": {
+    "learning": "en",
+    "scaffolding": "tr",
+    "voice_locale": "en-US"
+  },
+  "status": "editorial_draft",
+  "instructional_intent": "Introduce nine basic shape words through spoken models and clear visual identification. Support visual discrimination without requiring learners to read labels, draw shapes or complete formal geometry tasks.",
+  "learning_outcomes": [
+    "Recognise nine familiar shape words when spoken clearly.",
+    "Identify a target shape among two clearly different visual choices.",
+    "Notice simple shape features such as curved edges, straight sides and corners.",
+    "Review shape names in a low-pressure listening and looking activity."
+  ],
+  "instructional_principles": {
+    "concrete_to_visual": "Begin with a single large, isolated shape before showing shapes in groups or everyday objects.",
+    "feature_language": "Use simple descriptive language only when helpful; do not require learners to memorise side counts or geometry definitions.",
+    "visual_discrimination": "Use distinct silhouettes and avoid distractor pairs that are visually near-identical during first exposure.",
+    "shape_invariance": "Across examples, vary size and orientation while preserving the defining shape. Do not teach a square as a diamond merely by rotating it.",
+    "language_load": "Teach one shape name at a time. Avoid adding written spelling, complex spatial terms or formal geometry vocabulary."
+  },
+  "accessibility_and_safety": {
+    "visuals": "Large, high-contrast silhouettes on uncluttered backgrounds. Never rely on colour alone to distinguish options.",
+    "interaction": "Two-choice visual selection with large touch targets; no drag-and-drop or drawing required.",
+    "replay": "Learner-controlled replay for every model and prompt.",
+    "feedback": "Warm, neutral feedback. Incorrect choices invite another look and listen, never failure.",
+    "reading_required": false,
+    "writing_required": false,
+    "drawing_required": false,
+    "speaking_required": false,
+    "physical_materials_required": false,
+    "camera_or_sensor_required": false,
+    "assessment_constraints": [
+      "No countdowns",
+      "No lives or penalty points",
+      "No public ranking",
+      "No speed-based scoring"
+    ]
+  },
+  "production_guidance": {
+    "visuals": "Use plain shape silhouettes with consistent stroke weight. For circle, square, triangle, rectangle, star, heart, oval, diamond and hexagon, ensure each illustration matches the intended geometry. Do not place labels inside the shape.",
+    "audio": "Neutral adult en-US voice; calm pace; consistent pronunciation; clean recording; no music or sound effects.",
+    "turkish_support": "Turkish support is for adult/guardian scaffolding and should not replace the English audio model.",
+    "numeral_or_text_policy": "No written word is required for the learner. Optional labels may be used in guardian-facing metadata only.",
+    "asset_status": "No audio or illustration assets are included in this editorial JSON."
+  },
+  "sessions": [
+    {
+      "id": "shapes-01",
+      "title": "First Shapes",
+      "duration_seconds": 300,
+      "new_targets": [
+        "circle",
+        "square",
+        "triangle"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at shapes.",
+          "support_tr": "Şekillere bakalım.",
+          "interaction": "Show the three target shapes one at a time in large, uncluttered form; no response required."
+        },
+        {
+          "id": "shapes-01-circle-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "circle",
+          "teacher_en": "Circle. This is a circle.",
+          "support_tr": "Daire.",
+          "interaction": "Show one simple round closed shape with no corners. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-01-circle-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "circle",
+          "teacher_en": "Listen. circle. Which picture is a circle?",
+          "support_tr": "Dinle. circle. Hangi resim daire?",
+          "choices": [
+            "circle",
+            "square"
+          ],
+          "correct": "circle",
+          "feedback": "Yes, a circle. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "shapes-01-square-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "square",
+          "teacher_en": "Square. This is a square.",
+          "support_tr": "Kare.",
+          "interaction": "Show four equal straight sides and four right-angle corners. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-01-square-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "square",
+          "teacher_en": "Listen. square. Which picture is a square?",
+          "support_tr": "Dinle. square. Hangi resim kare?",
+          "choices": [
+            "square",
+            "circle"
+          ],
+          "correct": "square",
+          "feedback": "Yes, a square. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "shapes-01-triangle-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "triangle",
+          "teacher_en": "Triangle. This is a triangle.",
+          "support_tr": "Üçgen.",
+          "interaction": "Show three straight sides and three corners. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-01-triangle-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "triangle",
+          "teacher_en": "Listen. triangle. Which picture is a triangle?",
+          "support_tr": "Dinle. triangle. Hangi resim üçgen?",
+          "choices": [
+            "triangle",
+            "circle"
+          ],
+          "correct": "triangle",
+          "feedback": "Yes, a triangle. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great shape spotting!",
+          "support_tr": "Şekilleri harika buldun!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "shapes-02",
+      "title": "More Shapes",
+      "duration_seconds": 300,
+      "new_targets": [
+        "rectangle",
+        "star",
+        "heart"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at shapes.",
+          "support_tr": "Şekillere bakalım.",
+          "interaction": "Show the three target shapes one at a time in large, uncluttered form; no response required."
+        },
+        {
+          "id": "shapes-02-rectangle-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "rectangle",
+          "teacher_en": "Rectangle. This is a rectangle.",
+          "support_tr": "Dikdörtgen.",
+          "interaction": "Show four right-angle corners; opposite sides equal; clearly longer than it is tall. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-02-rectangle-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "rectangle",
+          "teacher_en": "Listen. rectangle. Which picture is a rectangle?",
+          "support_tr": "Dinle. rectangle. Hangi resim dikdörtgen?",
+          "choices": [
+            "rectangle",
+            "star"
+          ],
+          "correct": "rectangle",
+          "feedback": "Yes, a rectangle. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "shapes-02-star-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "star",
+          "teacher_en": "Star. This is a star.",
+          "support_tr": "Yıldız.",
+          "interaction": "Show a simple five-point star silhouette. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-02-star-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "star",
+          "teacher_en": "Listen. star. Which picture is a star?",
+          "support_tr": "Dinle. star. Hangi resim yıldız?",
+          "choices": [
+            "star",
+            "rectangle"
+          ],
+          "correct": "star",
+          "feedback": "Yes, a star. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "shapes-02-heart-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "heart",
+          "teacher_en": "Heart. This is a heart.",
+          "support_tr": "Kalp şekli.",
+          "interaction": "Show a simple symmetrical heart silhouette. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-02-heart-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "heart",
+          "teacher_en": "Listen. heart. Which picture is a heart?",
+          "support_tr": "Dinle. heart. Hangi resim kalp şekli?",
+          "choices": [
+            "heart",
+            "rectangle"
+          ],
+          "correct": "heart",
+          "feedback": "Yes, a heart. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great shape spotting!",
+          "support_tr": "Şekilleri harika buldun!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "shapes-03",
+      "title": "Shapes Around Us",
+      "duration_seconds": 300,
+      "new_targets": [
+        "oval",
+        "diamond",
+        "hexagon"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at shapes.",
+          "support_tr": "Şekillere bakalım.",
+          "interaction": "Show the three target shapes one at a time in large, uncluttered form; no response required."
+        },
+        {
+          "id": "shapes-03-oval-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "oval",
+          "teacher_en": "Oval. This is a oval.",
+          "support_tr": "Oval.",
+          "interaction": "Show a smooth, elongated closed curve with no corners. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-03-oval-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "oval",
+          "teacher_en": "Listen. oval. Which picture is a oval?",
+          "support_tr": "Dinle. oval. Hangi resim oval?",
+          "choices": [
+            "oval",
+            "diamond"
+          ],
+          "correct": "oval",
+          "feedback": "Yes, a oval. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "shapes-03-diamond-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "diamond",
+          "teacher_en": "Diamond. This is a diamond.",
+          "support_tr": "Eşkenar dörtgen (baklava dilimi görünümü).",
+          "interaction": "Show a clear rhombus with four equal sides and non-right angles; do not use a rotated square. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-03-diamond-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "diamond",
+          "teacher_en": "Listen. diamond. Which picture is a diamond?",
+          "support_tr": "Dinle. diamond. Hangi resim eşkenar dörtgen (baklava dilimi görünümü)?",
+          "choices": [
+            "diamond",
+            "oval"
+          ],
+          "correct": "diamond",
+          "feedback": "Yes, a diamond. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "shapes-03-hexagon-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "hexagon",
+          "teacher_en": "Hexagon. This is a hexagon.",
+          "support_tr": "Altıgen.",
+          "interaction": "Show a simple closed shape with six straight sides and six corners. Play the spoken shape word twice; outline the full shape once without adding written labels."
+        },
+        {
+          "id": "shapes-03-hexagon-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "hexagon",
+          "teacher_en": "Listen. hexagon. Which picture is a hexagon?",
+          "support_tr": "Dinle. hexagon. Hangi resim altıgen?",
+          "choices": [
+            "hexagon",
+            "oval"
+          ],
+          "correct": "hexagon",
+          "feedback": "Yes, a hexagon. Let's look again.",
+          "interaction": "Offer two large, distinct shape choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great shape spotting!",
+          "support_tr": "Şekilleri harika buldun!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "shapes-04",
+      "title": "Shape Review",
+      "duration_seconds": 270,
+      "new_targets": [],
+      "review_targets": [
+        "circle",
+        "square",
+        "triangle",
+        "rectangle",
+        "star",
+        "heart",
+        "oval",
+        "diamond",
+        "hexagon"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Let's remember our shapes.",
+          "support_tr": "Şekillerimizi hatırlayalım.",
+          "interaction": "Show a calm overview of all nine shape cards; no response required."
+        },
+        {
+          "id": "review-basic",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "circle",
+            "square",
+            "triangle"
+          ],
+          "teacher_en": "Circle. Square. Triangle.",
+          "support_tr": "Daire. Kare. Üçgen.",
+          "interaction": "Model each shape word before its two-choice visual identification prompt. No new shape is introduced."
+        },
+        {
+          "id": "review-more",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "rectangle",
+            "star",
+            "heart"
+          ],
+          "teacher_en": "Rectangle. Star. Heart.",
+          "support_tr": "Dikdörtgen. Yıldız. Kalp.",
+          "interaction": "Model each shape word before its two-choice visual identification prompt. No new shape is introduced."
+        },
+        {
+          "id": "review-final",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "oval",
+            "diamond",
+            "hexagon"
+          ],
+          "teacher_en": "Oval. Diamond. Hexagon.",
+          "support_tr": "Oval. Eşkenar dörtgen. Altıgen.",
+          "interaction": "Model each shape word before its two-choice visual identification prompt. No new shape is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 30,
+          "teacher_en": "You found the shapes. Well done!",
+          "support_tr": "Şekilleri buldun. Aferin!",
+          "interaction": "Warm close; no grade, rank or performance claim."
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "All nine shape words are modelled clearly before the guided visual identification check.",
+    "Each target illustration accurately represents its intended shape.",
+    "A square is not represented as a diamond solely by rotating it.",
+    "Diamond is illustrated as a rhombus with equal sides and non-right angles to avoid ambiguity with square.",
+    "Oval is visibly elongated and has no corners.",
+    "Hexagon has exactly six straight sides and six corners.",
+    "Distractor shapes are visually distinct at first introduction.",
+    "Shape examples vary in size and orientation during review without changing identity.",
+    "No learner reading, writing, drawing, speaking, camera or microphone is required.",
+    "A 5–6 and 6–7 developmental review should be completed before production.",
+    "Audio pronunciation, geometry accuracy, illustration clarity and task usability require human QA before release."
+  ],
+  "limitations": [
+    "This is an editorial curriculum draft, not a CEFR certification or formal geometry assessment.",
+    "No audio or illustration assets are included.",
+    "This file is not integrated into the app runtime.",
+    "The content has not been tested with children or guardians."
+  ]
+}

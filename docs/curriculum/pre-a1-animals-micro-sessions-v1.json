@@ -1,0 +1,603 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-animals-micro-sessions-v1",
+  "title": {
+    "en": "Meet the Animals",
+    "tr": "Hayvanlarla Tanışalım"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "editorial_draft",
+  "release_status": "not_yet_integrated_or_child_tested",
+  "design_principles": {
+    "session_duration_minutes": {
+      "min": 4,
+      "max": 6
+    },
+    "maximum_new_spoken_targets_per_session": 3,
+    "independent_reading_required": false,
+    "independent_writing_required": false,
+    "speaking_required": false,
+    "replay_learner_controlled": true,
+    "assessment": "formative_picture_choice",
+    "feedback": "warm_specific_non_punitive",
+    "no_countdown_or_lives": true
+  },
+  "modules": [
+    {
+      "id": "pre-a1-animals",
+      "title": {
+        "en": "Animals",
+        "tr": "Hayvanlar"
+      },
+      "learning_outcomes": [
+        {
+          "en": "Recognize and select the spoken names of familiar animals.",
+          "tr": "Tanıdık hayvanların İngilizce adlarını dinleyerek tanır ve seçer."
+        },
+        {
+          "en": "Match a spoken animal word to a clear, age-appropriate picture.",
+          "tr": "Duyduğu hayvan kelimesini yaşa uygun, anlaşılır bir görselle eşleştirir."
+        }
+      ],
+      "sessions": [
+        {
+          "id": "animals-01",
+          "title": {
+            "en": "Cat, Dog, Bird",
+            "tr": "Kedi, Köpek, Kuş"
+          },
+          "duration_seconds": 300,
+          "new_targets": [
+            {
+              "id": "cat",
+              "en": "cat",
+              "tr": "kedi",
+              "pronunciation": "/kæt/"
+            },
+            {
+              "id": "dog",
+              "en": "dog",
+              "tr": "köpek",
+              "pronunciation": "/dɔːɡ/"
+            },
+            {
+              "id": "bird",
+              "en": "bird",
+              "tr": "kuş",
+              "pronunciation": "/bɜːrd/"
+            }
+          ],
+          "prerequisite_targets": [],
+          "timeline": [
+            {
+              "id": "welcome",
+              "stage": "greeting",
+              "seconds": 20,
+              "teacher_en": "Hello, animal explorer! Let's meet some animals.",
+              "support_tr": "Merhaba hayvan kâşifi! Haydi hayvanlarla tanışalım.",
+              "learner_action": "Dinler ve görsellere bakar."
+            },
+            {
+              "id": "model-cat",
+              "stage": "model",
+              "seconds": 35,
+              "target": "cat",
+              "teacher_en": "Look! A cat. Cat.",
+              "support_tr": "Bak! Bir kedi. Kedi.",
+              "learner_action": "Kedi görselini inceler; yanıt vermesi istenmez."
+            },
+            {
+              "id": "model-dog",
+              "stage": "model",
+              "seconds": 35,
+              "target": "dog",
+              "teacher_en": "Look! A dog. Dog.",
+              "support_tr": "Bak! Bir köpek. Köpek.",
+              "learner_action": "Köpek görselini inceler; yanıt vermesi istenmez."
+            },
+            {
+              "id": "model-bird",
+              "stage": "model",
+              "seconds": 35,
+              "target": "bird",
+              "teacher_en": "Look! A bird. Bird.",
+              "support_tr": "Bak! Bir kuş. Kuş.",
+              "learner_action": "Kuş görselini inceler; yanıt vermesi istenmez."
+            },
+            {
+              "id": "guided-cat",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "cat",
+              "teacher_en": "Can you find the cat?",
+              "support_tr": "Kediyi bulabilir misin?",
+              "options": [
+                "cat",
+                "dog"
+              ],
+              "correct": "cat",
+              "feedback_correct_en": "Yes! You found the cat.",
+              "feedback_retry_en": "Let's listen again. Cat.",
+              "learner_action": "İki büyük hayvan görselinden birine dokunur."
+            },
+            {
+              "id": "guided-dog",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "dog",
+              "teacher_en": "Can you find the dog?",
+              "support_tr": "Köpeği bulabilir misin?",
+              "options": [
+                "bird",
+                "dog"
+              ],
+              "correct": "dog",
+              "feedback_correct_en": "That's the dog. Well done!",
+              "feedback_retry_en": "Look and listen again. Dog.",
+              "learner_action": "İki görsel arasından seçim yapar."
+            },
+            {
+              "id": "guided-bird",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "bird",
+              "teacher_en": "Can you find the bird?",
+              "support_tr": "Kuşu bulabilir misin?",
+              "options": [
+                "bird",
+                "cat"
+              ],
+              "correct": "bird",
+              "feedback_correct_en": "You found the bird!",
+              "feedback_retry_en": "Here is the bird. Let's try again.",
+              "learner_action": "İki görsel arasından seçim yapar."
+            },
+            {
+              "id": "review",
+              "stage": "review",
+              "seconds": 45,
+              "review_targets": [
+                "cat",
+                "dog",
+                "bird"
+              ],
+              "teacher_en": "Listen. Find the animal.",
+              "support_tr": "Dinle. Hayvanı bul.",
+              "options": [
+                "cat",
+                "dog",
+                "bird"
+              ],
+              "correct_varies_by_prompt": true,
+              "learner_action": "Sırayla duyduğu hayvanı üç görsel arasından seçer."
+            },
+            {
+              "id": "close",
+              "stage": "completion",
+              "seconds": 10,
+              "teacher_en": "Wonderful animal spotting. See you soon!",
+              "support_tr": "Harika hayvanlar buldun. Yakında görüşürüz!",
+              "learner_action": "Oturumu tamamlar."
+            }
+          ],
+          "visual_direction": "Kedi, köpek ve kuş için tek hayvanlı, sade, sıcak ve gerçekçi-illüstratif görseller. Hayvanlar sevimli ama anatomik olarak tanınabilir olmalı. Her kart aynı ölçü ve arka planı kullanmalı; türü ayırt ettiren özellikler görünür olmalı.",
+          "audio_direction": "Neutral en-US adult voice; warm, calm and clear. Exact English teacher lines only. No animal sound effects, music or exaggerated character voices.",
+          "media_status": "audio_and_illustrations_not_created"
+        },
+        {
+          "id": "animals-02",
+          "title": {
+            "en": "Fish, Rabbit, Turtle",
+            "tr": "Balık, Tavşan, Kaplumbağa"
+          },
+          "duration_seconds": 300,
+          "new_targets": [
+            {
+              "id": "fish",
+              "en": "fish",
+              "tr": "balık",
+              "pronunciation": "/fɪʃ/"
+            },
+            {
+              "id": "rabbit",
+              "en": "rabbit",
+              "tr": "tavşan",
+              "pronunciation": "/ˈræbɪt/"
+            },
+            {
+              "id": "turtle",
+              "en": "turtle",
+              "tr": "kaplumbağa",
+              "pronunciation": "/ˈtɜːrtəl/"
+            }
+          ],
+          "prerequisite_targets": [
+            "cat",
+            "dog",
+            "bird"
+          ],
+          "timeline": [
+            {
+              "id": "welcome",
+              "stage": "greeting",
+              "seconds": 20,
+              "teacher_en": "Hello again! Let's meet three more animals.",
+              "support_tr": "Tekrar merhaba! Üç hayvanla daha tanışalım.",
+              "learner_action": "Dinler."
+            },
+            {
+              "id": "model-fish",
+              "stage": "model",
+              "seconds": 35,
+              "target": "fish",
+              "teacher_en": "Look! A fish. Fish.",
+              "support_tr": "Bak! Bir balık. Balık.",
+              "learner_action": "Balık görselini inceler."
+            },
+            {
+              "id": "model-rabbit",
+              "stage": "model",
+              "seconds": 35,
+              "target": "rabbit",
+              "teacher_en": "Look! A rabbit. Rabbit.",
+              "support_tr": "Bak! Bir tavşan. Tavşan.",
+              "learner_action": "Tavşan görselini inceler."
+            },
+            {
+              "id": "model-turtle",
+              "stage": "model",
+              "seconds": 35,
+              "target": "turtle",
+              "teacher_en": "Look! A turtle. Turtle.",
+              "support_tr": "Bak! Bir kaplumbağa. Kaplumbağa.",
+              "learner_action": "Kaplumbağa görselini inceler."
+            },
+            {
+              "id": "guided-fish",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "fish",
+              "teacher_en": "Find the fish.",
+              "support_tr": "Balığı bul.",
+              "options": [
+                "fish",
+                "rabbit"
+              ],
+              "correct": "fish",
+              "feedback_correct_en": "Yes, a fish!",
+              "feedback_retry_en": "Let's listen again. Fish.",
+              "learner_action": "İki görsel arasından seçim yapar."
+            },
+            {
+              "id": "guided-rabbit",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "rabbit",
+              "teacher_en": "Find the rabbit.",
+              "support_tr": "Tavşanı bul.",
+              "options": [
+                "turtle",
+                "rabbit"
+              ],
+              "correct": "rabbit",
+              "feedback_correct_en": "You found the rabbit!",
+              "feedback_retry_en": "Look again. Rabbit.",
+              "learner_action": "İki görsel arasından seçim yapar."
+            },
+            {
+              "id": "guided-turtle",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "turtle",
+              "teacher_en": "Find the turtle.",
+              "support_tr": "Kaplumbağayı bul.",
+              "options": [
+                "turtle",
+                "fish"
+              ],
+              "correct": "turtle",
+              "feedback_correct_en": "That's a turtle!",
+              "feedback_retry_en": "Let's listen once more. Turtle.",
+              "learner_action": "İki görsel arasından seçim yapar."
+            },
+            {
+              "id": "review",
+              "stage": "review",
+              "seconds": 45,
+              "review_targets": [
+                "fish",
+                "rabbit",
+                "turtle"
+              ],
+              "teacher_en": "Listen. Find the animal.",
+              "support_tr": "Dinle. Hayvanı bul.",
+              "options": [
+                "fish",
+                "rabbit",
+                "turtle"
+              ],
+              "correct_varies_by_prompt": true,
+              "learner_action": "Duyduğu hayvanı üç görsel arasından seçer."
+            },
+            {
+              "id": "close",
+              "stage": "completion",
+              "seconds": 10,
+              "teacher_en": "Great listening, animal explorer!",
+              "support_tr": "Harika dinledin, hayvan kâşifi!",
+              "learner_action": "Oturumu tamamlar."
+            }
+          ],
+          "visual_direction": "Balık, tavşan ve kaplumbağa görselleri tek hayvanlı ve sade olmalı. Balık için su ortamı ikincil ve dikkat dağıtmayacak şekilde; tavşanda uzun kulaklar; kaplumbağada kabuk net görünmeli. Kartların ölçüleri eşit olmalı.",
+          "audio_direction": "Neutral en-US adult voice; calm and clear. Exact English teacher lines only; no animal sound effects or music.",
+          "media_status": "audio_and_illustrations_not_created"
+        },
+        {
+          "id": "animals-03",
+          "title": {
+            "en": "Lion, Elephant, Giraffe",
+            "tr": "Aslan, Fil, Zürafa"
+          },
+          "duration_seconds": 300,
+          "new_targets": [
+            {
+              "id": "lion",
+              "en": "lion",
+              "tr": "aslan",
+              "pronunciation": "/ˈlaɪən/"
+            },
+            {
+              "id": "elephant",
+              "en": "elephant",
+              "tr": "fil",
+              "pronunciation": "/ˈelɪfənt/"
+            },
+            {
+              "id": "giraffe",
+              "en": "giraffe",
+              "tr": "zürafa",
+              "pronunciation": "/dʒəˈræf/"
+            }
+          ],
+          "prerequisite_targets": [
+            "cat",
+            "dog",
+            "bird",
+            "fish",
+            "rabbit",
+            "turtle"
+          ],
+          "timeline": [
+            {
+              "id": "welcome",
+              "stage": "greeting",
+              "seconds": 20,
+              "teacher_en": "Welcome back! Let's meet three big animals.",
+              "support_tr": "Tekrar hoş geldin! Üç büyük hayvanla tanışalım.",
+              "learner_action": "Dinler."
+            },
+            {
+              "id": "model-lion",
+              "stage": "model",
+              "seconds": 35,
+              "target": "lion",
+              "teacher_en": "Look! A lion. Lion.",
+              "support_tr": "Bak! Bir aslan. Aslan.",
+              "learner_action": "Aslan görselini inceler."
+            },
+            {
+              "id": "model-elephant",
+              "stage": "model",
+              "seconds": 35,
+              "target": "elephant",
+              "teacher_en": "Look! An elephant. Elephant.",
+              "support_tr": "Bak! Bir fil. Fil.",
+              "learner_action": "Fil görselini inceler."
+            },
+            {
+              "id": "model-giraffe",
+              "stage": "model",
+              "seconds": 35,
+              "target": "giraffe",
+              "teacher_en": "Look! A giraffe. Giraffe.",
+              "support_tr": "Bak! Bir zürafa. Zürafa.",
+              "learner_action": "Zürafa görselini inceler."
+            },
+            {
+              "id": "guided-lion",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "lion",
+              "teacher_en": "Can you find the lion?",
+              "support_tr": "Aslanı bulabilir misin?",
+              "options": [
+                "lion",
+                "giraffe"
+              ],
+              "correct": "lion",
+              "feedback_correct_en": "Yes! That's a lion.",
+              "feedback_retry_en": "Let's listen again. Lion.",
+              "learner_action": "İki görsel arasından seçim yapar."
+            },
+            {
+              "id": "guided-elephant",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "elephant",
+              "teacher_en": "Can you find the elephant?",
+              "support_tr": "Fili bulabilir misin?",
+              "options": [
+                "elephant",
+                "lion"
+              ],
+              "correct": "elephant",
+              "feedback_correct_en": "You found the elephant!",
+              "feedback_retry_en": "Look and listen again. Elephant.",
+              "learner_action": "İki görsel arasından seçim yapar."
+            },
+            {
+              "id": "guided-giraffe",
+              "stage": "guided_choice",
+              "seconds": 40,
+              "target": "giraffe",
+              "teacher_en": "Can you find the giraffe?",
+              "support_tr": "Zürafayı bulabilir misin?",
+              "options": [
+                "giraffe",
+                "elephant"
+              ],
+              "correct": "giraffe",
+              "feedback_correct_en": "That's a giraffe. Well done!",
+              "feedback_retry_en": "Here is the giraffe. Let's try again.",
+              "learner_action": "İki görsel arasından seçim yapar."
+            },
+            {
+              "id": "review",
+              "stage": "review",
+              "seconds": 45,
+              "review_targets": [
+                "lion",
+                "elephant",
+                "giraffe"
+              ],
+              "teacher_en": "Listen. Find the animal.",
+              "support_tr": "Dinle. Hayvanı bul.",
+              "options": [
+                "lion",
+                "elephant",
+                "giraffe"
+              ],
+              "correct_varies_by_prompt": true,
+              "learner_action": "Duyduğu hayvanı üç görsel arasından seçer."
+            },
+            {
+              "id": "close",
+              "stage": "completion",
+              "seconds": 10,
+              "teacher_en": "You met three amazing animals. Goodbye!",
+              "support_tr": "Üç harika hayvanla tanıştın. Hoşça kal!",
+              "learner_action": "Oturumu tamamlar."
+            }
+          ],
+          "visual_direction": "Aslan, fil ve zürafa için çocuk dostu ama tür özellikleri doğru, sakin pozlu görseller. Korkutucu diş, saldırı, avlanma veya tehdit sahnesi kullanılmamalı. Fil hortumu ve zürafanın uzun boynu net görünmeli.",
+          "audio_direction": "Neutral en-US adult voice; warm, calm and clear. Exact English teacher lines only; no roaring or other animal sound effects.",
+          "media_status": "audio_and_illustrations_not_created"
+        },
+        {
+          "id": "animals-04",
+          "title": {
+            "en": "Animal Discovery Review",
+            "tr": "Hayvanları Keşfetme Tekrarı"
+          },
+          "duration_seconds": 270,
+          "new_targets": [],
+          "prerequisite_targets": [
+            "cat",
+            "dog",
+            "bird",
+            "fish",
+            "rabbit",
+            "turtle",
+            "lion",
+            "elephant",
+            "giraffe"
+          ],
+          "timeline": [
+            {
+              "id": "welcome",
+              "stage": "greeting",
+              "seconds": 20,
+              "teacher_en": "Hello, animal explorer!",
+              "support_tr": "Merhaba, hayvan kâşifi!",
+              "learner_action": "Dinler."
+            },
+            {
+              "id": "review-pets",
+              "stage": "review",
+              "seconds": 70,
+              "review_targets": [
+                "cat",
+                "dog",
+                "bird"
+              ],
+              "teacher_en": "Listen. Find the animal.",
+              "support_tr": "Dinle. Hayvanı bul.",
+              "options": [
+                "cat",
+                "dog",
+                "bird"
+              ],
+              "correct_varies_by_prompt": true,
+              "learner_action": "İlk üç hayvandan duyduğunu seçer."
+            },
+            {
+              "id": "review-small",
+              "stage": "review",
+              "seconds": 70,
+              "review_targets": [
+                "fish",
+                "rabbit",
+                "turtle"
+              ],
+              "teacher_en": "Listen. Find the animal.",
+              "support_tr": "Dinle. Hayvanı bul.",
+              "options": [
+                "fish",
+                "rabbit",
+                "turtle"
+              ],
+              "correct_varies_by_prompt": true,
+              "learner_action": "İkinci üç hayvandan duyduğunu seçer."
+            },
+            {
+              "id": "review-big",
+              "stage": "review",
+              "seconds": 70,
+              "review_targets": [
+                "lion",
+                "elephant",
+                "giraffe"
+              ],
+              "teacher_en": "Listen. Find the animal.",
+              "support_tr": "Dinle. Hayvanı bul.",
+              "options": [
+                "lion",
+                "elephant",
+                "giraffe"
+              ],
+              "correct_varies_by_prompt": true,
+              "learner_action": "Son üç hayvandan duyduğunu seçer."
+            },
+            {
+              "id": "close",
+              "stage": "completion",
+              "seconds": 40,
+              "teacher_en": "You explored nine animals. Great work!",
+              "support_tr": "Dokuz hayvanı keşfettin. Harika iş çıkardın!",
+              "learner_action": "Oturumu tamamlar."
+            }
+          ],
+          "visual_direction": "Her tekrar bölümünde üç eşit boyutlu hayvan kartı. Soru içinde seçenek sırası değişebilir. Kartlarda yazılı kelime zorunlu değil; ses ve görsel eşleştirmesi yeterli.",
+          "audio_direction": "Neutral en-US adult voice; calm and clear. Exact English teacher lines only; no music or effects.",
+          "media_status": "audio_and_illustrations_not_created"
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "Qualified English-language editor reviews pronunciation, articles (a/an), naturalness and child-friendly wording.",
+    "Early-childhood pedagogy specialist reviews 5–6 and 6–7 developmental suitability separately.",
+    "Visual review checks species recognizability, cultural neutrality, equal answer affordances and non-frightening presentation.",
+    "Recorded audio is checked for pronunciation, pacing, clipping, loudness and exact script match before status changes.",
+    "Pilot with guardian-approved participants is required before claiming child-tested effectiveness."
+  ],
+  "non_claims": [
+    "This file is an editorial content draft, not a CEFR certification.",
+    "No audio recording or illustration asset is included.",
+    "The sessions are not integrated into the application runtime.",
+    "No child pilot or specialist approval is claimed."
+  ]
+}

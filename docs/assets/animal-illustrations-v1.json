@@ -1,0 +1,44 @@
+{
+  "collection": "ÖğrenGo Kids — Pre-A1 Animal Character Illustrations",
+  "version": "1.1.0",
+  "status": "integrated",
+  "format": "WEBP",
+  "color_mode": "RGB",
+  "dimensions": {
+    "width": 512,
+    "height": 512
+  },
+  "background": "solid_white",
+  "usage": {
+    "primary": "Use the exact same source image for the large learning prompt and small answer option.",
+    "fit": "object-fit: contain",
+    "noEmojiFallback": true,
+    "accessibility": "Provide the English animal name as alt text."
+  },
+  "items": [
+    { "id": "cat", "label_tr": "kedi", "file": "cat.webp", "alt_en": "cat" },
+    { "id": "dog", "label_tr": "köpek", "file": "dog.webp", "alt_en": "dog" },
+    { "id": "bird", "label_tr": "kuş", "file": "bird.webp", "alt_en": "bird" },
+    { "id": "fish", "label_tr": "balık", "file": "fish.webp", "alt_en": "fish" },
+    { "id": "rabbit", "label_tr": "tavşan", "file": "rabbit.webp", "alt_en": "rabbit" },
+    { "id": "turtle", "label_tr": "kaplumbağa", "file": "turtle.webp", "alt_en": "turtle" },
+    { "id": "lion", "label_tr": "aslan", "file": "lion.webp", "alt_en": "lion" },
+    { "id": "elephant", "label_tr": "fil", "file": "elephant.webp", "alt_en": "elephant" },
+    { "id": "giraffe", "label_tr": "zürafa", "file": "giraffe.webp", "alt_en": "giraffe" },
+    { "id": "monkey", "label_tr": "maymun", "file": "monkey.webp", "alt_en": "monkey" },
+    { "id": "tiger", "label_tr": "kaplan", "file": "tiger.webp", "alt_en": "tiger" },
+    { "id": "wolf", "label_tr": "kurt", "file": "wolf.webp", "alt_en": "wolf" },
+    { "id": "bear", "label_tr": "ayı", "file": "bear.webp", "alt_en": "bear" },
+    { "id": "panda", "label_tr": "panda", "file": "panda.webp", "alt_en": "panda" },
+    { "id": "fox", "label_tr": "tilki", "file": "fox.webp", "alt_en": "fox" },
+    { "id": "cow", "label_tr": "inek", "file": "cow.webp", "alt_en": "cow" },
+    { "id": "polar-bear", "label_tr": "kutup ayısı", "file": "polar-bear.webp", "alt_en": "polar bear" },
+    { "id": "koala", "label_tr": "koala", "file": "koala.webp", "alt_en": "koala" },
+    { "id": "hamster", "label_tr": "hamster", "file": "hamster.webp", "alt_en": "hamster" },
+    { "id": "mouse", "label_tr": "fare", "file": "mouse.webp", "alt_en": "mouse" },
+    { "id": "pig", "label_tr": "domuz", "file": "pig.webp", "alt_en": "pig" },
+    { "id": "horse", "label_tr": "at", "file": "horse.webp", "alt_en": "horse" },
+    { "id": "sheep", "label_tr": "koyun", "file": "sheep.webp", "alt_en": "sheep" },
+    { "id": "duck", "label_tr": "ördek", "file": "duck.webp", "alt_en": "duck" }
+  ]
+}

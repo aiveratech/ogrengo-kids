@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-nature-micro-sessions-v1",
+  "title": {
+    "en": "Nature",
+    "tr": "Doğa"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "modules": [
+    {
+      "id": "pre-a1-nature",
+      "title": { "en": "Nature", "tr": "Doğa" },
+      "sessions": [
+        {
+          "id": "nature-01",
+          "title": { "en": "Sun and Moon", "tr": "Güneş ve Ay" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "sun", "en": "sun", "tr": "güneş", "pronunciation": "/sʌn/" },
+            { "id": "moon", "en": "moon", "tr": "ay", "pronunciation": "/muːn/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Look up at the sky!", "support_tr": "Gökyüzüne bakalım!" },
+            { "id": "model-sun", "stage": "model", "seconds": 45, "target": "sun", "teacher_en": "Look! The sun.", "support_tr": "Bak! Güneş." },
+            { "id": "model-moon", "stage": "model", "seconds": 45, "target": "moon", "teacher_en": "Look! The moon.", "support_tr": "Bak! Ay." },
+            { "id": "guided-sun", "stage": "guided_choice", "seconds": 60, "target": "sun", "teacher_en": "Find sun.", "support_tr": "Güneşi bul.", "options": ["sun", "moon"], "correct": "sun", "feedback_correct_en": "Yes! Sun." },
+            { "id": "guided-moon", "stage": "guided_choice", "seconds": 60, "target": "moon", "teacher_en": "Find moon.", "support_tr": "Ayı bul.", "options": ["moon", "sun"], "correct": "moon", "feedback_correct_en": "Great! Moon." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Bright job!", "support_tr": "Harika!" }
+          ]
+        },
+        {
+          "id": "nature-02",
+          "title": { "en": "Tree and Flower", "tr": "Ağaç ve Çiçek" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "tree", "en": "tree", "tr": "ağaç", "pronunciation": "/triː/" },
+            { "id": "flower", "en": "flower", "tr": "çiçek", "pronunciation": "/ˈflaʊər/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's explore green nature!", "support_tr": "Yeşil doğayı keşfedelim!" },
+            { "id": "model-tree", "stage": "model", "seconds": 45, "target": "tree", "teacher_en": "Look! A tree.", "support_tr": "Bak! Ağaç." },
+            { "id": "model-flower", "stage": "model", "seconds": 45, "target": "flower", "teacher_en": "Look! A flower.", "support_tr": "Bak! Çiçek." },
+            { "id": "guided-tree", "stage": "guided_choice", "seconds": 60, "target": "tree", "teacher_en": "Choose tree.", "support_tr": "Ağacı seç.", "options": ["tree", "flower"], "correct": "tree", "feedback_correct_en": "Yes! Tree." },
+            { "id": "guided-flower", "stage": "guided_choice", "seconds": 60, "target": "flower", "teacher_en": "Choose flower.", "support_tr": "Çiçeği seç.", "options": ["flower", "tree"], "correct": "flower", "feedback_correct_en": "Well done! Flower." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Wonderful!", "support_tr": "Çok güzel!" }
+          ]
+        },
+        {
+          "id": "nature-03",
+          "title": { "en": "River and Cloud", "tr": "Nehir ve Bulut" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "river", "en": "river", "tr": "nehir", "pronunciation": "/ˈrɪvər/" },
+            { "id": "cloud", "en": "cloud", "tr": "bulut", "pronunciation": "/klaʊd/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Water and sky together!", "support_tr": "Su ve gökyüzü bir arada!" },
+            { "id": "model-river", "stage": "model", "seconds": 45, "target": "river", "teacher_en": "Look! A river.", "support_tr": "Bak! Nehir." },
+            { "id": "model-cloud", "stage": "model", "seconds": 45, "target": "cloud", "teacher_en": "Look! A cloud.", "support_tr": "Bak! Bulut." },
+            { "id": "guided-river", "stage": "guided_choice", "seconds": 60, "target": "river", "teacher_en": "Find river.", "support_tr": "Nehri bul.", "options": ["river", "cloud"], "correct": "river", "feedback_correct_en": "Spot on! River." },
+            { "id": "guided-cloud", "stage": "guided_choice", "seconds": 60, "target": "cloud", "teacher_en": "Find cloud.", "support_tr": "Bulutu bul.", "options": ["cloud", "river"], "correct": "cloud", "feedback_correct_en": "Great! Cloud." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Super!", "support_tr": "Süper!" }
+          ]
+        },
+        {
+          "id": "nature-04",
+          "title": { "en": "Nature Review", "tr": "Doğa Tekrarı" },
+          "duration_seconds": 240,
+          "new_targets": [],
+          "review_targets": ["sun", "moon", "tree", "flower", "river", "cloud"],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review nature words!", "support_tr": "Doğa kelimelerini tekrar edelim!" },
+            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["sun", "moon", "tree"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["sun", "moon", "tree"] },
+            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["flower", "river", "cloud"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["flower", "river", "cloud"] },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Nature explorer!", "support_tr": "Doğa kâşifi!" }
+          ]
+        }
+      ]
+    }
+  ]
+}

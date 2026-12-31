@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-places-micro-sessions-v1",
+  "title": {
+    "en": "Places",
+    "tr": "Yerler"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "modules": [
+    {
+      "id": "pre-a1-places",
+      "title": { "en": "Places", "tr": "Yerler" },
+      "sessions": [
+        {
+          "id": "places-01",
+          "title": { "en": "Park and School", "tr": "Park ve Okul" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "park", "en": "park", "tr": "park", "pronunciation": "/pɑːrk/" },
+            { "id": "school", "en": "school", "tr": "okul", "pronunciation": "/skuːl/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Where are we going today?", "support_tr": "Bugün nereye gidiyoruz?" },
+            { "id": "model-park", "stage": "model", "seconds": 45, "target": "park", "teacher_en": "Look! A park.", "support_tr": "Bak! Park." },
+            { "id": "model-school", "stage": "model", "seconds": 45, "target": "school", "teacher_en": "Look! A school.", "support_tr": "Bak! Okul." },
+            { "id": "guided-park", "stage": "guided_choice", "seconds": 60, "target": "park", "teacher_en": "Find park.", "support_tr": "Parkı bul.", "options": ["park", "school"], "correct": "park", "feedback_correct_en": "Yes! Park." },
+            { "id": "guided-school", "stage": "guided_choice", "seconds": 60, "target": "school", "teacher_en": "Find school.", "support_tr": "Okulu bul.", "options": ["school", "park"], "correct": "school", "feedback_correct_en": "Great! School." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Nice!", "support_tr": "Harika!" }
+          ]
+        },
+        {
+          "id": "places-02",
+          "title": { "en": "Home and Zoo", "tr": "Ev ve Hayvanat Bahçesi" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "home", "en": "home", "tr": "ev", "pronunciation": "/hoʊm/" },
+            { "id": "zoo", "en": "zoo", "tr": "hayvanat bahçesi", "pronunciation": "/zuː/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's visit fun places!", "support_tr": "Eğlenceli yerleri gezelim!" },
+            { "id": "model-home", "stage": "model", "seconds": 45, "target": "home", "teacher_en": "Look! Home.", "support_tr": "Bak! Ev." },
+            { "id": "model-zoo", "stage": "model", "seconds": 45, "target": "zoo", "teacher_en": "Look! The zoo.", "support_tr": "Bak! Hayvanat bahçesi." },
+            { "id": "guided-home", "stage": "guided_choice", "seconds": 60, "target": "home", "teacher_en": "Choose home.", "support_tr": "Evi seç.", "options": ["home", "zoo"], "correct": "home", "feedback_correct_en": "Yes! Home." },
+            { "id": "guided-zoo", "stage": "guided_choice", "seconds": 60, "target": "zoo", "teacher_en": "Choose zoo.", "support_tr": "Hayvanat bahçesini seç.", "options": ["zoo", "home"], "correct": "zoo", "feedback_correct_en": "Great! Zoo." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Aferin!" }
+          ]
+        },
+        {
+          "id": "places-03",
+          "title": { "en": "Shop and Beach", "tr": "Dükkan ve Plaj" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "shop", "en": "shop", "tr": "dükkan", "pronunciation": "/ʃɑːp/" },
+            { "id": "beach", "en": "beach", "tr": "plaj", "pronunciation": "/biːtʃ/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Town and sea!", "support_tr": "Şehir ve deniz!" },
+            { "id": "model-shop", "stage": "model", "seconds": 45, "target": "shop", "teacher_en": "Look! A shop.", "support_tr": "Bak! Dükkan." },
+            { "id": "model-beach", "stage": "model", "seconds": 45, "target": "beach", "teacher_en": "Look! The beach.", "support_tr": "Bak! Plaj." },
+            { "id": "guided-shop", "stage": "guided_choice", "seconds": 60, "target": "shop", "teacher_en": "Find shop.", "support_tr": "Dükkanı bul.", "options": ["shop", "beach"], "correct": "shop", "feedback_correct_en": "Spot on! Shop." },
+            { "id": "guided-beach", "stage": "guided_choice", "seconds": 60, "target": "beach", "teacher_en": "Find beach.", "support_tr": "Plajı bul.", "options": ["beach", "shop"], "correct": "beach", "feedback_correct_en": "Awesome! Beach." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Çok güzel!" }
+          ]
+        },
+        {
+          "id": "places-04",
+          "title": { "en": "Places Review", "tr": "Yerler Tekrarı" },
+          "duration_seconds": 240,
+          "new_targets": [],
+          "review_targets": ["park", "school", "home", "zoo", "shop", "beach"],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review places!", "support_tr": "Yerleri tekrar edelim!" },
+            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["park", "school", "home"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["park", "school", "home"] },
+            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["zoo", "shop", "beach"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["zoo", "shop", "beach"] },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Places unit complete!", "support_tr": "Yerler ünitesi tamamlandı!" }
+          ]
+        }
+      ]
+    }
+  ]
+}

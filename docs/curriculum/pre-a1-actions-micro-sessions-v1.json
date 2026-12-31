@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-actions-micro-sessions-v1",
+  "title": "Actions and Movement",
+  "domain": "vocabulary",
+  "level_design_label": "Pre-A1",
+  "target_age": {
+    "min": 5,
+    "max": 7
+  },
+  "language": {
+    "learning": "en",
+    "scaffolding": "tr",
+    "voice_locale": "en-US"
+  },
+  "status": "editorial_draft",
+  "instructional_intent": "Introduce nine familiar action words through short, concrete visual listening tasks. Learners identify a spoken word by choosing a clear picture; physical movement is never required.",
+  "learning_outcomes": [
+    "Recognise nine familiar action words when spoken clearly.",
+    "Match each spoken action word to an unambiguous picture.",
+    "Review previously modelled words in a low-pressure listening activity."
+  ],
+  "accessibility_and_safety": {
+    "movement_required": false,
+    "movement_note": "Children do not need to run, walk, jump, sleep, eat, read, sit, stand or clap. Optional miming is not part of scoring and should only happen when a guardian considers the space safe.",
+    "camera_or_sensor_required": false,
+    "reading_required": false,
+    "writing_required": false,
+    "speaking_required": false,
+    "replay": "Learner-controlled replay is available for every model and prompt.",
+    "feedback": "Warm, neutral feedback. Incorrect choices are invitations to listen again, never failures.",
+    "assessment_constraints": [
+      "No countdowns",
+      "No lives or penalty points",
+      "No public ranking",
+      "No forced repetition or recording"
+    ]
+  },
+  "production_guidance": {
+    "visuals": "One clear child-friendly illustration per action. Keep the subject large and centered; use a plain, uncluttered background. Avoid ambiguous poses, unsafe contexts, frightening imagery and culturally narrow assumptions.",
+    "audio": "Neutral adult en-US voice; calm pace; consistent pronunciation; clean recording; no music or sound effects.",
+    "turkish_support": "Turkish support is for adult/guardian scaffolding and should not replace the English audio model.",
+    "asset_status": "No audio or illustration assets are included in this editorial JSON."
+  },
+  "sessions": [
+    {
+      "id": "actions-01",
+      "title": "Move and Go",
+      "duration_seconds": 300,
+      "new_targets": [
+        "run",
+        "walk",
+        "jump"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's listen and look.",
+          "support_tr": "Dinleyelim ve resme bakalım.",
+          "interaction": "Show the three picture cards one at a time; no response required."
+        },
+        {
+          "id": "run-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "run",
+          "teacher_en": "Run. Run.",
+          "support_tr": "Koşmak.",
+          "interaction": "Play the clear running illustration and spoken model twice. Then offer a replay."
+        },
+        {
+          "id": "run-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "run",
+          "teacher_en": "Listen. Run. Which picture is run?",
+          "support_tr": "Dinle. Run. Hangi resim koşmayı gösteriyor?",
+          "choices": [
+            "run",
+            "walk"
+          ],
+          "correct": "run",
+          "feedback": "That's run. Let's listen again.",
+          "interaction": "Two picture choices; both choices remain visible until selected."
+        },
+        {
+          "id": "walk-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "walk",
+          "teacher_en": "Walk. Walk.",
+          "support_tr": "Yürümek.",
+          "interaction": "Play the clear walking illustration and spoken model twice. Then offer a replay."
+        },
+        {
+          "id": "walk-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "walk",
+          "teacher_en": "Listen. Walk. Which picture is walk?",
+          "support_tr": "Dinle. Walk. Hangi resim yürümeyi gösteriyor?",
+          "choices": [
+            "walk",
+            "jump"
+          ],
+          "correct": "walk",
+          "feedback": "Yes, walk. Let's listen again.",
+          "interaction": "Two picture choices; both choices remain visible until selected."
+        },
+        {
+          "id": "jump-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "jump",
+          "teacher_en": "Jump. Jump.",
+          "support_tr": "Zıplamak.",
+          "interaction": "Play the clear jumping illustration and spoken model twice. Then offer a replay."
+        },
+        {
+          "id": "jump-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "jump",
+          "teacher_en": "Listen. Jump. Which picture is jump?",
+          "support_tr": "Dinle. Jump. Hangi resim zıplamayı gösteriyor?",
+          "choices": [
+            "jump",
+            "run"
+          ],
+          "correct": "jump",
+          "feedback": "You found jump. Let's listen again.",
+          "interaction": "Two picture choices; both choices remain visible until selected."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "actions-02",
+      "title": "Everyday Actions",
+      "duration_seconds": 300,
+      "new_targets": [
+        "sleep",
+        "eat",
+        "read"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's listen and look.",
+          "support_tr": "Dinleyelim ve resme bakalım.",
+          "interaction": "Show the three picture cards one at a time; no response required."
+        },
+        {
+          "id": "sleep-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "sleep",
+          "teacher_en": "Sleep. Sleep.",
+          "support_tr": "Uyumak.",
+          "interaction": "Show a peaceful, safe sleeping scene; play the spoken model twice and offer replay."
+        },
+        {
+          "id": "sleep-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "sleep",
+          "teacher_en": "Listen. Sleep. Which picture is sleep?",
+          "support_tr": "Dinle. Sleep. Hangi resim uyumayı gösteriyor?",
+          "choices": [
+            "sleep",
+            "eat"
+          ],
+          "correct": "sleep",
+          "feedback": "That's sleep. Let's listen again.",
+          "interaction": "Two picture choices; no time limit."
+        },
+        {
+          "id": "eat-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "eat",
+          "teacher_en": "Eat. Eat.",
+          "support_tr": "Yemek yemek.",
+          "interaction": "Show a calm, age-appropriate eating scene with ordinary food; play the spoken model twice."
+        },
+        {
+          "id": "eat-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "eat",
+          "teacher_en": "Listen. Eat. Which picture is eat?",
+          "support_tr": "Dinle. Eat. Hangi resim yemek yemeyi gösteriyor?",
+          "choices": [
+            "eat",
+            "read"
+          ],
+          "correct": "eat",
+          "feedback": "Yes, eat. Let's listen again.",
+          "interaction": "Two picture choices; no time limit."
+        },
+        {
+          "id": "read-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "read",
+          "teacher_en": "Read. Read.",
+          "support_tr": "Okumak.",
+          "interaction": "Show a child looking at an open picture book; do not require the learner to read text."
+        },
+        {
+          "id": "read-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "read",
+          "teacher_en": "Listen. Read. Which picture is read?",
+          "support_tr": "Dinle. Read. Hangi resim okumayı gösteriyor?",
+          "choices": [
+            "read",
+            "sleep"
+          ],
+          "correct": "read",
+          "feedback": "You found read. Let's listen again.",
+          "interaction": "Two picture choices; no time limit."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "actions-03",
+      "title": "What Are They Doing?",
+      "duration_seconds": 300,
+      "new_targets": [
+        "sit",
+        "stand",
+        "clap"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's listen and look.",
+          "support_tr": "Dinleyelim ve resme bakalım.",
+          "interaction": "Show the three picture cards one at a time; no response required."
+        },
+        {
+          "id": "sit-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "sit",
+          "teacher_en": "Sit. Sit.",
+          "support_tr": "Oturmak.",
+          "interaction": "Show a clear illustration of a person sitting safely on a chair; spoken model twice."
+        },
+        {
+          "id": "sit-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "sit",
+          "teacher_en": "Listen. Sit. Which picture is sit?",
+          "support_tr": "Dinle. Sit. Hangi resim oturmayı gösteriyor?",
+          "choices": [
+            "sit",
+            "stand"
+          ],
+          "correct": "sit",
+          "feedback": "That's sit. Let's listen again.",
+          "interaction": "Two picture choices; learner need not change their own position."
+        },
+        {
+          "id": "stand-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "stand",
+          "teacher_en": "Stand. Stand.",
+          "support_tr": "Ayakta durmak.",
+          "interaction": "Show a clear illustration of a person standing upright; spoken model twice."
+        },
+        {
+          "id": "stand-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "stand",
+          "teacher_en": "Listen. Stand. Which picture is stand?",
+          "support_tr": "Dinle. Stand. Hangi resim ayakta durmayı gösteriyor?",
+          "choices": [
+            "stand",
+            "clap"
+          ],
+          "correct": "stand",
+          "feedback": "Yes, stand. Let's listen again.",
+          "interaction": "Two picture choices; learner need not stand up."
+        },
+        {
+          "id": "clap-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "clap",
+          "teacher_en": "Clap. Clap.",
+          "support_tr": "Alkışlamak.",
+          "interaction": "Show hands clapping in a friendly, non-crowded scene; spoken model twice."
+        },
+        {
+          "id": "clap-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "clap",
+          "teacher_en": "Listen. Clap. Which picture is clap?",
+          "support_tr": "Dinle. Clap. Hangi resim alkışlamayı gösteriyor?",
+          "choices": [
+            "clap",
+            "sit"
+          ],
+          "correct": "clap",
+          "feedback": "You found clap. Let's listen again.",
+          "interaction": "Two picture choices; no movement or sound from the learner is required."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "actions-04",
+      "title": "Action Word Review",
+      "duration_seconds": 270,
+      "new_targets": [],
+      "review_targets": [
+        "run",
+        "walk",
+        "jump",
+        "sleep",
+        "eat",
+        "read",
+        "sit",
+        "stand",
+        "clap"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Let's remember our action words.",
+          "support_tr": "Eylem kelimelerimizi hatırlayalım.",
+          "interaction": "Show a calm overview of the nine picture cards."
+        },
+        {
+          "id": "review-move",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "run",
+            "walk",
+            "jump"
+          ],
+          "teacher_en": "Listen. Run. Walk. Jump.",
+          "support_tr": "Dinle. Koşmak, yürümek, zıplamak.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "review-everyday",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "sleep",
+            "eat",
+            "read"
+          ],
+          "teacher_en": "Listen. Sleep. Eat. Read.",
+          "support_tr": "Dinle. Uyumak, yemek yemek, okumak.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "review-positions",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "sit",
+            "stand",
+            "clap"
+          ],
+          "teacher_en": "Listen. Sit. Stand. Clap.",
+          "support_tr": "Dinle. Oturmak, ayakta durmak, alkışlamak.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 30,
+          "teacher_en": "You listened carefully. Well done!",
+          "support_tr": "Dikkatle dinledin. Aferin!",
+          "interaction": "Warm close; no grade, rank or performance claim."
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "All target words are familiar, concrete action verbs suitable for an introductory listening sequence.",
+    "Each new target is modelled before its guided two-choice check.",
+    "The review session includes only previously modelled targets.",
+    "No learner movement, speech, reading, writing, camera or microphone is required.",
+    "Visuals must distinguish the target action clearly without relying on written labels.",
+    "Turkish support is concise and does not add new English grammar demands.",
+    "A 5–6 and 6–7 developmental review should be completed before production.",
+    "Audio pronunciation, illustration clarity and task usability require human QA before release."
+  ],
+  "limitations": [
+    "This is an editorial curriculum draft, not a CEFR certification.",
+    "No audio or illustration assets are included.",
+    "This file is not integrated into the app runtime.",
+    "The content has not been tested with children or guardians."
+  ]
+}

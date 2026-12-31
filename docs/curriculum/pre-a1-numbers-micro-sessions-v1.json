@@ -1,0 +1,493 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-numbers-micro-sessions-v1",
+  "title": "Numbers 1–10",
+  "domain": "early_numeracy_and_english_vocabulary",
+  "level_design_label": "Pre-A1",
+  "target_age": {
+    "min": 5,
+    "max": 7
+  },
+  "language": {
+    "learning": "en",
+    "scaffolding": "tr",
+    "voice_locale": "en-US"
+  },
+  "status": "editorial_draft",
+  "instructional_intent": "Introduce the English number words one to ten through spoken models, one-to-one object counting and visual quantity matching. The focus is listening and recognising small quantities, not speed or formal arithmetic.",
+  "learning_outcomes": [
+    "Recognise and understand the spoken English number words one to ten.",
+    "Count a small set of visible objects once each using one-to-one correspondence.",
+    "Match a spoken number word to a picture showing the corresponding quantity.",
+    "Review number words and quantities in a low-pressure activity."
+  ],
+  "instructional_principles": {
+    "one_to_one_correspondence": "Highlight each object exactly once as the counting word is spoken. Keep all objects visible until the count is complete.",
+    "cardinality": "After counting, briefly state the final number as the total, e.g. 'One, two, three. Three.'",
+    "quantity_representation": "Use concrete, countable objects before introducing abstract numerals. Numeral symbols may be shown as optional secondary cues, never as the only clue.",
+    "avoid_subitizing_overclaim": "Do not assume learners instantly recognise quantities above three; allow deliberate counting.",
+    "language_load": "Teach one number word at a time. Avoid adding addition, subtraction, ordinal numbers or multi-step instructions."
+  },
+  "accessibility_and_safety": {
+    "objects": "Use large, distinct, non-overlapping illustrated objects. Avoid tiny details and visually ambiguous clusters.",
+    "interaction": "Two-choice picture selection; large touch targets; no drag-and-drop requirement.",
+    "replay": "Learner-controlled replay for every model and prompt.",
+    "feedback": "Warm, neutral feedback. Incorrect choices invite another listen and count, never failure.",
+    "reading_required": false,
+    "writing_required": false,
+    "speaking_required": false,
+    "physical_objects_required": false,
+    "camera_or_sensor_required": false,
+    "assessment_constraints": [
+      "No countdowns",
+      "No lives or penalty points",
+      "No public ranking",
+      "No speed-based scoring"
+    ]
+  },
+  "production_guidance": {
+    "visuals": "Use familiar, culturally broad objects such as apples, balls, leaves or toy blocks. Within a quantity set, use objects of the same category and similar size. Keep backgrounds plain and object spacing clear.",
+    "audio": "Neutral adult en-US voice; calm pace; natural number pronunciation; clean recording; no music or sound effects.",
+    "numeral_policy": "If numerals 1–10 appear, present them only as optional visual reinforcement after the spoken word and counted objects are clear.",
+    "turkish_support": "Turkish support is for adult/guardian scaffolding and should not replace the English audio model.",
+    "asset_status": "No audio or illustration assets are included in this editorial JSON."
+  },
+  "sessions": [
+    {
+      "id": "numbers-01",
+      "title": "Numbers 1, 2 and 3",
+      "duration_seconds": 300,
+      "new_targets": [
+        "one",
+        "two",
+        "three"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's count together.",
+          "support_tr": "Haydi birlikte sayalım.",
+          "interaction": "Show a small set of familiar objects; no response required."
+        },
+        {
+          "id": "one-model",
+          "type": "model",
+          "duration_seconds": 45,
+          "target": "one",
+          "teacher_en": "One. Let's count: one.",
+          "support_tr": "one sayısı.",
+          "interaction": "Show exactly one large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "one-check",
+          "type": "guided_choice",
+          "duration_seconds": 30,
+          "target": "one",
+          "teacher_en": "Listen. one. Which picture shows one?",
+          "support_tr": "Dinle. one. Hangi resimde one tane var?",
+          "choices": [
+            "one",
+            "two"
+          ],
+          "correct": "one",
+          "feedback": "Yes, one. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "two-model",
+          "type": "model",
+          "duration_seconds": 45,
+          "target": "two",
+          "teacher_en": "Two. Let's count: two.",
+          "support_tr": "two sayısı.",
+          "interaction": "Show exactly two large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "two-check",
+          "type": "guided_choice",
+          "duration_seconds": 30,
+          "target": "two",
+          "teacher_en": "Listen. two. Which picture shows two?",
+          "support_tr": "Dinle. two. Hangi resimde two tane var?",
+          "choices": [
+            "two",
+            "three"
+          ],
+          "correct": "two",
+          "feedback": "Yes, two. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "three-model",
+          "type": "model",
+          "duration_seconds": 45,
+          "target": "three",
+          "teacher_en": "Three. Let's count: three.",
+          "support_tr": "three sayısı.",
+          "interaction": "Show exactly three large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "three-check",
+          "type": "guided_choice",
+          "duration_seconds": 30,
+          "target": "three",
+          "teacher_en": "Listen. three. Which picture shows three?",
+          "support_tr": "Dinle. three. Hangi resimde three tane var?",
+          "choices": [
+            "three",
+            "one"
+          ],
+          "correct": "three",
+          "feedback": "Yes, three. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "counting-practice",
+          "type": "guided_practice",
+          "duration_seconds": 45,
+          "teacher_en": "Let's count them all again.",
+          "support_tr": "Hepsini bir kez daha sayalım.",
+          "interaction": "Show a mixed set of the three quantities already modelled in this session. Invite the learner to listen and count each set with one-to-one highlighting; no new word is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great counting!",
+          "support_tr": "Harika saydın!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "numbers-02",
+      "title": "Numbers 4, 5 and 6",
+      "duration_seconds": 300,
+      "new_targets": [
+        "four",
+        "five",
+        "six"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's count some more.",
+          "support_tr": "Biraz daha sayalım.",
+          "interaction": "Show familiar objects in small groups; no response required."
+        },
+        {
+          "id": "four-model",
+          "type": "model",
+          "duration_seconds": 45,
+          "target": "four",
+          "teacher_en": "Four. Let's count: four.",
+          "support_tr": "four sayısı.",
+          "interaction": "Show exactly four large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "four-check",
+          "type": "guided_choice",
+          "duration_seconds": 30,
+          "target": "four",
+          "teacher_en": "Listen. four. Which picture shows four?",
+          "support_tr": "Dinle. four. Hangi resimde four tane var?",
+          "choices": [
+            "four",
+            "five"
+          ],
+          "correct": "four",
+          "feedback": "Yes, four. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "five-model",
+          "type": "model",
+          "duration_seconds": 45,
+          "target": "five",
+          "teacher_en": "Five. Let's count: five.",
+          "support_tr": "five sayısı.",
+          "interaction": "Show exactly five large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "five-check",
+          "type": "guided_choice",
+          "duration_seconds": 30,
+          "target": "five",
+          "teacher_en": "Listen. five. Which picture shows five?",
+          "support_tr": "Dinle. five. Hangi resimde five tane var?",
+          "choices": [
+            "five",
+            "six"
+          ],
+          "correct": "five",
+          "feedback": "Yes, five. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "six-model",
+          "type": "model",
+          "duration_seconds": 45,
+          "target": "six",
+          "teacher_en": "Six. Let's count: six.",
+          "support_tr": "six sayısı.",
+          "interaction": "Show exactly six large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "six-check",
+          "type": "guided_choice",
+          "duration_seconds": 30,
+          "target": "six",
+          "teacher_en": "Listen. six. Which picture shows six?",
+          "support_tr": "Dinle. six. Hangi resimde six tane var?",
+          "choices": [
+            "six",
+            "four"
+          ],
+          "correct": "six",
+          "feedback": "Yes, six. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "counting-practice",
+          "type": "guided_practice",
+          "duration_seconds": 45,
+          "teacher_en": "Let's count them all again.",
+          "support_tr": "Hepsini bir kez daha sayalım.",
+          "interaction": "Show a mixed set of the three quantities already modelled in this session. Invite the learner to listen and count each set with one-to-one highlighting; no new word is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great counting!",
+          "support_tr": "Harika saydın!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "numbers-03",
+      "title": "Numbers 7, 8 and 9",
+      "duration_seconds": 240,
+      "new_targets": [
+        "seven",
+        "eight",
+        "nine"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Ready to count?",
+          "support_tr": "Saymaya hazır mıyız?",
+          "interaction": "Show a clear counting mat with familiar objects; no response required."
+        },
+        {
+          "id": "seven-model",
+          "type": "model",
+          "duration_seconds": 40,
+          "target": "seven",
+          "teacher_en": "Seven. Let's count: seven.",
+          "support_tr": "seven sayısı.",
+          "interaction": "Show exactly seven large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "seven-check",
+          "type": "guided_choice",
+          "duration_seconds": 25,
+          "target": "seven",
+          "teacher_en": "Listen. seven. Which picture shows seven?",
+          "support_tr": "Dinle. seven. Hangi resimde seven tane var?",
+          "choices": [
+            "seven",
+            "eight"
+          ],
+          "correct": "seven",
+          "feedback": "Yes, seven. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "eight-model",
+          "type": "model",
+          "duration_seconds": 40,
+          "target": "eight",
+          "teacher_en": "Eight. Let's count: eight.",
+          "support_tr": "eight sayısı.",
+          "interaction": "Show exactly eight large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "eight-check",
+          "type": "guided_choice",
+          "duration_seconds": 25,
+          "target": "eight",
+          "teacher_en": "Listen. eight. Which picture shows eight?",
+          "support_tr": "Dinle. eight. Hangi resimde eight tane var?",
+          "choices": [
+            "eight",
+            "nine"
+          ],
+          "correct": "eight",
+          "feedback": "Yes, eight. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "nine-model",
+          "type": "model",
+          "duration_seconds": 40,
+          "target": "nine",
+          "teacher_en": "Nine. Let's count: nine.",
+          "support_tr": "nine sayısı.",
+          "interaction": "Show exactly nine large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "nine-check",
+          "type": "guided_choice",
+          "duration_seconds": 25,
+          "target": "nine",
+          "teacher_en": "Listen. nine. Which picture shows nine?",
+          "support_tr": "Dinle. nine. Hangi resimde nine tane var?",
+          "choices": [
+            "nine",
+            "seven"
+          ],
+          "correct": "nine",
+          "feedback": "Yes, nine. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 30,
+          "teacher_en": "Wonderful counting!",
+          "support_tr": "Harika saydın!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "numbers-04",
+      "title": "Number 10 and Numbers 1–10 Review",
+      "duration_seconds": 255,
+      "new_targets": [
+        "ten"
+      ],
+      "review_targets": [
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Let's learn ten and count together.",
+          "support_tr": "On sayısını öğrenip birlikte sayalım.",
+          "interaction": "Show ten distinct objects; no response required."
+        },
+        {
+          "id": "ten-model",
+          "type": "model",
+          "duration_seconds": 35,
+          "target": "ten",
+          "teacher_en": "Ten. Let's count: ten.",
+          "support_tr": "ten sayısı.",
+          "interaction": "Show exactly ten large, clearly separated objects. Count each object once with synchronized highlighting; play the spoken number model twice."
+        },
+        {
+          "id": "ten-check",
+          "type": "guided_choice",
+          "duration_seconds": 30,
+          "target": "ten",
+          "teacher_en": "Listen. ten. Which picture shows ten?",
+          "support_tr": "Dinle. ten. Hangi resimde ten tane var?",
+          "choices": [
+            "ten",
+            "nine"
+          ],
+          "correct": "ten",
+          "feedback": "Yes, ten. Let's count again.",
+          "interaction": "Offer two uncluttered picture choices with clearly countable objects. No time limit; learner may replay the prompt."
+        },
+        {
+          "id": "review-small",
+          "type": "review",
+          "duration_seconds": 50,
+          "targets": [
+            "one",
+            "two",
+            "three"
+          ],
+          "teacher_en": "One. Two. Three.",
+          "support_tr": "Bir. İki. Üç.",
+          "interaction": "Model each word and count the matching objects once before its two-choice quantity prompt. No new word is introduced."
+        },
+        {
+          "id": "review-middle",
+          "type": "review",
+          "duration_seconds": 50,
+          "targets": [
+            "four",
+            "five",
+            "six"
+          ],
+          "teacher_en": "Four. Five. Six.",
+          "support_tr": "Dört. Beş. Altı.",
+          "interaction": "Model each word and count the matching objects once before its two-choice quantity prompt. No new word is introduced."
+        },
+        {
+          "id": "review-large",
+          "type": "review",
+          "duration_seconds": 50,
+          "targets": [
+            "seven",
+            "eight",
+            "nine",
+            "ten"
+          ],
+          "teacher_en": "Seven. Eight. Nine. Ten.",
+          "support_tr": "Yedi. Sekiz. Dokuz. On.",
+          "interaction": "Model each word and count the matching objects once before its two-choice quantity prompt. No new word is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 25,
+          "teacher_en": "You counted carefully. Well done!",
+          "support_tr": "Dikkatle saydın. Aferin!",
+          "interaction": "Warm close; no grade, rank or performance claim."
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "All ten number words are modelled clearly in English before the guided quantity check.",
+    "Every displayed quantity contains exactly the stated number of countable objects.",
+    "Object highlighting follows one-to-one correspondence without skipping or double-counting.",
+    "The spoken final number is reinforced as the total quantity.",
+    "Quantities above three are countable and not presented as instant-recognition tests.",
+    "The review session contains only previously modelled number words.",
+    "No learner speech, reading, writing, camera, microphone or physical objects are required.",
+    "Numeral symbols are secondary cues and do not replace spoken-word and quantity understanding.",
+    "A 5–6 and 6–7 developmental review should be completed before production.",
+    "Audio pronunciation, object counts, illustration clarity and task usability require human QA before release."
+  ],
+  "limitations": [
+    "This is an editorial curriculum draft, not a CEFR certification or a validated mathematics assessment.",
+    "No audio or illustration assets are included.",
+    "This file is not integrated into the app runtime.",
+    "The content has not been tested with children or guardians."
+  ]
+}

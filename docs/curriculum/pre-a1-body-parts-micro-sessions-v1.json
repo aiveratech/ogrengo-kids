@@ -1,0 +1,443 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-body-parts-micro-sessions-v1",
+  "title": "My Body",
+  "domain": "vocabulary",
+  "level_design_label": "Pre-A1",
+  "target_age": {
+    "min": 5,
+    "max": 7
+  },
+  "language": {
+    "learning": "en",
+    "scaffolding": "tr",
+    "voice_locale": "en-US"
+  },
+  "status": "editorial_draft",
+  "instructional_intent": "Introduce nine familiar body-part words through short, respectful visual listening activities. Learners identify a spoken word by choosing a clear picture or pointing within an illustration; no body movement, touching or speaking is required.",
+  "learning_outcomes": [
+    "Recognise nine familiar body-part words when spoken clearly.",
+    "Match each spoken word to the corresponding body part in a clear illustration.",
+    "Review previously modelled words in a low-pressure listening activity."
+  ],
+  "inclusion_and_safety": {
+    "body_representation": "Use friendly, inclusive illustrations showing varied skin tones, body types and abilities without making any one appearance the default.",
+    "dignity": "Use neutral, respectful and age-appropriate language. Avoid jokes, shame, body judgement or unnecessary exposure.",
+    "physical_contact_required": false,
+    "movement_required": false,
+    "self_touch_required": false,
+    "camera_or_sensor_required": false,
+    "reading_required": false,
+    "writing_required": false,
+    "speaking_required": false,
+    "feedback": "Warm, neutral feedback. Incorrect choices are invitations to listen again, never failures.",
+    "replay": "Learner-controlled replay is available for every model and prompt.",
+    "assessment_constraints": [
+      "No countdowns",
+      "No lives or penalty points",
+      "No public ranking",
+      "No forced repetition or recording"
+    ]
+  },
+  "production_guidance": {
+    "visuals": "Use a simple, friendly full-body character illustration with clear, proportionate body parts. Highlight only the target area with a gentle outline or soft spotlight; do not rely on colour alone. Keep the background uncluttered and avoid medically graphic detail.",
+    "audio": "Neutral adult en-US voice; calm pace; consistent pronunciation; clean recording; no music or sound effects.",
+    "turkish_support": "Turkish support is for adult/guardian scaffolding and should not replace the English audio model.",
+    "accessibility": "Provide sufficient contrast, large touch targets and non-colour visual cues. Do not require the learner to identify body parts on their own body.",
+    "asset_status": "No audio or illustration assets are included in this editorial JSON."
+  },
+  "sessions": [
+    {
+      "id": "body-01",
+      "title": "Face – Part 1",
+      "duration_seconds": 300,
+      "new_targets": [
+        "head",
+        "eyes",
+        "ears"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look and listen.",
+          "support_tr": "Bakalım ve dinleyelim.",
+          "interaction": "Show a friendly character portrait and full-body view; no response required."
+        },
+        {
+          "id": "head-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "head",
+          "teacher_en": "Head. Head.",
+          "support_tr": "Baş.",
+          "interaction": "Highlight the whole head area on the character illustration; play the spoken model twice and offer replay."
+        },
+        {
+          "id": "head-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "head",
+          "teacher_en": "Listen. Head. Which picture shows the head?",
+          "support_tr": "Dinle. Head. Hangi resim başı gösteriyor?",
+          "choices": [
+            "head",
+            "hand"
+          ],
+          "correct": "head",
+          "feedback": "That's the head. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "eyes-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "eyes",
+          "teacher_en": "Eyes. Eyes.",
+          "support_tr": "Gözler.",
+          "interaction": "Gently highlight both eyes on the portrait; avoid implying that all people have the same eye appearance."
+        },
+        {
+          "id": "eyes-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "eyes",
+          "teacher_en": "Listen. Eyes. Which picture shows the eyes?",
+          "support_tr": "Dinle. Eyes. Hangi resim gözleri gösteriyor?",
+          "choices": [
+            "eyes",
+            "ears"
+          ],
+          "correct": "eyes",
+          "feedback": "Yes, eyes. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "ears-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "ears",
+          "teacher_en": "Ears. Ears.",
+          "support_tr": "Kulaklar.",
+          "interaction": "Highlight both ears on the portrait; play the spoken model twice and offer replay."
+        },
+        {
+          "id": "ears-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "ears",
+          "teacher_en": "Listen. Ears. Which picture shows the ears?",
+          "support_tr": "Dinle. Ears. Hangi resim kulakları gösteriyor?",
+          "choices": [
+            "ears",
+            "eyes"
+          ],
+          "correct": "ears",
+          "feedback": "You found the ears. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "body-02",
+      "title": "Face – Part 2",
+      "duration_seconds": 300,
+      "new_targets": [
+        "nose",
+        "mouth",
+        "hands"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look and listen.",
+          "support_tr": "Bakalım ve dinleyelim.",
+          "interaction": "Show the same friendly character portrait and full-body view."
+        },
+        {
+          "id": "nose-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "nose",
+          "teacher_en": "Nose. Nose.",
+          "support_tr": "Burun.",
+          "interaction": "Highlight the nose clearly on the portrait; play the spoken model twice."
+        },
+        {
+          "id": "nose-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "nose",
+          "teacher_en": "Listen. Nose. Which picture shows the nose?",
+          "support_tr": "Dinle. Nose. Hangi resim burnu gösteriyor?",
+          "choices": [
+            "nose",
+            "mouth"
+          ],
+          "correct": "nose",
+          "feedback": "That's the nose. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "mouth-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "mouth",
+          "teacher_en": "Mouth. Mouth.",
+          "support_tr": "Ağız.",
+          "interaction": "Highlight the mouth on the portrait; use a neutral, friendly expression."
+        },
+        {
+          "id": "mouth-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "mouth",
+          "teacher_en": "Listen. Mouth. Which picture shows the mouth?",
+          "support_tr": "Dinle. Mouth. Hangi resim ağzı gösteriyor?",
+          "choices": [
+            "mouth",
+            "nose"
+          ],
+          "correct": "mouth",
+          "feedback": "Yes, mouth. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "hands-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "hands",
+          "teacher_en": "Hands. Hands.",
+          "support_tr": "Eller.",
+          "interaction": "Highlight both hands on the full-body illustration; avoid requiring the learner to touch or show their own hands."
+        },
+        {
+          "id": "hands-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "hands",
+          "teacher_en": "Listen. Hands. Which picture shows the hands?",
+          "support_tr": "Dinle. Hands. Hangi resim elleri gösteriyor?",
+          "choices": [
+            "hands",
+            "ears"
+          ],
+          "correct": "hands",
+          "feedback": "You found the hands. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "body-03",
+      "title": "Arms and Legs",
+      "duration_seconds": 300,
+      "new_targets": [
+        "arms",
+        "legs",
+        "feet"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look and listen.",
+          "support_tr": "Bakalım ve dinleyelim.",
+          "interaction": "Show a full-body character illustration with arms, legs and feet clearly visible."
+        },
+        {
+          "id": "arms-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "arms",
+          "teacher_en": "Arms. Arms.",
+          "support_tr": "Kollar.",
+          "interaction": "Highlight both arms from shoulder to wrist; do not require the learner to move."
+        },
+        {
+          "id": "arms-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "arms",
+          "teacher_en": "Listen. Arms. Which picture shows the arms?",
+          "support_tr": "Dinle. Arms. Hangi resim kolları gösteriyor?",
+          "choices": [
+            "arms",
+            "legs"
+          ],
+          "correct": "arms",
+          "feedback": "That's arms. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "legs-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "legs",
+          "teacher_en": "Legs. Legs.",
+          "support_tr": "Bacaklar.",
+          "interaction": "Highlight both legs on the full-body illustration; keep the pose neutral and clear."
+        },
+        {
+          "id": "legs-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "legs",
+          "teacher_en": "Listen. Legs. Which picture shows the legs?",
+          "support_tr": "Dinle. Legs. Hangi resim bacakları gösteriyor?",
+          "choices": [
+            "legs",
+            "feet"
+          ],
+          "correct": "legs",
+          "feedback": "Yes, legs. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "feet-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "feet",
+          "teacher_en": "Feet. Feet.",
+          "support_tr": "Ayaklar.",
+          "interaction": "Highlight both feet on the full-body illustration; avoid footwear obscuring the target."
+        },
+        {
+          "id": "feet-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "feet",
+          "teacher_en": "Listen. Feet. Which picture shows the feet?",
+          "support_tr": "Dinle. Feet. Hangi resim ayakları gösteriyor?",
+          "choices": [
+            "feet",
+            "hands"
+          ],
+          "correct": "feet",
+          "feedback": "You found the feet. Let's listen again.",
+          "interaction": "Two clear picture choices; no time limit."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "body-04",
+      "title": "My Body – Review",
+      "duration_seconds": 270,
+      "new_targets": [],
+      "review_targets": [
+        "head",
+        "eyes",
+        "ears",
+        "nose",
+        "mouth",
+        "hands",
+        "arms",
+        "legs",
+        "feet"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Let's remember our body words.",
+          "support_tr": "Vücudumuzla ilgili kelimeleri hatırlayalım.",
+          "interaction": "Show the full-body character illustration and a calm overview of the nine target areas."
+        },
+        {
+          "id": "review-face-a",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "head",
+            "eyes",
+            "ears"
+          ],
+          "teacher_en": "Listen. Head. Eyes. Ears.",
+          "support_tr": "Dinle. Baş, gözler, kulaklar.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "review-face-b",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "nose",
+            "mouth",
+            "hands"
+          ],
+          "teacher_en": "Listen. Nose. Mouth. Hands.",
+          "support_tr": "Dinle. Burun, ağız, eller.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "review-body",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "arms",
+            "legs",
+            "feet"
+          ],
+          "teacher_en": "Listen. Arms. Legs. Feet.",
+          "support_tr": "Dinle. Kollar, bacaklar, ayaklar.",
+          "interaction": "Model each word once before its two-choice picture prompt. No new word is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 30,
+          "teacher_en": "You listened carefully. Well done!",
+          "support_tr": "Dikkatle dinledin. Aferin!",
+          "interaction": "Warm close; no grade, rank or performance claim."
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "All nine targets are familiar, concrete body-part words suitable for an introductory listening sequence.",
+    "Plural forms eyes, ears, hands, arms, legs and feet are consistently modelled as plural words.",
+    "Each new target is modelled before its guided two-choice check.",
+    "The review session includes only previously modelled targets.",
+    "No learner movement, self-touch, speech, reading, writing, camera or microphone is required.",
+    "Illustrations are respectful, inclusive, proportionate and visually unambiguous.",
+    "Visual highlighting does not rely on colour alone.",
+    "Turkish support is concise and does not add new English grammar demands.",
+    "A 5–6 and 6–7 developmental review should be completed before production.",
+    "Audio pronunciation, illustration clarity and task usability require human QA before release."
+  ],
+  "limitations": [
+    "This is an editorial curriculum draft, not a CEFR certification.",
+    "No audio or illustration assets are included.",
+    "This file is not integrated into the app runtime.",
+    "The content has not been tested with children or guardians."
+  ]
+}

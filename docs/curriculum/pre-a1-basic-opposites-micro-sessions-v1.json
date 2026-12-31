@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-basic-opposites-micro-sessions-v1",
+  "title": {
+    "en": "Basic Opposites",
+    "tr": "Temel Zıt Kavramlar"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "modules": [
+    {
+      "id": "pre-a1-basic-opposites",
+      "title": { "en": "Basic Opposites", "tr": "Temel Zıt Kavramlar" },
+      "sessions": [
+        {
+          "id": "opposites-01",
+          "title": { "en": "Big and Small", "tr": "Büyük ve Küçük" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "big", "en": "big", "tr": "büyük", "pronunciation": "/bɪɡ/" },
+            { "id": "small", "en": "small", "tr": "küçük", "pronunciation": "/smɔːl/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's compare sizes!", "support_tr": "Boyutları karşılaştıralım!" },
+            { "id": "model-big", "stage": "model", "seconds": 45, "target": "big", "teacher_en": "Look! Big.", "support_tr": "Bak! Büyük." },
+            { "id": "model-small", "stage": "model", "seconds": 45, "target": "small", "teacher_en": "Look! Small.", "support_tr": "Bak! Küçük." },
+            { "id": "guided-big", "stage": "guided_choice", "seconds": 60, "target": "big", "teacher_en": "Find big.", "support_tr": "Büyük olanı bul.", "options": ["big", "small"], "correct": "big", "feedback_correct_en": "Yes! Big." },
+            { "id": "guided-small", "stage": "guided_choice", "seconds": 60, "target": "small", "teacher_en": "Find small.", "support_tr": "Küçük olanı bul.", "options": ["small", "big"], "correct": "small", "feedback_correct_en": "Great! Small." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Nice!", "support_tr": "Harika!" }
+          ]
+        },
+        {
+          "id": "opposites-02",
+          "title": { "en": "Fast and Slow", "tr": "Hızlı ve Yavaş" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "fast", "en": "fast", "tr": "hızlı", "pronunciation": "/fæst/" },
+            { "id": "slow", "en": "slow", "tr": "yavaş", "pronunciation": "/sloʊ/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Ready, set, move!", "support_tr": "Hızları karşılaştıralım!" },
+            { "id": "model-fast", "stage": "model", "seconds": 45, "target": "fast", "teacher_en": "Look! Fast.", "support_tr": "Bak! Hızlı." },
+            { "id": "model-slow", "stage": "model", "seconds": 45, "target": "slow", "teacher_en": "Look! Slow.", "support_tr": "Bak! Yavaş." },
+            { "id": "guided-fast", "stage": "guided_choice", "seconds": 60, "target": "fast", "teacher_en": "Choose fast.", "support_tr": "Hızlı olanı seç.", "options": ["fast", "slow"], "correct": "fast", "feedback_correct_en": "Yes! Fast." },
+            { "id": "guided-slow", "stage": "guided_choice", "seconds": 60, "target": "slow", "teacher_en": "Choose slow.", "support_tr": "Yavaş olanı seç.", "options": ["slow", "fast"], "correct": "slow", "feedback_correct_en": "Great! Slow." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Aferin!" }
+          ]
+        },
+        {
+          "id": "opposites-03",
+          "title": { "en": "Up and Down", "tr": "Yukarı ve Aşağı" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "up", "en": "up", "tr": "yukarı", "pronunciation": "/ʌp/" },
+            { "id": "down", "en": "down", "tr": "aşağı", "pronunciation": "/daʊn/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Look up and look down!", "support_tr": "Yukarı ve aşağı bakalım!" },
+            { "id": "model-up", "stage": "model", "seconds": 45, "target": "up", "teacher_en": "Point up!", "support_tr": "Yukarı!" },
+            { "id": "model-down", "stage": "model", "seconds": 45, "target": "down", "teacher_en": "Point down!", "support_tr": "Aşağı!" },
+            { "id": "guided-up", "stage": "guided_choice", "seconds": 60, "target": "up", "teacher_en": "Find up.", "support_tr": "Yukarı olanı bul.", "options": ["up", "down"], "correct": "up", "feedback_correct_en": "Spot on! Up." },
+            { "id": "guided-down", "stage": "guided_choice", "seconds": 60, "target": "down", "teacher_en": "Find down.", "support_tr": "Aşağı olanı bul.", "options": ["down", "up"], "correct": "down", "feedback_correct_en": "Awesome! Down." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Great work!", "support_tr": "Süper!" }
+          ]
+        },
+        {
+          "id": "opposites-04",
+          "title": { "en": "Opposites Review", "tr": "Zıt Kavramlar Tekrarı" },
+          "duration_seconds": 240,
+          "new_targets": [],
+          "review_targets": ["big", "small", "fast", "slow", "up", "down"],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review opposites!", "support_tr": "Zıt kavramları tekrar edelim!" },
+            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["big", "small", "fast"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["big", "small", "fast"] },
+            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["slow", "up", "down"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["slow", "up", "down"] },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Opposites complete!", "support_tr": "Zıt kavramlar ünitesi tamamlandı!" }
+          ]
+        }
+      ]
+    }
+  ]
+}

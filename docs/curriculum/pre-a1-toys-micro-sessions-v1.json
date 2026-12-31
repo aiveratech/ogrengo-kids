@@ -1,0 +1,516 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-toys-micro-sessions-v1",
+  "title": {
+    "en": "Playtime and Toys",
+    "tr": "Oyun Zamanı ve Oyuncaklar"
+  },
+  "domain": "everyday_english_vocabulary",
+  "level_design_label": "Pre-A1",
+  "target_age": {
+    "min": 5,
+    "max": 7
+  },
+  "language": {
+    "learning": "en",
+    "scaffolding": "tr",
+    "voice_locale": "en-US"
+  },
+  "status": "editorial_draft",
+  "instructional_intent": "Introduce nine familiar toy and play-object words through short spoken models and clear picture recognition. Do not assume a learner owns any particular toy or has access to specific play materials.",
+  "learning_outcomes": [
+    "Recognise nine familiar toy words when spoken clearly.",
+    "Match each spoken word to a clear illustration.",
+    "Distinguish selected toys through simple visual features.",
+    "Review the words in a low-pressure listening activity."
+  ],
+  "vocabulary_notes": [
+    {
+      "word": "ball",
+      "part_of_speech": "noun",
+      "article_model": "a ball",
+      "note": "Use a simple round ball; do not imply a particular sport."
+    },
+    {
+      "word": "doll",
+      "part_of_speech": "noun",
+      "article_model": "a doll",
+      "note": "Show a culturally varied, non-stereotyped play figure."
+    },
+    {
+      "word": "teddy bear",
+      "part_of_speech": "noun",
+      "article_model": "a teddy bear",
+      "note": "Treat as a two-word lexical item."
+    },
+    {
+      "word": "car",
+      "part_of_speech": "noun",
+      "article_model": "a toy car",
+      "note": "Contextualise clearly as a toy vehicle, not a real car."
+    },
+    {
+      "word": "train",
+      "part_of_speech": "noun",
+      "article_model": "a toy train",
+      "note": "Show a simple toy train; avoid brand-specific designs."
+    },
+    {
+      "word": "blocks",
+      "part_of_speech": "noun",
+      "article_model": "blocks",
+      "note": "Plural target; show several simple building blocks."
+    },
+    {
+      "word": "kite",
+      "part_of_speech": "noun",
+      "article_model": "a kite",
+      "note": "Show a kite in a safe open outdoor illustration; no activity instruction."
+    },
+    {
+      "word": "puzzle",
+      "part_of_speech": "noun",
+      "article_model": "a puzzle",
+      "note": "Show a small, age-appropriate jigsaw puzzle."
+    },
+    {
+      "word": "robot",
+      "part_of_speech": "noun",
+      "article_model": "a toy robot",
+      "note": "Use a friendly, non-threatening toy robot illustration."
+    }
+  ],
+  "instructional_principles": {
+    "concrete_visuals": "Use one isolated, recognisable toy illustration on a plain background before showing a play context.",
+    "language_load": "Teach one target at a time; keep teacher language short and repeat the target naturally.",
+    "distinction": "Use strong silhouette and shape differences between choices; avoid colour-only distinctions.",
+    "inclusion": "Do not imply that every child owns toys or has access to the same materials. Include varied play contexts without socioeconomic assumptions.",
+    "no_personal_assumptions": "Do not ask learners to list, photograph, bring, or show possessions."
+  },
+  "accessibility_and_safety": {
+    "dignity": "Do not judge toys, interests, family resources, or play preferences.",
+    "privacy": "Do not request photographs, home details, or disclosure of possessions.",
+    "physical_activity": "No physical toy or household object is required; no throwing, running, flying or handling activity is assigned.",
+    "replay": "Learner-controlled replay for every model and prompt.",
+    "feedback": "Warm, neutral feedback. Incorrect choices invite another listen.",
+    "reading_required": false,
+    "writing_required": false,
+    "speaking_required": false,
+    "physical_items_required": false,
+    "camera_or_sensor_required": false,
+    "assessment_constraints": [
+      "No countdowns",
+      "No lives or penalty points",
+      "No public ranking",
+      "No speed-based scoring"
+    ]
+  },
+  "production_guidance": {
+    "visuals": "Use original, simple, inclusive illustrations on uncluttered backgrounds. Avoid logos, licensed characters, prices, gender-coded colour conventions and small hazardous parts.",
+    "audio": "Neutral adult en-US voice; calm pace; consistent pronunciation; clean recording; no music or sound effects.",
+    "pronunciation": "Keep 'teddy bear' as a two-word target. Model plural 'blocks' naturally without formal grammar explanation.",
+    "turkish_support": "Turkish support is for adult/guardian scaffolding and should not replace the English audio model.",
+    "accessibility": "Large touch targets, high contrast and non-colour visual cues. Each pair must be clearly distinguishable.",
+    "asset_status": "No audio or illustration assets are included in this editorial JSON."
+  },
+  "sessions": [
+    {
+      "id": "toys-01",
+      "title": "Things to Play With",
+      "duration_seconds": 300,
+      "new_targets": [
+        "ball",
+        "doll",
+        "teddy bear"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's discover some toys.",
+          "support_tr": "Bazı oyuncakları keşfedelim.",
+          "interaction": "Show the three target illustrations one at a time. No response or possession disclosure is required."
+        },
+        {
+          "id": "toys-01-ball-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "ball",
+          "teacher_en": "Ball. A ball.",
+          "support_tr": "Top.",
+          "pronunciation_ipa": "/bɔːl/",
+          "interaction": "Show one plain, round toy ball. Play the spoken word twice; no real ball is needed."
+        },
+        {
+          "id": "toys-01-ball-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "ball",
+          "teacher_en": "Listen. Ball. Which picture shows a ball?",
+          "support_tr": "Dinle. Ball. Hangi resim top gösteriyor?",
+          "choices": [
+            "ball",
+            "doll"
+          ],
+          "correct": "ball",
+          "feedback": "Yes, ball. Let's look and listen again.",
+          "interaction": "Offer two large picture choices with equal prominence; no time limit and replay available."
+        },
+        {
+          "id": "toys-01-doll-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "doll",
+          "teacher_en": "Doll. A doll.",
+          "support_tr": "Oyuncak bebek.",
+          "pronunciation_ipa": "/dɑːl/",
+          "interaction": "Show a friendly, culturally varied toy doll illustration without gender stereotypes. Play twice."
+        },
+        {
+          "id": "toys-01-doll-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "doll",
+          "teacher_en": "Listen. Doll. Which picture shows a doll?",
+          "support_tr": "Dinle. Doll. Hangi resim oyuncak bebek gösteriyor?",
+          "choices": [
+            "doll",
+            "teddy bear"
+          ],
+          "correct": "doll",
+          "feedback": "Yes, doll. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered choices; replay available."
+        },
+        {
+          "id": "toys-01-teddy-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "teddy bear",
+          "teacher_en": "Teddy bear. A teddy bear.",
+          "support_tr": "Oyuncak ayı.",
+          "pronunciation_ipa": "/ˈtedi ber/",
+          "interaction": "Show a simple soft toy bear with a clear bear silhouette. Play the complete two-word phrase twice."
+        },
+        {
+          "id": "toys-01-teddy-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "teddy bear",
+          "teacher_en": "Listen. Teddy bear. Which picture shows a teddy bear?",
+          "support_tr": "Dinle. Teddy bear. Hangi resim oyuncak ayı gösteriyor?",
+          "choices": [
+            "teddy bear",
+            "ball"
+          ],
+          "correct": "teddy bear",
+          "feedback": "Yes, teddy bear. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered choices; replay available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "toys-02",
+      "title": "Little Toy Vehicles",
+      "duration_seconds": 300,
+      "new_targets": [
+        "car",
+        "train",
+        "blocks"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at more toys.",
+          "support_tr": "Daha fazla oyuncağa bakalım.",
+          "interaction": "Show the three target illustrations one at a time."
+        },
+        {
+          "id": "toys-02-car-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "car",
+          "teacher_en": "Car. A toy car.",
+          "support_tr": "Oyuncak araba.",
+          "pronunciation_ipa": "/kɑːr/",
+          "interaction": "Show a small toy car clearly, not a real vehicle. Play twice."
+        },
+        {
+          "id": "toys-02-car-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "car",
+          "teacher_en": "Listen. Car. Which picture shows a toy car?",
+          "support_tr": "Dinle. Car. Hangi resim oyuncak araba gösteriyor?",
+          "choices": [
+            "car",
+            "train"
+          ],
+          "correct": "car",
+          "feedback": "Yes, car. Let's listen again.",
+          "interaction": "Two large picture choices; replay available."
+        },
+        {
+          "id": "toys-02-train-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "train",
+          "teacher_en": "Train. A toy train.",
+          "support_tr": "Oyuncak tren.",
+          "pronunciation_ipa": "/treɪn/",
+          "interaction": "Show a simple toy train with connected carriages. Play twice."
+        },
+        {
+          "id": "toys-02-train-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "train",
+          "teacher_en": "Listen. Train. Which picture shows a train?",
+          "support_tr": "Dinle. Train. Hangi resim tren gösteriyor?",
+          "choices": [
+            "train",
+            "car"
+          ],
+          "correct": "train",
+          "feedback": "Yes, train. Let's look again.",
+          "interaction": "Two large picture choices; replay available."
+        },
+        {
+          "id": "toys-02-blocks-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "blocks",
+          "teacher_en": "Blocks. Blocks.",
+          "support_tr": "Yapı blokları.",
+          "pronunciation_ipa": "/blɑːks/",
+          "interaction": "Show several large, simple building blocks with different shapes. Play twice."
+        },
+        {
+          "id": "toys-02-blocks-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "blocks",
+          "teacher_en": "Listen. Blocks. Which picture shows blocks?",
+          "support_tr": "Dinle. Blocks. Hangi resim yapı bloklarını gösteriyor?",
+          "choices": [
+            "blocks",
+            "train"
+          ],
+          "correct": "blocks",
+          "feedback": "Yes, blocks. Well done listening.",
+          "interaction": "Two large picture choices; replay available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Well done!",
+          "support_tr": "Aferin!",
+          "interaction": "End calmly."
+        }
+      ]
+    },
+    {
+      "id": "toys-03",
+      "title": "More Playtime Words",
+      "duration_seconds": 300,
+      "new_targets": [
+        "kite",
+        "puzzle",
+        "robot"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Ready for three more words?",
+          "support_tr": "Üç kelime daha öğrenmeye hazır mısın?",
+          "interaction": "Show the three target illustrations."
+        },
+        {
+          "id": "toys-03-kite-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "kite",
+          "teacher_en": "Kite. A kite.",
+          "support_tr": "Uçurtma.",
+          "pronunciation_ipa": "/kaɪt/",
+          "interaction": "Show a simple diamond-shaped kite with a tail in an illustration. No flying activity is required."
+        },
+        {
+          "id": "toys-03-kite-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "kite",
+          "teacher_en": "Listen. Kite. Which picture shows a kite?",
+          "support_tr": "Dinle. Kite. Hangi resim uçurtma gösteriyor?",
+          "choices": [
+            "kite",
+            "puzzle"
+          ],
+          "correct": "kite",
+          "feedback": "Yes, kite. Let's listen again.",
+          "interaction": "Two large picture choices; replay available."
+        },
+        {
+          "id": "toys-03-puzzle-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "puzzle",
+          "teacher_en": "Puzzle. A puzzle.",
+          "support_tr": "Yapboz.",
+          "pronunciation_ipa": "/ˈpʌzəl/",
+          "interaction": "Show a small, age-appropriate jigsaw puzzle with several large pieces. Play twice."
+        },
+        {
+          "id": "toys-03-puzzle-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "puzzle",
+          "teacher_en": "Listen. Puzzle. Which picture shows a puzzle?",
+          "support_tr": "Dinle. Puzzle. Hangi resim yapboz gösteriyor?",
+          "choices": [
+            "puzzle",
+            "robot"
+          ],
+          "correct": "puzzle",
+          "feedback": "Yes, puzzle. Well done.",
+          "interaction": "Two large picture choices; replay available."
+        },
+        {
+          "id": "toys-03-robot-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "robot",
+          "teacher_en": "Robot. A toy robot.",
+          "support_tr": "Oyuncak robot.",
+          "pronunciation_ipa": "/ˈroʊbɑːt/",
+          "interaction": "Show a friendly, rounded toy robot with a welcoming expression. Play twice."
+        },
+        {
+          "id": "toys-03-robot-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "robot",
+          "teacher_en": "Listen. Robot. Which picture shows a robot?",
+          "support_tr": "Dinle. Robot. Hangi resim robot gösteriyor?",
+          "choices": [
+            "robot",
+            "kite"
+          ],
+          "correct": "robot",
+          "feedback": "Yes, robot. Great listening.",
+          "interaction": "Two large picture choices; replay available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "You did it!",
+          "support_tr": "Başardın!",
+          "interaction": "End calmly."
+        }
+      ]
+    },
+    {
+      "id": "toys-04",
+      "title": "Toys Review",
+      "duration_seconds": 270,
+      "new_targets": [],
+      "review_targets": [
+        "ball",
+        "doll",
+        "teddy bear",
+        "car",
+        "train",
+        "blocks",
+        "kite",
+        "puzzle",
+        "robot"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Let's remember our toy words.",
+          "support_tr": "Oyuncak kelimelerimizi hatırlayalım.",
+          "interaction": "Show a calm overview of all nine picture cards."
+        },
+        {
+          "id": "review-playthings",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "ball",
+            "doll",
+            "teddy bear"
+          ],
+          "teacher_en": "Ball. Doll. Teddy bear.",
+          "support_tr": "Top. Oyuncak bebek. Oyuncak ayı.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word."
+        },
+        {
+          "id": "review-vehicles-building",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "car",
+            "train",
+            "blocks"
+          ],
+          "teacher_en": "Car. Train. Blocks.",
+          "support_tr": "Oyuncak araba. Tren. Yapı blokları.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word."
+        },
+        {
+          "id": "review-creative-play",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "kite",
+            "puzzle",
+            "robot"
+          ],
+          "teacher_en": "Kite. Puzzle. Robot.",
+          "support_tr": "Uçurtma. Yapboz. Robot.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 30,
+          "teacher_en": "You listened carefully. Well done!",
+          "support_tr": "Dikkatle dinledin. Aferin!",
+          "interaction": "Warm close; no grade, rank or performance claim."
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "All nine targets are concrete and suitable for picture recognition.",
+    "Each new target is modelled before its guided check.",
+    "Every session duration equals the sum of its phase durations.",
+    "Review session introduces no new vocabulary.",
+    "No activity assumes toy ownership or requires physical materials.",
+    "No branded or copyrighted character is required.",
+    "Audio and illustration assets remain to be produced and reviewed."
+  ],
+  "limitations": [
+    "Editorial draft only; not connected to the application runtime.",
+    "No production audio, illustrations, animation or interactive assets are included.",
+    "Requires independent child-language specialist review and age-appropriate usability testing.",
+    "No claim of CEFR certification or validated learning outcomes is made."
+  ]
+}

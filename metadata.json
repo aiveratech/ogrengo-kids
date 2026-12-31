@@ -1,0 +1,6 @@
+{
+  "name": "ÖğrenGo Kids",
+  "description": "5–7 yaş çocuklar için OGO ile görsel, işitsel ve oyunlaştırılmış İngilizce öğrenme platformu.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-food-drinks-micro-sessions-v1",
+  "title": "Food and Drinks",
+  "domain": "everyday_english_vocabulary",
+  "level_design_label": "Pre-A1",
+  "target_age": {
+    "min": 5,
+    "max": 7
+  },
+  "language": {
+    "learning": "en",
+    "scaffolding": "tr",
+    "voice_locale": "en-US"
+  },
+  "status": "editorial_draft",
+  "instructional_intent": "Introduce nine familiar food and drink words through spoken models and clear picture recognition. Keep the learning task focused on listening and vocabulary, without requiring tasting, eating, drinking or disclosing personal food preferences.",
+  "learning_outcomes": [
+    "Recognise nine familiar food and drink words when spoken clearly.",
+    "Match each spoken word to a clear picture.",
+    "Notice the difference between familiar food and drink examples through pictures and simple grouping.",
+    "Review the words in a low-pressure listening activity."
+  ],
+  "instructional_principles": {
+    "concrete_visuals": "Use one clear, familiar item per target picture before showing grouped examples.",
+    "countability_and_articles": "Model natural beginner-friendly phrases: 'an apple', 'a banana', 'an orange', 'an egg'; use 'bread', 'milk', 'water', 'cheese' and 'juice' without forcing an article.",
+    "categories": "Food and drink categories may be introduced in the review, but do not require memorisation of grammar or countable/uncountable rules.",
+    "no_personal_assumptions": "Do not assume every learner eats the same foods, follows the same diet, has access to the same foods, or can consume dairy, eggs or specific fruit.",
+    "language_load": "Teach one target word at a time. Avoid adding recipes, nutrition claims or complex instructions."
+  },
+  "inclusion_and_safety": {
+    "food_neutrality": "Do not label foods as good, bad, clean, unhealthy or naughty. Avoid weight, body-image or dieting language.",
+    "allergy_and_diet_safety": "No tasting, eating, drinking, food preparation or physical food handling is part of the activity. Never ask children to try a pictured food.",
+    "cultural_inclusion": "Use familiar, neutral illustrations and avoid presenting one cuisine or household food practice as universal.",
+    "personal_disclosure": "Do not ask learners what they eat, what they have at home, or whether they can afford or access any item.",
+    "replay": "Learner-controlled replay for every model and prompt.",
+    "feedback": "Warm, neutral feedback. Incorrect choices invite another listen, never failure.",
+    "reading_required": false,
+    "writing_required": false,
+    "speaking_required": false,
+    "physical_food_required": false,
+    "camera_or_sensor_required": false,
+    "assessment_constraints": [
+      "No countdowns",
+      "No lives or penalty points",
+      "No public ranking",
+      "No speed-based scoring"
+    ]
+  },
+  "production_guidance": {
+    "visuals": "Use clean, recognisable illustrations with neutral backgrounds. Show the whole item clearly; avoid brand packaging and distracting garnish. For drinks, use a simple transparent cup or glass and a clearly identifiable liquid. Avoid colour-only distinction.",
+    "audio": "Neutral adult en-US voice; calm pace; consistent pronunciation; clean recording; no music or sound effects.",
+    "turkish_support": "Turkish support is for adult/guardian scaffolding and should not replace the English audio model.",
+    "accessibility": "Use large touch targets, high contrast and non-colour visual cues. Ensure each pair of answer pictures is distinct and unambiguous.",
+    "asset_status": "No audio or illustration assets are included in this editorial JSON."
+  },
+  "sessions": [
+    {
+      "id": "food-01",
+      "title": "Fruit",
+      "duration_seconds": 300,
+      "new_targets": [
+        "apple",
+        "banana",
+        "orange"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at food and drinks.",
+          "support_tr": "Yiyecek ve içeceklere bakalım.",
+          "interaction": "Show the three target pictures one at a time. No response or personal food disclosure is required."
+        },
+        {
+          "id": "food-01-apple-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "apple",
+          "teacher_en": "Apple. An apple.",
+          "support_tr": "Elma.",
+          "interaction": "Show a single clear, familiar illustration of apple. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-01-apple-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "apple",
+          "teacher_en": "Listen. apple. Which picture shows an apple?",
+          "support_tr": "Dinle. Elma. Hangi resimde elma var?",
+          "choices": [
+            "apple",
+            "banana"
+          ],
+          "correct": "apple",
+          "feedback": "Yes, apple. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "food-01-banana-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "banana",
+          "teacher_en": "Banana. A banana.",
+          "support_tr": "Muz.",
+          "interaction": "Show a single clear, familiar illustration of banana. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-01-banana-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "banana",
+          "teacher_en": "Listen. banana. Which picture shows a banana?",
+          "support_tr": "Dinle. Muz. Hangi resimde muz var?",
+          "choices": [
+            "banana",
+            "orange"
+          ],
+          "correct": "banana",
+          "feedback": "Yes, banana. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "food-01-orange-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "orange",
+          "teacher_en": "Orange. An orange.",
+          "support_tr": "Portakal.",
+          "interaction": "Show a single clear, familiar illustration of orange. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-01-orange-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "orange",
+          "teacher_en": "Listen. orange. Which picture shows an orange?",
+          "support_tr": "Dinle. Portakal. Hangi resimde portakal var?",
+          "choices": [
+            "orange",
+            "apple"
+          ],
+          "correct": "orange",
+          "feedback": "Yes, orange. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "food-02",
+      "title": "Everyday Food and Drinks",
+      "duration_seconds": 300,
+      "new_targets": [
+        "bread",
+        "milk",
+        "water"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at food and drinks.",
+          "support_tr": "Yiyecek ve içeceklere bakalım.",
+          "interaction": "Show the three target pictures one at a time. No response or personal food disclosure is required."
+        },
+        {
+          "id": "food-02-bread-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "bread",
+          "teacher_en": "Bread. Bread.",
+          "support_tr": "Ekmek.",
+          "interaction": "Show a single clear, familiar illustration of bread. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-02-bread-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "bread",
+          "teacher_en": "Listen. bread. Which picture shows bread?",
+          "support_tr": "Dinle. Ekmek. Hangi resimde ekmek var?",
+          "choices": [
+            "bread",
+            "milk"
+          ],
+          "correct": "bread",
+          "feedback": "Yes, bread. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "food-02-milk-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "milk",
+          "teacher_en": "Milk. Milk.",
+          "support_tr": "Süt.",
+          "interaction": "Show a single clear, familiar illustration of milk. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-02-milk-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "milk",
+          "teacher_en": "Listen. milk. Which picture shows milk?",
+          "support_tr": "Dinle. Süt. Hangi resimde süt var?",
+          "choices": [
+            "milk",
+            "water"
+          ],
+          "correct": "milk",
+          "feedback": "Yes, milk. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "food-02-water-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "water",
+          "teacher_en": "Water. Water.",
+          "support_tr": "Su.",
+          "interaction": "Show a single clear, familiar illustration of water. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-02-water-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "water",
+          "teacher_en": "Listen. water. Which picture shows water?",
+          "support_tr": "Dinle. Su. Hangi resimde su var?",
+          "choices": [
+            "water",
+            "juice"
+          ],
+          "correct": "water",
+          "feedback": "Yes, water. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "food-03",
+      "title": "More Food and Drinks",
+      "duration_seconds": 300,
+      "new_targets": [
+        "egg",
+        "cheese",
+        "juice"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 20,
+          "teacher_en": "Let's look at food and drinks.",
+          "support_tr": "Yiyecek ve içeceklere bakalım.",
+          "interaction": "Show the three target pictures one at a time. No response or personal food disclosure is required."
+        },
+        {
+          "id": "food-03-egg-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "egg",
+          "teacher_en": "Egg. An egg.",
+          "support_tr": "Yumurta.",
+          "interaction": "Show a single clear, familiar illustration of egg. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-03-egg-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "egg",
+          "teacher_en": "Listen. egg. Which picture shows an egg?",
+          "support_tr": "Dinle. Yumurta. Hangi resimde yumurta var?",
+          "choices": [
+            "egg",
+            "cheese"
+          ],
+          "correct": "egg",
+          "feedback": "Yes, egg. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "food-03-cheese-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "cheese",
+          "teacher_en": "Cheese. Cheese.",
+          "support_tr": "Peynir.",
+          "interaction": "Show a single clear, familiar illustration of cheese. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-03-cheese-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "cheese",
+          "teacher_en": "Listen. cheese. Which picture shows cheese?",
+          "support_tr": "Dinle. Peynir. Hangi resimde peynir var?",
+          "choices": [
+            "cheese",
+            "bread"
+          ],
+          "correct": "cheese",
+          "feedback": "Yes, cheese. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "food-03-juice-model",
+          "type": "model",
+          "duration_seconds": 55,
+          "target": "juice",
+          "teacher_en": "Juice. Juice.",
+          "support_tr": "Meyve suyu.",
+          "interaction": "Show a single clear, familiar illustration of juice. Play the spoken model twice. Use a neutral everyday presentation, without implying the learner should eat or drink it."
+        },
+        {
+          "id": "food-03-juice-check",
+          "type": "guided_choice",
+          "duration_seconds": 35,
+          "target": "juice",
+          "teacher_en": "Listen. juice. Which picture shows juice?",
+          "support_tr": "Dinle. Meyve suyu. Hangi resimde meyve suyu var?",
+          "choices": [
+            "juice",
+            "milk"
+          ],
+          "correct": "juice",
+          "feedback": "Yes, juice. Let's look and listen again.",
+          "interaction": "Offer two large, uncluttered picture choices with equal visual prominence. No time limit; replay is available."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 10,
+          "teacher_en": "Great listening!",
+          "support_tr": "Harika dinledin!",
+          "interaction": "End calmly; no score or speed judgement."
+        }
+      ]
+    },
+    {
+      "id": "food-04",
+      "title": "Food and Drinks Review",
+      "duration_seconds": 270,
+      "new_targets": [],
+      "review_targets": [
+        "apple",
+        "banana",
+        "orange",
+        "bread",
+        "milk",
+        "water",
+        "egg",
+        "cheese",
+        "juice"
+      ],
+      "phases": [
+        {
+          "id": "welcome",
+          "type": "welcome",
+          "duration_seconds": 15,
+          "teacher_en": "Let's remember our food and drink words.",
+          "support_tr": "Yiyecek ve içecek kelimelerimizi hatırlayalım.",
+          "interaction": "Show a calm overview of the nine picture cards; no response required."
+        },
+        {
+          "id": "review-fruit",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "apple",
+            "banana",
+            "orange"
+          ],
+          "teacher_en": "Apple. Banana. Orange.",
+          "support_tr": "Elma. Muz. Portakal.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word is introduced."
+        },
+        {
+          "id": "review-everyday",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "bread",
+            "milk",
+            "water"
+          ],
+          "teacher_en": "Bread. Milk. Water.",
+          "support_tr": "Ekmek. Süt. Su.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word is introduced."
+        },
+        {
+          "id": "review-more",
+          "type": "review",
+          "duration_seconds": 75,
+          "targets": [
+            "egg",
+            "cheese",
+            "juice"
+          ],
+          "teacher_en": "Egg. Cheese. Juice.",
+          "support_tr": "Yumurta. Peynir. Meyve suyu.",
+          "interaction": "Model each word before its two-choice picture identification prompt. No new word is introduced."
+        },
+        {
+          "id": "goodbye",
+          "type": "close",
+          "duration_seconds": 30,
+          "teacher_en": "You listened carefully. Well done!",
+          "support_tr": "Dikkatle dinledin. Aferin!",
+          "interaction": "Warm close; no grade, rank or performance claim."
+        }
+      ]
+    }
+  ],
+  "editorial_review_checklist": [
+    "All nine target words are modelled before their guided two-choice checks.",
+    "English phrases use natural beginner-level article forms where appropriate.",
+    "Bread, milk, water, cheese and juice are not incorrectly forced into 'a/an' phrases.",
+    "Each image clearly depicts the target without brand marks or unnecessary context.",
+    "No tasting, eating, drinking, food handling or food preparation is required.",
+    "No learner is asked to disclose personal diet, allergy, income or household food information.",
+    "No food is labelled morally good or bad, and no weight or body-image messages appear.",
+    "The review session includes only previously modelled target words.",
+    "A 5–6 and 6–7 developmental review should be completed before production.",
+    "Audio pronunciation, image clarity, cultural neutrality and task usability require human QA before release."
+  ],
+  "limitations": [
+    "This is an editorial curriculum draft, not a CEFR certification or nutrition education resource.",
+    "No audio or illustration assets are included.",
+    "This file is not integrated into the app runtime.",
+    "The content has not been tested with children or guardians."
+  ]
+}

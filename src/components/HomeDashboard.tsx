@@ -1,0 +1,344 @@
+import {
+  Flame,
+  Play,
+  Mic,
+  BookOpen,
+  RotateCcw,
+  CheckCircle2,
+  Circle,
+  ChevronRight,
+  Award,
+} from 'lucide-react';
+import type { LearnerState, NavTab, TeacherId } from '../types';
+import { TEACHERS } from '../data/assets';
+import { UI_COPY } from '../data/i18n';
+import { CURRICULUM_UNITS, getAllLessons } from '../data/curriculum';
+import { DAILY_MISSIONS } from '../data/gamification';
+import { VOCABULARY_BANK } from '../data/curriculum';
+import { isCardDue } from '../lib/srs';
+import { getTodayKey } from '../lib/storage';
+import { ResilientImage, ProgressRing } from './Brand';
+import { OgoCharacter } from './OgoCharacter';
+
+interface HomeDashboardProps {
+  state: LearnerState;
+  onNavigate: (tab: NavTab) => void;
+  onStartLesson: (lessonId: string) => void;
+  onOpenTeacher: (teacherId: TeacherId) => void;
+  onOpenProfileView: (sub: 'missions' | 'analytics' | 'achievements' | 'league') => void;
+}
+
+export function HomeDashboard({
+  state,
+  onNavigate,
+  onStartLesson,
+  onOpenTeacher,
+  onOpenProfileView,
+}: HomeDashboardProps) {
+  const isTr = state.profile.uiLang === 'tr';
+  const t = UI_COPY[state.profile.uiLang];
+
+  const allLessons = getAllLessons();
+  const preferredLessons = state.profile.ageGroup === 'child'
+    ? allLessons.filter((lesson) => CURRICULUM_UNITS.find((unit) => unit.id === lesson.unitId)?.cefr === 'Pre-A1')
+    : allLessons.filter((lesson) => CURRICULUM_UNITS.find((unit) => unit.id === lesson.unitId)?.cefr === state.profile.currentLevel);
+  const lessonPool = preferredLessons.length > 0 ? preferredLessons : allLessons;
+  const nextLesson =
+    lessonPool.find((lesson) => state.lessonProgress[lesson.id]?.status !== 'completed') || lessonPool[0];
+  const nextUnit = CURRICULUM_UNITS.find((unit) => unit.id === nextLesson.unitId) || CURRICULUM_UNITS[0];
+
+  const completedCount = allLessons.filter(
+    (l) => state.lessonProgress[l.id]?.status === 'completed'
+  ).length;
+
+  const dueWordsCount = VOCABULARY_BANK.filter((word) => {
+    const card = state.reviewSchedule[word.id];
+    return Boolean(card) && isCardDue(card);
+  }).length;
+
+  const todayKey = getTodayKey();
+  const todayStats = state.dailyHistory.find((d) => d.date === todayKey) || {
+    xp: state.todayXp,
+    lessonsCompleted: 0,
+    wordsReviewed: 0,
+    speakingTurns: 0,
+  };
+
+  const dailyPct = Math.min(100, Math.round((todayStats.xp / Math.max(1, state.profile.dailyGoalXp)) * 100));
+  const activeTeacher = TEACHERS[state.profile.preferredTeacher];
+
+  return (
+    <div className="space-y-6">
+      {/* Greeting Header matching Reference Phone #2 */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <OgoCharacter
+            state="greeting"
+            size="sm"
+            interactive
+            uiLang={state.profile.uiLang}
+            alt="Ogo"
+            className="shrink-0"
+          />
+          <div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0D2B6B] leading-tight">
+              {t.greeting(state.profile.name)}
+            </h1>
+            <p className="text-sm text-[#52678E]">{t.greetingSub}</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4 text-sm font-semibold text-[#0D2B6B] tabular-nums">
+          <button
+            onClick={() => onOpenProfileView('analytics')}
+            className="flex items-center gap-1.5 hover:text-[#287CF5] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Award className="w-4 h-4 text-[#FFAB45]" />
+            <span>{state.totalXp} XP</span>
+          </button>
+          <span className="text-[#DCE6F5]" aria-hidden="true">|</span>
+          <span className="text-[#52678E] whitespace-nowrap">{nextUnit.cefr}</span>
+        </div>
+      </div>
+
+      {/* Main Responsive Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Left Dominant Column */}
+        <div className="lg:col-span-7 flex flex-col gap-5">
+          {/* Continue Learning Hero Card (Electric Blue + Animated Ogo + Orange Play Button) */}
+          <div className="rounded-3xl bg-gradient-to-br from-[#287CF5] to-[#1D68D8] text-white p-4 sm:p-6 shadow-md relative overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative z-10">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="flex shrink-0">
+                  <OgoCharacter
+                    state="startLesson"
+                    size="md"
+                    interactive
+                    uiLang={state.profile.uiLang}
+                    alt="Ogo"
+                  />
+                </div>
+                <div className="space-y-1.5 max-w-md min-w-0">
+                  <p className="text-xs font-semibold text-white/85">
+                    {nextUnit.cefr} · {isTr ? `Ünite ${nextUnit.unitNumber}` : `Unit ${nextUnit.unitNumber}`} ·{' '}
+                    {isTr ? `Ders ${nextLesson.lessonNumber}` : `Lesson ${nextLesson.lessonNumber}`}
+                  </p>
+                  <h2 className="font-display text-2xl font-bold leading-snug">
+                    {t.continueLearning}
+                  </h2>
+                  <p className="text-sm text-white/90">
+                    {isTr ? nextLesson.titleTr : nextLesson.titleEn}
+                  </p>
+                  <p className="text-xs text-white/75">
+                    {nextLesson.estimatedMinutes} min · +{nextLesson.xpReward} XP
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => onStartLesson(nextLesson.id)}
+                className="min-h-[56px] px-6 rounded-2xl bg-[#FFAB45] hover:bg-[#F59724] text-[#0D2B6B] font-display font-bold text-base inline-flex items-center justify-center gap-2.5 shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
+              >
+                <Play className="w-5 h-5 fill-current" />
+                {t.startLesson}
+              </button>
+            </div>
+          </div>
+
+          {/* 3 Quick Action Buttons matching Reference Phone #2 (Speak / Words / Review) */}
+          <div className="grid grid-cols-3 gap-3">
+            <button
+              onClick={() => onNavigate('speak')}
+              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] cursor-pointer min-h-[104px] justify-center"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-[#E6F9F9] flex items-center justify-center text-[#0D2B6B] transition-transform duration-200 group-hover:scale-105">
+                <Mic className="w-5 h-5 text-[#19C6C5]" />
+              </div>
+              <span className="font-display font-semibold text-sm text-[#0D2B6B]">{t.quickSpeak}</span>
+            </button>
+
+            <button
+              onClick={() => onNavigate('words')}
+              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] cursor-pointer min-h-[104px] justify-center"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-[#EAF2FD] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                <BookOpen className="w-5 h-5 text-[#287CF5]" />
+              </div>
+              <span className="font-display font-semibold text-sm text-[#0D2B6B]">{t.quickWords}</span>
+            </button>
+
+            <button
+              onClick={() => onNavigate('words')}
+              className="group bg-white hover:bg-[#EAF2FD]/70 border border-[#DCE6F5] rounded-2xl p-4 flex flex-col items-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] cursor-pointer min-h-[104px] justify-center"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-[#FFAB45]/15 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                <RotateCcw className="w-5 h-5 text-[#E08A1E]" />
+              </div>
+              <span className="font-display font-semibold text-sm text-[#0D2B6B]">
+                {t.quickReview}
+                <span className="block text-[11px] font-medium text-[#52678E] tabular-nums">
+                  {dueWordsCount} {isTr ? 'bekleyen' : 'due'}
+                </span>
+              </span>
+            </button>
+          </div>
+
+          {/* Daily Missions matching Reference Phone #2 */}
+          <section className="bg-white rounded-3xl border border-[#DCE6F5] p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-display text-lg font-bold text-[#0D2B6B]">{t.dailyMissions}</h3>
+              <button
+                onClick={() => onOpenProfileView('missions')}
+                className="text-xs font-semibold text-[#287CF5] hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              >
+                {isTr ? 'Tümü' : 'View all'}
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="divide-y divide-[#DCE6F5]/70">
+              {DAILY_MISSIONS.map((m) => {
+                const current =
+                  m.metric === 'lessons'
+                    ? todayStats.lessonsCompleted
+                    : m.metric === 'words'
+                      ? todayStats.wordsReviewed
+                      : m.metric === 'speaking'
+                        ? todayStats.speakingTurns
+                        : todayStats.xp;
+                const done = current >= m.target;
+                return (
+                  <div key={m.id} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      {done ? (
+                        <CheckCircle2 className="w-5 h-5 text-[#19C6C5] shrink-0" />
+                      ) : (
+                        <Circle className="w-5 h-5 text-[#C4D4EB] shrink-0" />
+                      )}
+                      <div className="min-w-0">
+                        <p className={`text-sm font-medium truncate ${done ? 'text-[#52678E] line-through' : 'text-[#0D2B6B]'}`}>
+                          {isTr ? m.titleTr : m.titleEn}
+                        </p>
+                        <p className="text-xs text-[#52678E] tabular-nums">
+                          {Math.min(current, m.target)} / {m.target}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold text-[#E08A1E] tabular-nums whitespace-nowrap">
+                      +{m.xpReward} XP
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+
+        {/* Right Companion Column: Streak, Daily Goal, AI Teachers */}
+        <div className="lg:col-span-5 flex flex-col gap-5">
+          {/* Streak & Daily Goal Combined Card */}
+          <section className="bg-white rounded-3xl border border-[#DCE6F5] p-5 space-y-5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-12 h-12 rounded-2xl bg-[#FFAB45]/15 flex items-center justify-center shrink-0">
+                  <Flame className="w-6 h-6 text-[#F59724]" />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-display text-xl font-bold text-[#0D2B6B] tabular-nums">
+                    {t.streakTitle(state.currentStreak)}
+                  </p>
+                  <p className="text-xs text-[#52678E]">{t.streakSub}</p>
+                </div>
+              </div>
+              <OgoCharacter
+                variant="athlete"
+                state={state.currentStreak > 0 ? 'happy' : 'encouraging'}
+                size="sm"
+                interactive
+                uiLang={state.profile.uiLang}
+                alt={isTr ? 'Sporcu Ogo' : 'Athlete Ogo'}
+                className="shrink-0"
+              />
+            </div>
+
+            <div className="pt-4 border-t border-[#DCE6F5] flex items-center justify-between gap-4">
+              <div className="space-y-1.5 flex-1">
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span className="text-[#0D2B6B]">{t.dailyGoal}</span>
+                  <span className="text-[#287CF5] tabular-nums">
+                    {todayStats.xp} / {state.profile.dailyGoalXp} XP
+                  </span>
+                </div>
+                <div className="w-full h-3 bg-[#EAF2FD] rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-[#287CF5] to-[#19C6C5] rounded-full transition-[width] duration-700 ease-out"
+                    style={{ width: `${dailyPct}%` }}
+                  />
+                </div>
+                <p className="text-xs text-[#52678E] tabular-nums">
+                  {completedCount} / {allLessons.length} {isTr ? 'ders tamamlandı' : 'lessons completed'}
+                </p>
+              </div>
+              <ProgressRing value={dailyPct} max={100} size={58} stroke={6} color="#19C6C5" label={`${dailyPct}%`} />
+            </div>
+          </section>
+
+          {/* AI Teachers Showcase (Ogo, Emma, Alex) */}
+          <section className="bg-white rounded-3xl border border-[#DCE6F5] p-5 space-y-4 flex-1">
+            <div className="flex items-center justify-between">
+              <h3 className="font-display text-lg font-bold text-[#0D2B6B]">{t.chooseTeacher}</h3>
+              <button
+                onClick={() => onNavigate('speak')}
+                className="text-xs font-semibold text-[#287CF5] hover:underline cursor-pointer whitespace-nowrap"
+              >
+                {isTr ? 'Konuşma Stüdyosu' : 'Open Studio'}
+              </button>
+            </div>
+            <div className="space-y-3">
+              {(['ogo', 'emma', 'alex'] as TeacherId[]).map((id) => {
+                const teacher = TEACHERS[id];
+                const isPreferred = state.profile.preferredTeacher === id;
+                return (
+                  <button
+                    key={id}
+                    onClick={() => onOpenTeacher(id)}
+                    className={`group w-full p-3 rounded-2xl border text-left flex items-center gap-3.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${
+                      isPreferred
+                        ? 'border-[#287CF5]/60 bg-[#EAF2FD]/50'
+                        : 'border-[#DCE6F5] hover:bg-[#F4F8FD]'
+                    }`}
+                  >
+                    {id === 'ogo' ? (
+                      <OgoCharacter
+                        state={isPreferred ? 'greeting' : 'idle'}
+                        size="xs"
+                        uiLang={state.profile.uiLang}
+                        alt={teacher.name}
+                        className="shrink-0"
+                      />
+                    ) : (
+                      <ResilientImage
+                        src={teacher.avatar}
+                        alt={teacher.name}
+                        className="w-12 h-12 rounded-xl object-cover bg-[#F4F8FD] shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        fallbackLabel={teacher.name}
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-display font-bold text-sm text-[#0D2B6B]">{teacher.name}</span>
+                        <span className="text-xs text-[#52678E]">· {isTr ? teacher.badgeLabelTr : teacher.badgeLabelEn}</span>
+                      </div>
+                      <p className="text-xs text-[#52678E] truncate mt-0.5">
+                        {isTr ? teacher.roleTr : teacher.roleEn}
+                      </p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-[#52678E] shrink-0" />
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-drinks-micro-sessions-v1",
+  "title": {
+    "en": "Drinks",
+    "tr": "İçecekler"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "design_principles": {
+    "session_duration_minutes": { "min": 4, "max": 6 },
+    "maximum_new_spoken_targets_per_session": 3,
+    "independent_reading_required": false,
+    "independent_writing_required": false,
+    "replay_learner_controlled": true,
+    "assessment": "formative_picture_choice",
+    "feedback": "warm_specific_non_punitive"
+  },
+  "modules": [
+    {
+      "id": "pre-a1-drinks",
+      "title": { "en": "Drinks", "tr": "İçecekler" },
+      "sessions": [
+        {
+          "id": "drinks-01",
+          "title": { "en": "Water and Milk", "tr": "Su ve Süt" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "water", "en": "water", "tr": "su", "pronunciation": "/ˈwɔːtər/" },
+            { "id": "milk", "en": "milk", "tr": "süt", "pronunciation": "/mɪlk/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Hello! Let's learn healthy drink words.", "support_tr": "Merhaba! Haydi sağlıklı içecek kelimelerini öğrenelim." },
+            { "id": "model-water", "stage": "model", "seconds": 45, "target": "water", "teacher_en": "Look! Water. Fresh water.", "support_tr": "Bak! Su." },
+            { "id": "model-milk", "stage": "model", "seconds": 45, "target": "milk", "teacher_en": "Look! Milk. Warm milk.", "support_tr": "Bak! Süt." },
+            { "id": "guided-water", "stage": "guided_choice", "seconds": 60, "target": "water", "teacher_en": "Listen and choose: water.", "support_tr": "Dinle ve suyu seç.", "options": ["water", "milk"], "correct": "water", "feedback_correct_en": "Yes! That is water." },
+            { "id": "guided-milk", "stage": "guided_choice", "seconds": 60, "target": "milk", "teacher_en": "Listen and choose: milk.", "support_tr": "Dinle ve sütü seç.", "options": ["water", "milk"], "correct": "milk", "feedback_correct_en": "Great! That is milk." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Aferin!" }
+          ]
+        },
+        {
+          "id": "drinks-02",
+          "title": { "en": "Juice and Tea", "tr": "Meyve Suyu ve Çay" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "juice", "en": "juice", "tr": "meyve suyu", "pronunciation": "/dʒuːs/" },
+            { "id": "tea", "en": "tea", "tr": "çay", "pronunciation": "/tiː/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Time for more drinks!", "support_tr": "Yeni içecek zamanı!" },
+            { "id": "model-juice", "stage": "model", "seconds": 45, "target": "juice", "teacher_en": "Look! Juice. Orange juice.", "support_tr": "Bak! Meyve suyu." },
+            { "id": "model-tea", "stage": "model", "seconds": 45, "target": "tea", "teacher_en": "Look! Tea. A cup of tea.", "support_tr": "Bak! Çay." },
+            { "id": "guided-juice", "stage": "guided_choice", "seconds": 60, "target": "juice", "teacher_en": "Listen and find juice.", "support_tr": "Dinle ve meyve suyunu bul.", "options": ["juice", "tea"], "correct": "juice", "feedback_correct_en": "Spot on! Juice." },
+            { "id": "guided-tea", "stage": "guided_choice", "seconds": 60, "target": "tea", "teacher_en": "Listen and find tea.", "support_tr": "Dinle ve çayı bul.", "options": ["tea", "juice"], "correct": "tea", "feedback_correct_en": "Nice! That is tea." },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Harika!" }
+          ]
+        },
+        {
+          "id": "drinks-03",
+          "title": { "en": "Lemonade and Smoothie", "tr": "Limonata ve Meyveli İçecek" },
+          "duration_seconds": 270,
+          "new_targets": [
+            { "id": "lemonade", "en": "lemonade", "tr": "limonata", "pronunciation": "/ˌleməˈneɪd/" },
+            { "id": "smoothie", "en": "smoothie", "tr": "meyveli içecek", "pronunciation": "/ˈsmuːði/" }
+          ],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's discover sunny drinks!", "support_tr": "Yaz içeceklerini keşfedelim!" },
+            { "id": "model-lemonade", "stage": "model", "seconds": 45, "target": "lemonade", "teacher_en": "Look! Lemonade.", "support_tr": "Bak! Limonata." },
+            { "id": "model-smoothie", "stage": "model", "seconds": 45, "target": "smoothie", "teacher_en": "Look! Smoothie.", "support_tr": "Bak! Meyveli içecek." },
+            { "id": "guided-lemonade", "stage": "guided_choice", "seconds": 60, "target": "lemonade", "teacher_en": "Find the lemonade.", "support_tr": "Limonatayı bul.", "options": ["lemonade", "smoothie"], "correct": "lemonade", "feedback_correct_en": "Yes! Lemonade!" },
+            { "id": "guided-smoothie", "stage": "guided_choice", "seconds": 60, "target": "smoothie", "teacher_en": "Find the smoothie.", "support_tr": "Meyveli içeceği bul.", "options": ["smoothie", "lemonade"], "correct": "smoothie", "feedback_correct_en": "Awesome! Smoothie!" },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Great work!", "support_tr": "Harika çalışma!" }
+          ]
+        },
+        {
+          "id": "drinks-04",
+          "title": { "en": "Drinks Review", "tr": "İçecekler Tekrarı" },
+          "duration_seconds": 240,
+          "new_targets": [],
+          "review_targets": ["water", "milk", "juice", "tea", "lemonade", "smoothie"],
+          "timeline": [
+            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review all six drinks!", "support_tr": "Altı içeceği tekrar edelim!" },
+            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["water", "milk", "juice"], "teacher_en": "Choose the drink you hear.", "support_tr": "Duyduğun içeceği seç.", "options": ["water", "milk", "juice"] },
+            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["tea", "lemonade", "smoothie"], "teacher_en": "Choose the drink you hear.", "support_tr": "Duyduğun içeceği seç.", "options": ["tea", "lemonade", "smoothie"] },
+            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Drink unit complete!", "support_tr": "İçecekler ünitesi tamamlandı!" }
+          ]
+        }
+      ]
+    }
+  ]
+}
