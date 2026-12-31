@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import type {
   AdventureScenario,
+  GuidedAdventureMission,
   LearnerState,
   PronunciationRecord,
   SpeakingMessage,
@@ -24,6 +25,8 @@ import type {
 } from '../types';
 import { TEACHERS } from '../data/assets';
 import { ADVENTURE_SCENARIOS, PRONUNCIATION_DRILLS } from '../data/gamification';
+import { GUIDED_ADVENTURE_MISSIONS } from '../data/guidedMissions';
+import { WordIllustration } from './WordIllustration';
 import {
   ApiClientError,
   evaluatePronunciationAudio,
@@ -52,6 +55,7 @@ interface SpeakStudioProps {
   onSaveSession: (session: SpeakingSessionRecord) => void;
   onSavePronunciation: (rec: Omit<PronunciationRecord, 'id' | 'createdAt'>) => void;
   onSpeakingTurn: (xp: number) => void;
+  onCompleteGuidedMission?: (missionId: string, xpReward: number) => void;
 }
 
 export function SpeakStudio({
@@ -61,11 +65,16 @@ export function SpeakStudio({
   onSaveSession,
   onSavePronunciation,
   onSpeakingTurn,
+  onCompleteGuidedMission,
 }: SpeakStudioProps) {
   const isTr = state.profile.uiLang === 'tr';
   const [mode, setMode] = useState<'conversation' | 'adventure' | 'pronunciation'>('conversation');
   const [teacherId, setTeacherId] = useState<TeacherId>(initialTeacher || state.profile.preferredTeacher);
   const [activeScenario, setActiveScenario] = useState<AdventureScenario | null>(null);
+  const [activeMission, setActiveMission] = useState<GuidedAdventureMission | null>(null);
+  const [missionStepIdx, setMissionStepIdx] = useState(0);
+  const [missionDone, setMissionDone] = useState(false);
+  const [missionFeedback, setMissionFeedback] = useState<string | null>(null);
 
   const [messages, setMessages] = useState<SpeakingMessage[]>(() => {
     const t = TEACHERS[initialTeacher || state.profile.preferredTeacher];
@@ -226,6 +235,34 @@ export function SpeakStudio({
       }
     } finally {
       setLoading(false);
+    }
+  }
+
+  function handleMissionStepInput(rawText: string) {
+    if (!activeMission || missionDone) return;
+    const step = activeMission.steps[missionStepIdx];
+    if (!step) return;
+    const normalized = rawText.trim().toLowerCase();
+    const matched = step.acceptedKeywords.some((kw) => normalized.includes(kw.toLowerCase()));
+    if (!matched) {
+      setMissionFeedback(
+        isTr
+          ? `Harika deneme! Şu kelimelerden birini söylemeyi dene: ${step.hintWords.join(', ')}`
+          : `Nice try! Try using one of these words: ${step.hintWords.join(', ')}`
+      );
+      return;
+    }
+    setMissionFeedback(isTr ? step.teacherSuccessTr : step.teacherSuccessEn);
+    void speakEnglish(step.teacherSuccessEn, activeMission.teacherId, preferAiVoice).catch(() => undefined);
+    onSpeakingTurn(8);
+
+    if (missionStepIdx + 1 >= activeMission.steps.length) {
+      setMissionDone(true);
+      onCompleteGuidedMission?.(activeMission.id, activeMission.xpReward);
+    } else {
+      window.setTimeout(() => {
+        setMissionStepIdx((i) => i + 1);
+      }, 900);
     }
   }
 
@@ -449,56 +486,223 @@ export function SpeakStudio({
       </div>
 
       {mode === 'adventure' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {ADVENTURE_SCENARIOS.map((sc) => {
-            const scTeacher = TEACHERS[sc.teacherId];
+        <div className="space-y-6">
+          {/* Guided Structured Voice Missions */}
+          {activeMission ? (() => {
+            const step = activeMission.steps[missionStepIdx];
             return (
-              <div
-                key={sc.id}
-                className="bg-white rounded-3xl border border-[#DCE6F5] p-5 flex flex-col justify-between gap-4 hover:border-[#287CF5]/60 transition-colors"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    {sc.teacherId === 'ogo' ? (
-                      <OgoCharacter
-                        state="greeting"
-                        size="xs"
-                        uiLang={state.profile.uiLang}
-                        alt={scTeacher.name}
-                        className="shrink-0"
-                      />
-                    ) : (
-                      <ResilientImage
-                        src={scTeacher.avatar}
-                        alt={scTeacher.name}
-                        className="w-12 h-12 rounded-xl object-cover object-top bg-[#FFFDF7] shrink-0"
-                      />
-                    )}
-                    <div>
-                      <p className="text-xs text-[#287CF5] font-semibold">
-                        {sc.level} · {scTeacher.name}
-                      </p>
-                      <h3 className="font-display font-bold text-base text-[#0D2B6B]">
-                        {isTr ? sc.titleTr : sc.titleEn}
-                      </h3>
-                    </div>
+              <div className="bg-white rounded-3xl border border-[#DCE6F5] p-6 space-y-5 max-w-2xl mx-auto">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold text-[#287CF5]">
+                      {isTr ? 'Görevli Macera' : 'Guided Mission'} · {Math.min(missionStepIdx + 1, activeMission.steps.length)}/{activeMission.steps.length}
+                    </p>
+                    <h2 className="font-display text-xl font-bold text-[#0D2B6B]">
+                      {isTr ? activeMission.titleTr : activeMission.titleEn}
+                    </h2>
                   </div>
-                  <p className="text-xs text-[#52678E] leading-relaxed">
-                    {isTr ? sc.goalTr : sc.goalEn}
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveMission(null);
+                      setMissionStepIdx(0);
+                      setMissionDone(false);
+                      setMissionFeedback(null);
+                    }}
+                    className="text-xs font-semibold text-[#52678E] hover:text-[#0D2B6B] cursor-pointer"
+                  >
+                    {isTr ? 'Listeye Dön' : 'Back'}
+                  </button>
                 </div>
-                <button
-                  onClick={() => {
-                    switchTeacher(sc.teacherId, sc);
-                    setMode('conversation');
-                  }}
-                  className="w-full min-h-[44px] rounded-xl bg-[#287CF5] hover:bg-[#1D68D8] text-white font-semibold text-sm cursor-pointer"
-                >
-                  {isTr ? 'Senaryoyu Başlat' : 'Start Scenario'}
-                </button>
+
+                {missionDone ? (
+                  <div className="rounded-2xl bg-[#E6F9F9] border border-[#19C6C5]/40 p-6 text-center space-y-3">
+                    <CheckCircle2 className="w-10 h-10 text-[#16A34A] mx-auto" />
+                    <h3 className="font-display text-xl font-bold text-[#0D2B6B]">
+                      {isTr ? 'Görevi Tamamladın!' : 'Mission Complete!'}
+                    </h3>
+                    <p className="text-sm text-[#52678E]">
+                      {isTr
+                        ? `+${activeMission.xpReward} XP kazandın. Tüm adımları cesurca söyledin!`
+                        : `You earned +${activeMission.xpReward} XP and completed every step!`}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveMission(null);
+                        setMissionStepIdx(0);
+                        setMissionDone(false);
+                        setMissionFeedback(null);
+                      }}
+                      className="min-h-[44px] px-5 rounded-xl bg-[#FFAB45] text-[#0D2B6B] font-bold text-sm cursor-pointer"
+                    >
+                      {isTr ? 'Yeni Görev Seç' : 'Choose Another Mission'}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="rounded-2xl bg-[#F4F8FD] border border-[#DCE6F5] p-5 space-y-2 text-center">
+                      <p className="font-display text-lg font-bold text-[#0D2B6B]">
+                        {isTr ? step.promptTr : step.promptEn}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => void speakEnglish(step.promptEn, activeMission.teacherId, preferAiVoice).catch(() => undefined)}
+                        className="min-h-[38px] px-4 rounded-xl bg-white border border-[#DCE6F5] text-xs font-semibold text-[#287CF5] inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Volume2 className="w-4 h-4" />
+                        {isTr ? 'Görevi Dinle' : 'Hear Prompt'}
+                      </button>
+                    </div>
+
+                    <div className="flex flex-wrap justify-center gap-3">
+                      {step.hintWords.map((word) => (
+                        <button
+                          key={word}
+                          type="button"
+                          onClick={() => {
+                            void speakEnglish(word, activeMission.teacherId, preferAiVoice).catch(() => undefined);
+                            handleMissionStepInput(word);
+                          }}
+                          className="bg-white hover:bg-[#EAF2FD] rounded-2xl border border-[#DCE6F5] p-3 flex flex-col items-center gap-1.5 cursor-pointer min-w-[96px]"
+                        >
+                          <WordIllustration word={word} size="small" className="w-16 h-16" context={activeMission.id} />
+                          <span className="font-display font-bold text-xs text-[#0D2B6B]">{word}</span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => handleMissionStepInput(step.sampleReplyEn)}
+                        className="min-h-[42px] px-4 rounded-xl bg-[#EAF2FD] hover:bg-[#D5E6FB] text-[#0D2B6B] text-xs font-bold cursor-pointer"
+                      >
+                        {isTr ? `Örnek Cümleyle Söyle: "${step.sampleReplyEn}"` : `Say: "${step.sampleReplyEn}"`}
+                      </button>
+                    </div>
+
+                    {missionFeedback && (
+                      <div className="p-3.5 rounded-xl bg-[#E6F9F9] border border-[#19C6C5]/40 text-xs font-semibold text-[#0D2B6B] text-center">
+                        {missionFeedback}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             );
-          })}
+          })() : (
+            <div className="space-y-3">
+              <div>
+                <h2 className="font-display text-lg font-bold text-[#0D2B6B]">
+                  {isTr ? 'Görevli Maceralar (3 Adımlı)' : 'Guided Voice Missions (3 Steps)'}
+                </h2>
+                <p className="text-xs text-[#52678E]">
+                  {isTr
+                    ? 'Görsel ipuçlu kısa görevlerle cesurca konuşma pratiği yap.'
+                    : 'Build speaking confidence with visual 3-step mini quests.'}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {GUIDED_ADVENTURE_MISSIONS.map((gm) => {
+                  const completed = state.completedGuidedMissionIds.includes(gm.id);
+                  const gmTeacher = TEACHERS[gm.teacherId];
+                  return (
+                    <div
+                      key={gm.id}
+                      className={`bg-white rounded-3xl border p-5 flex flex-col justify-between gap-4 ${
+                        completed ? 'border-[#19C6C5]' : 'border-[#DCE6F5]'
+                      }`}
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs text-[#52678E]">
+                          <span>{gmTeacher.name} · {gm.steps.length} {isTr ? 'adım' : 'steps'}</span>
+                          <span className="font-semibold text-[#0D2B6B]">{completed ? (isTr ? 'Tamamlandı' : 'Done') : `+${gm.xpReward} XP`}</span>
+                        </div>
+                        <h3 className="font-display font-bold text-base text-[#0D2B6B]">
+                          {isTr ? gm.titleTr : gm.titleEn}
+                        </h3>
+                        <p className="text-xs text-[#52678E] leading-relaxed">
+                          {isTr ? gm.goalTr : gm.goalEn}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveMission(gm);
+                          setMissionStepIdx(0);
+                          setMissionDone(false);
+                          setMissionFeedback(null);
+                          void speakEnglish(gm.introEn, gm.teacherId, preferAiVoice).catch(() => undefined);
+                        }}
+                        className="w-full min-h-[44px] rounded-xl bg-[#FFAB45] hover:bg-[#F59724] text-[#0D2B6B] font-bold text-xs cursor-pointer"
+                      >
+                        {completed ? (isTr ? 'Tekrar Oyna' : 'Play Again') : (isTr ? 'Görevi Başlat' : 'Start Mission')}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Open Roleplay Scenarios */}
+          <div className="space-y-3 pt-2">
+            <h2 className="font-display text-lg font-bold text-[#0D2B6B]">
+              {isTr ? 'Serbest Sohbet Senaryoları' : 'Open Chat Scenarios'}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {ADVENTURE_SCENARIOS.map((sc) => {
+                const scTeacher = TEACHERS[sc.teacherId];
+                return (
+                  <div
+                    key={sc.id}
+                    className="bg-white rounded-3xl border border-[#DCE6F5] p-5 flex flex-col justify-between gap-4 hover:border-[#287CF5]/60 transition-colors"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        {sc.teacherId === 'ogo' ? (
+                          <OgoCharacter
+                            state="greeting"
+                            size="xs"
+                            uiLang={state.profile.uiLang}
+                            alt={scTeacher.name}
+                            className="shrink-0"
+                          />
+                        ) : (
+                          <ResilientImage
+                            src={scTeacher.avatar}
+                            alt={scTeacher.name}
+                            className="w-12 h-12 rounded-xl object-cover object-top bg-[#FFFDF7] shrink-0"
+                          />
+                        )}
+                        <div>
+                          <p className="text-xs text-[#287CF5] font-semibold">
+                            {sc.level} · {scTeacher.name}
+                          </p>
+                          <h3 className="font-display font-bold text-base text-[#0D2B6B]">
+                            {isTr ? sc.titleTr : sc.titleEn}
+                          </h3>
+                        </div>
+                      </div>
+                      <p className="text-xs text-[#52678E] leading-relaxed">
+                        {isTr ? sc.goalTr : sc.goalEn}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => {
+                        switchTeacher(sc.teacherId, sc);
+                        setMode('conversation');
+                      }}
+                      className="w-full min-h-[44px] rounded-xl bg-[#287CF5] hover:bg-[#1D68D8] text-white font-semibold text-sm cursor-pointer"
+                    >
+                      {isTr ? 'Senaryoyu Başlat' : 'Start Scenario'}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       )}
 

@@ -24,8 +24,10 @@ import {
   GraduationCap,
   Sparkles,
   KeyRound,
+  Shirt,
+  Users,
 } from 'lucide-react';
-import type { BillingStatusInfo, ClassroomSummary, LearnerState, LeagueStandingRow, ProfileSubView, TeacherId, UILanguage } from '../types';
+import type { AgeGroup, BillingStatusInfo, ClassroomSummary, FamilyProfileMeta, LearnerState, LeagueStandingRow, OgoShopState, ProfileSubView, TeacherId, UILanguage } from '../types';
 import { LANGUAGE_ROADMAP, TEACHERS } from '../data/assets';
 import { CURRICULUM_UNITS, getAllLessons } from '../data/curriculum';
 import { ACHIEVEMENTS, DAILY_MISSIONS, WEEKLY_LEAGUE_SAMPLE } from '../data/gamification';
@@ -47,6 +49,9 @@ import {
 import { adminApi, type AdminUserRow } from '../lib/adminApi';
 import { ResilientImage } from './Brand';
 import { OgoCharacter } from './OgoCharacter';
+import { OgoShopPanel } from './OgoShopPanel';
+import { FamilyProfileManager } from './FamilyProfileManager';
+import { ParentWeeklySummaryCard } from './ParentWeeklySummaryCard';
 
 interface ProfileHubProps {
   state: LearnerState;
@@ -54,6 +59,12 @@ interface ProfileHubProps {
   onChangeSub: (sub: ProfileSubView) => void;
   onUpdateProfile: (patch: Partial<LearnerState['profile']>) => void;
   onUpdateParental: (patch: Partial<LearnerState['parentalControls']>) => void;
+  onUpdateOgoShop?: (nextShop: OgoShopState) => void;
+  familyProfiles?: FamilyProfileMeta[];
+  activeFamilyProfileId?: string;
+  onSwitchFamilyProfile?: (profileId: string) => void;
+  onAddFamilyProfile?: (input: { name: string; ageGroup: AgeGroup; preferredTeacher: TeacherId }) => void;
+  onRemoveFamilyProfile?: (profileId: string) => void;
   onToggleUnitPublish: (unitId: string) => void;
   onExportData: () => void;
   onResetAllData: () => void;
@@ -71,6 +82,12 @@ export function ProfileHub({
   onChangeSub,
   onUpdateProfile,
   onUpdateParental,
+  onUpdateOgoShop,
+  familyProfiles = [],
+  activeFamilyProfileId,
+  onSwitchFamilyProfile,
+  onAddFamilyProfile,
+  onRemoveFamilyProfile,
   onToggleUnitPublish,
   onExportData,
   onResetAllData,
@@ -194,6 +211,8 @@ export function ProfileHub({
 
   const navItems: Array<{ id: ProfileSubView; labelTr: string; labelEn: string; icon: typeof BarChart3 }> = [
     { id: 'overview', labelTr: 'Özet', labelEn: 'Overview', icon: Award },
+    { id: 'wardrobe', labelTr: 'Ogo Dolabı', labelEn: 'Wardrobe', icon: Shirt },
+    { id: 'family', labelTr: 'Aile', labelEn: 'Family', icon: Users },
     { id: 'analytics', labelTr: 'Analitik', labelEn: 'Analytics', icon: BarChart3 },
     { id: 'missions', labelTr: 'Görevler', labelEn: 'Missions', icon: Target },
     { id: 'league', labelTr: 'Lig', labelEn: 'League', icon: Trophy },
@@ -386,13 +405,15 @@ export function ProfileHub({
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
+            { id: 'wardrobe' as ProfileSubView, titleTr: 'Ogo Dolabı', titleEn: 'Ogo Wardrobe', descTr: 'Yıldızlarınla kostüm, oda teması ve aksesuar aç', descEn: 'Unlock outfits, room themes, and accessories with stars', icon: Shirt },
+            { id: 'family' as ProfileSubView, titleTr: 'Aile Profilleri', titleEn: 'Family Profiles', descTr: 'Tek hesapta 4 çocuk profili ve ayrı ilerleme takibi', descEn: 'Up to 4 child profiles with independent progress', icon: Users },
             { id: 'analytics' as ProfileSubView, titleTr: 'Öğrenme Analitiği', titleEn: 'Learning Analytics', descTr: 'Haftalık XP, kelime kalıcılığı ve beceri ilerlemesi', descEn: 'Weekly XP, retention trends, and skill breakdown', icon: BarChart3 },
             { id: 'courses' as ProfileSubView, titleTr: 'Dil ve Kurs Seçimi', titleEn: 'Courses & Languages', descTr: 'İngilizce aktif, 7 gelecek dil mimarisi hazır', descEn: 'English active, 7 future languages architected', icon: Globe },
             { id: 'league' as ProfileSubView, titleTr: 'Haftalık Lig', titleEn: 'Weekly League', descTr: 'Canlı haftalık sıralama ve çocuk gizlilik koruması', descEn: 'Live weekly standings with child privacy controls', icon: Trophy },
             { id: 'subscription' as ProfileSubView, titleTr: 'Üyelik Planları', titleEn: 'Subscription Tiers', descTr: '7 günlük Plus deneme ve Stripe abonelik yönetimi', descEn: '7-day Plus trial and Stripe subscription plans', icon: CreditCard },
-            { id: 'parental' as ProfileSubView, titleTr: 'Ebeveyn Kontrolleri', titleEn: 'Parental Controls', descTr: '6 haneli doğrulama kodu ve çocuk güvenliği', descEn: '6-digit verification code and child safety', icon: ShieldCheck },
+            { id: 'parental' as ProfileSubView, titleTr: 'Ebeveyn Özeti & Kontrol', titleEn: 'Parent Summary & Controls', descTr: 'Haftalık Türkçe rapor, WhatsApp özeti ve çocuk güvenliği', descEn: 'Weekly progress report, WhatsApp share, and safety', icon: ShieldCheck },
             { id: 'settings' as ProfileSubView, titleTr: 'Ayarlar & Veri', titleEn: 'Settings & Privacy', descTr: 'TR/EN arayüz, öğretmen tercihi, dışa aktarma & silme', descEn: 'TR/EN UI, AI teacher preference, export & delete', icon: Settings },
           ].map((card) => {
             const Icon = card.icon;
@@ -422,6 +443,23 @@ export function ProfileHub({
           })}
           </div>
         </div>
+      )}
+
+      {/* OGO WARDROBE / SHOP */}
+      {activeSub === 'wardrobe' && onUpdateOgoShop && (
+        <OgoShopPanel state={state} onUpdateShop={onUpdateOgoShop} />
+      )}
+
+      {/* FAMILY PROFILES (up to 4 children) */}
+      {activeSub === 'family' && (
+        <FamilyProfileManager
+          activeState={state}
+          profiles={familyProfiles}
+          activeProfileId={activeFamilyProfileId || state.profile.id}
+          onSwitch={(id) => onSwitchFamilyProfile?.(id)}
+          onAdd={(input) => onAddFamilyProfile?.(input)}
+          onRemove={(id) => onRemoveFamilyProfile?.(id)}
+        />
       )}
 
       {/* ANALYTICS */}
@@ -1004,7 +1042,9 @@ export function ProfileHub({
 
       {/* PARENTAL CONTROLS */}
       {activeSub === 'parental' && (
-        <div className="bg-white rounded-3xl border border-[#DCE6F5] p-6 space-y-5 max-w-2xl">
+        <div className="space-y-6 max-w-3xl">
+          <ParentWeeklySummaryCard state={state} />
+          <div className="bg-white rounded-3xl border border-[#DCE6F5] p-6 space-y-5">
           <div>
             <h2 className="font-display text-xl font-bold text-[#0D2B6B]">
               {isTr ? 'Ebeveyn Kontrolleri & Çocuk Güvenliği' : 'Parental Controls & Child Safety'}
@@ -1205,6 +1245,7 @@ export function ProfileHub({
               )}
             </div>
           )}
+          </div>
         </div>
       )}
 

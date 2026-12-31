@@ -65,6 +65,18 @@ export function createDefaultState(uiLang: UILanguage = 'tr'): LearnerState {
     weakAreas: [],
     savedWords: ['v_hello', 'v_apple', 'v_morning'],
     publishedOverrides: {},
+    ogoShop: {
+      unlockedOutfits: ['default'],
+      unlockedRooms: ['sky'],
+      unlockedAccessories: ['none'],
+      equippedOutfit: 'default',
+      equippedRoom: 'sky',
+      equippedAccessory: 'none',
+      spentXp: 0,
+    },
+    completedStoryIds: [],
+    offlineUnitIds: [],
+    completedGuidedMissionIds: [],
   };
 }
 
@@ -100,6 +112,23 @@ export const localLearnerRepository: LearnerRepository = {
         dailyHistory: Array.isArray(parsed.dailyHistory) ? parsed.dailyHistory : fallback.dailyHistory,
         savedWords: Array.isArray(parsed.savedWords) ? parsed.savedWords : fallback.savedWords,
         publishedOverrides: parsed.publishedOverrides || {},
+        ogoShop: {
+          ...fallback.ogoShop,
+          ...(parsed.ogoShop || {}),
+          unlockedOutfits: Array.isArray(parsed.ogoShop?.unlockedOutfits) && parsed.ogoShop.unlockedOutfits.length > 0
+            ? Array.from(new Set(['default', ...parsed.ogoShop.unlockedOutfits]))
+            : fallback.ogoShop.unlockedOutfits,
+          unlockedRooms: Array.isArray(parsed.ogoShop?.unlockedRooms) && parsed.ogoShop.unlockedRooms.length > 0
+            ? Array.from(new Set(['sky', ...parsed.ogoShop.unlockedRooms]))
+            : fallback.ogoShop.unlockedRooms,
+          unlockedAccessories: Array.isArray(parsed.ogoShop?.unlockedAccessories) && parsed.ogoShop.unlockedAccessories.length > 0
+            ? Array.from(new Set(['none', ...parsed.ogoShop.unlockedAccessories]))
+            : fallback.ogoShop.unlockedAccessories,
+          spentXp: typeof parsed.ogoShop?.spentXp === 'number' && parsed.ogoShop.spentXp >= 0 ? parsed.ogoShop.spentXp : 0,
+        },
+        completedStoryIds: Array.isArray(parsed.completedStoryIds) ? parsed.completedStoryIds : [],
+        offlineUnitIds: Array.isArray(parsed.offlineUnitIds) ? parsed.offlineUnitIds : [],
+        completedGuidedMissionIds: Array.isArray(parsed.completedGuidedMissionIds) ? parsed.completedGuidedMissionIds : [],
       };
 
       // Roll daily XP cleanly if it is a new day, preserving streak safely.

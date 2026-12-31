@@ -20,6 +20,7 @@ export type OgoSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 interface OgoCharacterProps {
   state?: OgoState;
   variant?: OgoVariant;
+  accessory?: string;
   size?: OgoSize;
   interactive?: boolean;
   uiLang?: 'tr' | 'en';
@@ -88,6 +89,7 @@ function preloadCoreSprites() {
 export function OgoCharacter({
   state = 'idle',
   variant = 'default',
+  accessory = 'none',
   size = 'md',
   interactive = false,
   uiLang = 'tr',
@@ -174,7 +176,7 @@ export function OgoCharacter({
         />
       )}
 
-      <div className={`w-full h-full flex items-center justify-center ${STATE_ANIMATION[effectiveState]}`}>
+      <div className={`relative w-full h-full flex items-center justify-center ${STATE_ANIMATION[effectiveState]}`}>
         <img
           src={resolvedSrc}
           alt={alt}
@@ -184,6 +186,39 @@ export function OgoCharacter({
             resolvedSrc === BRAND_ASSETS.ogo ? 'rounded-full object-cover' : ''
           }`}
         />
+        {accessory === 'crown' && (
+          <svg viewBox="0 0 64 36" aria-hidden="true" className="pointer-events-none absolute -top-[14%] left-1/2 -translate-x-1/2 w-[52%] drop-shadow-sm">
+            <path d="M6 30 L12 10 L26 20 L32 6 L38 20 L52 10 L58 30 Z" fill="#FACC15" stroke="#B45309" strokeWidth="2.5" strokeLinejoin="round" />
+            <circle cx="32" cy="18" r="3" fill="#287CF5" />
+          </svg>
+        )}
+        {accessory === 'party_hat' && (
+          <svg viewBox="0 0 64 46" aria-hidden="true" className="pointer-events-none absolute -top-[20%] left-1/2 -translate-x-1/2 w-[48%] drop-shadow-sm">
+            <polygon points="32,4 14,40 50,40" fill="#287CF5" stroke="#0D2B6B" strokeWidth="2.5" strokeLinejoin="round" />
+            <circle cx="32" cy="5" r="4" fill="#FFAB45" />
+            <path d="M22 28 L42 28" stroke="#FFAB45" strokeWidth="3.5" strokeLinecap="round" />
+          </svg>
+        )}
+        {accessory === 'star_glasses' && (
+          <svg viewBox="0 0 80 30" aria-hidden="true" className="pointer-events-none absolute top-[28%] left-1/2 -translate-x-1/2 w-[62%] drop-shadow-sm">
+            <polygon points="20,4 24,12 33,13 26,19 28,27 20,23 12,27 14,19 7,13 16,12" fill="#FACC15" fillOpacity="0.88" stroke="#0D2B6B" strokeWidth="2" />
+            <polygon points="60,4 64,12 73,13 66,19 68,27 60,23 52,27 54,19 47,13 56,12" fill="#FACC15" fillOpacity="0.88" stroke="#0D2B6B" strokeWidth="2" />
+            <path d="M32 15 L48 15" stroke="#0D2B6B" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+        )}
+        {accessory === 'scarf' && (
+          <svg viewBox="0 0 80 28" aria-hidden="true" className="pointer-events-none absolute bottom-[22%] left-1/2 -translate-x-1/2 w-[66%] drop-shadow-sm">
+            <rect x="10" y="6" width="60" height="11" rx="5.5" fill="#EF4444" stroke="#991B1B" strokeWidth="2" />
+            <rect x="52" y="13" width="12" height="14" rx="3" fill="#DC2626" stroke="#991B1B" strokeWidth="2" />
+          </svg>
+        )}
+        {accessory === 'music_notes' && (
+          <svg viewBox="0 0 80 40" aria-hidden="true" className="pointer-events-none absolute -top-[8%] -right-[10%] w-[44%] drop-shadow-sm">
+            <path d="M24 28 V10 L46 6 V24" fill="none" stroke="#19C6C5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="20" cy="28" r="5" fill="#287CF5" />
+            <circle cx="42" cy="24" r="5" fill="#FFAB45" />
+          </svg>
+        )}
       </div>
     </div>
   );

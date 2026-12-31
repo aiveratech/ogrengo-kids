@@ -8,24 +8,30 @@ import {
   Circle,
   ChevronRight,
   Award,
+  Shirt,
 } from 'lucide-react';
+import { useState } from 'react';
 import type { LearnerState, NavTab, TeacherId } from '../types';
 import { TEACHERS } from '../data/assets';
 import { UI_COPY } from '../data/i18n';
 import { CURRICULUM_UNITS, getAllLessons } from '../data/curriculum';
 import { DAILY_MISSIONS } from '../data/gamification';
 import { VOCABULARY_BANK } from '../data/curriculum';
+import { MINI_STORIES, type MiniStory } from '../data/miniStories';
+import { getAvailableOgoStars } from '../data/ogoShop';
 import { isCardDue } from '../lib/srs';
 import { getTodayKey } from '../lib/storage';
 import { ResilientImage, ProgressRing } from './Brand';
 import { OgoCharacter } from './OgoCharacter';
+import { MiniStoryModal } from './MiniStoryModal';
 
 interface HomeDashboardProps {
   state: LearnerState;
   onNavigate: (tab: NavTab) => void;
   onStartLesson: (lessonId: string) => void;
   onOpenTeacher: (teacherId: TeacherId) => void;
-  onOpenProfileView: (sub: 'missions' | 'analytics' | 'achievements' | 'league') => void;
+  onOpenProfileView: (sub: 'missions' | 'analytics' | 'achievements' | 'league' | 'wardrobe' | 'family' | 'parental') => void;
+  onCompleteStory?: (storyId: string, xpReward: number) => void;
 }
 
 export function HomeDashboard({
@@ -34,9 +40,13 @@ export function HomeDashboard({
   onStartLesson,
   onOpenTeacher,
   onOpenProfileView,
+  onCompleteStory,
 }: HomeDashboardProps) {
   const isTr = state.profile.uiLang === 'tr';
   const t = UI_COPY[state.profile.uiLang];
+  const [activeStory, setActiveStory] = useState<MiniStory | null>(null);
+  const availableStars = getAvailableOgoStars(state.totalXp, state.ogoShop);
+  const nextStory = MINI_STORIES.find((s) => !state.completedStoryIds.includes(s.id)) || MINI_STORIES[0];
 
   const allLessons = getAllLessons();
   const preferredLessons = state.profile.ageGroup === 'child'
@@ -71,8 +81,10 @@ export function HomeDashboard({
     <div className="space-y-6">
       {/* Greeting Header matching Reference Phone #2 */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-center gap-3">
           <OgoCharacter
+            variant={state.ogoShop.equippedOutfit}
+            accessory={state.ogoShop.equippedAccessory}
             state="greeting"
             size="sm"
             interactive
@@ -90,14 +102,20 @@ export function HomeDashboard({
 
         <div className="flex items-center gap-4 text-sm font-semibold text-[#0D2B6B] tabular-nums">
           <button
+            onClick={() => onOpenProfileView('wardrobe')}
+            className="flex items-center gap-1.5 hover:text-[#287CF5] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Shirt className="w-4 h-4 text-[#287CF5]" />
+            <span>{isTr ? 'Ogo Dolabı' : 'Ogo Wardrobe'}</span>
+          </button>
+          <span className="text-[#DCE6F5]" aria-hidden="true">|</span>
+          <button
             onClick={() => onOpenProfileView('analytics')}
             className="flex items-center gap-1.5 hover:text-[#287CF5] transition-colors cursor-pointer whitespace-nowrap"
           >
             <Award className="w-4 h-4 text-[#FFAB45]" />
-            <span>{state.totalXp} XP</span>
+            <span>{availableStars} ★</span>
           </button>
-          <span className="text-[#DCE6F5]" aria-hidden="true">|</span>
-          <span className="text-[#52678E] whitespace-nowrap">{nextUnit.cefr}</span>
         </div>
       </div>
 
@@ -230,6 +248,33 @@ export function HomeDashboard({
               })}
             </div>
           </section>
+
+          {/* Mini Story & Chant Spotlight */}
+          {nextStory && (
+            <section className="bg-white rounded-3xl border border-[#DCE6F5] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1 min-w-0">
+                <p className="text-xs font-medium text-[#52678E]">
+                  {isTr ? 'Mini Hikâye ve Ritmik Şarkı' : 'Mini Story & Chant'} · +{nextStory.xpReward} XP
+                </p>
+                <h3 className="font-display text-lg font-bold text-[#0D2B6B] truncate">
+                  {isTr ? nextStory.titleTr : nextStory.titleEn}
+                </h3>
+                <p className="text-xs text-[#52678E]">
+                  {isTr
+                    ? `${nextStory.scenes.length} resimli sahne · tıklayıp dinle`
+                    : `${nextStory.scenes.length} illustrated scenes · tap to listen`}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveStory(nextStory)}
+                className="min-h-[44px] px-5 rounded-xl bg-[#19C6C5] hover:bg-[#14AEAD] text-[#0D2B6B] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+              >
+                <BookOpen className="w-4 h-4" />
+                {isTr ? 'Hikâyeyi Aç' : 'Read Story'}
+              </button>
+            </section>
+          )}
         </div>
 
         {/* Right Companion Column: Streak, Daily Goal, AI Teachers */}
@@ -339,6 +384,15 @@ export function HomeDashboard({
           </section>
         </div>
       </div>
+      {activeStory && (
+        <MiniStoryModal
+          story={activeStory}
+          uiLang={state.profile.uiLang}
+          completed={state.completedStoryIds.includes(activeStory.id)}
+          onComplete={(s) => onCompleteStory?.(s.id, s.xpReward)}
+          onClose={() => setActiveStory(null)}
+        />
+      )}
     </div>
   );
 }

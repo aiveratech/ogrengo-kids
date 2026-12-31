@@ -7,20 +7,29 @@ import {
   Clock,
   X,
   Flag,
+  Music,
+  Printer,
 } from 'lucide-react';
 import type { CEFRLevel, CurriculumUnit, LearnerState } from '../types';
 import { BRAND_ASSETS, CEFR_LEVELS } from '../data/assets';
 import { CURRICULUM_UNITS, VOCAB_MAP } from '../data/curriculum';
+import { findMiniStoriesForUnit, type MiniStory } from '../data/miniStories';
 import { ResilientImage } from './Brand';
 import { OgoCharacter } from './OgoCharacter';
+import { MiniStoryModal } from './MiniStoryModal';
+import { UnitActivityPackModal } from './UnitActivityPackModal';
 
 interface LearningMapProps {
   state: LearnerState;
   onStartLesson: (lessonId: string) => void;
+  onCompleteStory?: (storyId: string, xpReward: number) => void;
+  onMarkUnitOffline?: (unitId: string) => void;
 }
 
-export function LearningMap({ state, onStartLesson }: LearningMapProps) {
+export function LearningMap({ state, onStartLesson, onCompleteStory, onMarkUnitOffline }: LearningMapProps) {
   const isTr = state.profile.uiLang === 'tr';
+  const [activeStory, setActiveStory] = useState<MiniStory | null>(null);
+  const [activityPackUnit, setActivityPackUnit] = useState<CurriculumUnit | null>(null);
   // ÖğrenGo Kids always starts at the Pre-A1 foundation, regardless of a
   // previously saved placement level. Learners can still explore other levels
   // manually after the map has opened.
@@ -224,7 +233,8 @@ export function LearningMap({ state, onStartLesson }: LearningMapProps) {
                       {isRecommended && (
                         <div className="pointer-events-none -mb-3 -mt-7 z-20 drop-shadow-sm">
                           <OgoCharacter
-                            variant="explorer"
+                            variant={state.ogoShop.equippedOutfit === 'default' ? 'explorer' : state.ogoShop.equippedOutfit}
+                            accessory={state.ogoShop.equippedAccessory}
                             state="greeting"
                             size="xs"
                             uiLang={state.profile.uiLang}
@@ -312,6 +322,8 @@ export function LearningMap({ state, onStartLesson }: LearningMapProps) {
                 isTr={isTr}
                 onClose={() => setActiveUnit(null)}
                 onStartLesson={onStartLesson}
+                onOpenStory={(story) => setActiveStory(story)}
+                onOpenActivityPack={(unit) => setActivityPackUnit(unit)}
               />
             ) : (
               <div className="bg-white rounded-3xl border border-[#DCE6F5] p-6 space-y-3">
@@ -331,6 +343,23 @@ export function LearningMap({ state, onStartLesson }: LearningMapProps) {
           </div>
         </div>
       )}
+      {activeStory && (
+        <MiniStoryModal
+          story={activeStory}
+          uiLang={state.profile.uiLang}
+          completed={state.completedStoryIds.includes(activeStory.id)}
+          onComplete={(s) => onCompleteStory?.(s.id, s.xpReward)}
+          onClose={() => setActiveStory(null)}
+        />
+      )}
+      {activityPackUnit && (
+        <UnitActivityPackModal
+          unit={activityPackUnit}
+          state={state}
+          onMarkOffline={(uid) => onMarkUnitOffline?.(uid)}
+          onClose={() => setActivityPackUnit(null)}
+        />
+      )}
     </div>
   );
 }
@@ -341,14 +370,20 @@ function UnitDetailCard({
   isTr,
   onClose,
   onStartLesson,
+  onOpenStory,
+  onOpenActivityPack,
 }: {
   unit: CurriculumUnit;
   state: LearnerState;
   isTr: boolean;
   onClose: () => void;
   onStartLesson: (lessonId: string) => void;
+  onOpenStory: (story: MiniStory) => void;
+  onOpenActivityPack: (unit: CurriculumUnit) => void;
 }) {
   const words = unit.vocabIds.map((id) => VOCAB_MAP[id]).filter(Boolean);
+  const unitStories = findMiniStoriesForUnit(unit.id);
+  const isOfflineSaved = state.offlineUnitIds.includes(unit.id);
 
   return (
     <div className="bg-white rounded-3xl border border-[#DCE6F5] p-6 space-y-5 shadow-sm">
@@ -461,6 +496,47 @@ function UnitDetailCard({
             </div>
           );
         })}
+      </div>
+
+      {/* Mini Story & Off-Screen Activity Pack Actions */}
+      <div className="pt-3 border-t border-[#DCE6F5] flex flex-col gap-2">
+        {unitStories.map((story) => {
+          const done = state.completedStoryIds.includes(story.id);
+          return (
+            <button
+              key={story.id}
+              type="button"
+              onClick={() => onOpenStory(story)}
+              className="w-full min-h-[44px] px-4 rounded-xl bg-[#E6F9F9] hover:bg-[#CCF2F2] border border-[#19C6C5]/40 text-[#0D2B6B] font-bold text-xs flex items-center justify-between gap-2 cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2 truncate">
+                <Music className="w-4 h-4 text-[#0D9488] shrink-0" />
+                <span className="truncate">
+                  {isTr ? `Mini Hikâye: ${story.titleTr}` : `Story: ${story.titleEn}`}
+                </span>
+              </span>
+              <span className="text-[11px] font-semibold text-[#0D9488] shrink-0">
+                {done ? (isTr ? 'Okundu' : 'Done') : `+${story.xpReward} XP`}
+              </span>
+            </button>
+          );
+        })}
+
+        <button
+          type="button"
+          onClick={() => onOpenActivityPack(unit)}
+          className="w-full min-h-[42px] px-4 rounded-xl bg-[#F4F8FD] hover:bg-[#EAF2FD] border border-[#DCE6F5] text-[#0D2B6B] font-semibold text-xs flex items-center justify-between gap-2 cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2">
+            <Printer className="w-4 h-4 text-[#287CF5] shrink-0" />
+            {isTr ? 'Aktivite Kâğıdı & Çevrimdışı Paket' : 'Printable Sheet & Offline Pack'}
+          </span>
+          {isOfflineSaved && (
+            <span className="text-[11px] font-semibold text-[#15803D]">
+              {isTr ? 'Çevrimdışı' : 'Offline'}
+            </span>
+          )}
+        </button>
       </div>
     </div>
   );

@@ -18,6 +18,8 @@ export type ProfileSubView =
   | 'missions'
   | 'league'
   | 'achievements'
+  | 'wardrobe'
+  | 'family'
   | 'courses'
   | 'subscription'
   | 'settings'
@@ -267,6 +269,25 @@ export interface DailyActivity {
   speakingTurns: number;
 }
 
+export interface OgoShopState {
+  unlockedOutfits: string[];
+  unlockedRooms: string[];
+  unlockedAccessories: string[];
+  equippedOutfit: 'default' | 'explorer' | 'scientist' | 'athlete';
+  equippedRoom: string;
+  equippedAccessory: string;
+  spentXp: number;
+}
+
+export interface FamilyProfileMeta {
+  id: string;
+  name: string;
+  ageGroup: AgeGroup;
+  preferredTeacher: TeacherId;
+  accentColor: string;
+  createdAt: string;
+}
+
 export interface LearnerState {
   profile: UserProfile;
   totalXp: number;
@@ -288,6 +309,10 @@ export interface LearnerState {
   weakAreas: string[];
   savedWords: string[];
   publishedOverrides: Record<string, boolean>; // for admin content architecture demo
+  ogoShop: OgoShopState;
+  completedStoryIds: string[];
+  offlineUnitIds: string[];
+  completedGuidedMissionIds: string[];
 }
 
 export interface AdventureScenario {
@@ -301,4 +326,30 @@ export interface AdventureScenario {
   openingLineEn: string;
   openingLineTr: string;
   suggestedPrompts: string[];
+}
+
+export interface GuidedMissionStep {
+  id: string;
+  promptEn: string;
+  promptTr: string;
+  hintWords: string[];
+  acceptedKeywords: string[];
+  sampleReplyEn: string;
+  teacherSuccessEn: string;
+  teacherSuccessTr: string;
+}
+
+export interface GuidedAdventureMission {
+  id: string;
+  titleEn: string;
+  titleTr: string;
+  level: CEFRLevel;
+  teacherId: TeacherId;
+  unitIds: string[];
+  xpReward: number;
+  goalEn: string;
+  goalTr: string;
+  introEn: string;
+  introTr: string;
+  steps: GuidedMissionStep[];
 }

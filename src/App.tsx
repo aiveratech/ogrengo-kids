@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { Home, BookOpen, Mic, Library, User, Flame, LogOut } from 'lucide-react';
 import type {
+  AgeGroup,
   LearnerState,
   NavTab,
+  OgoShopState,
   ProfileSubView,
   PronunciationRecord,
   SpeakingSessionRecord,
@@ -12,6 +14,14 @@ import type {
 import { UI_COPY } from './data/i18n';
 import { findLessonById } from './data/curriculum';
 import { createDefaultState, localLearnerRepository, recordActivity } from './lib/storage';
+import {
+  addFamilyChildProfile,
+  loadFamilyRegistry,
+  removeFamilyProfile,
+  switchFamilyProfile,
+  syncActiveProfileSnapshot,
+  type FamilyRegistry,
+} from './lib/familyProfiles';
 import { configureSessionIdentity, clearMemorySession, setExternalAuthToken, syncSessionSafety, trackProductEvent } from './lib/api';
 import { adminApi } from './lib/adminApi';
 import {
@@ -63,6 +73,9 @@ function evaluateAchievements(next: LearnerState): LearnerState {
 
 export default function App() {
   const [state, setState] = useState<LearnerState>(() => localLearnerRepository.load());
+  const [familyRegistry, setFamilyRegistry] = useState<FamilyRegistry>(() =>
+    loadFamilyRegistry(localLearnerRepository.load())
+  );
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
   const [speakTeacher, setSpeakTeacher] = useState<TeacherId | undefined>(undefined);
@@ -208,6 +221,14 @@ export default function App() {
 
   useEffect(() => {
     localLearnerRepository.save(state);
+    const updatedReg = syncActiveProfileSnapshot(state);
+    setFamilyRegistry((prev) =>
+      prev.activeProfileId === updatedReg.activeProfileId &&
+      prev.profiles.length === updatedReg.profiles.length &&
+      prev.profiles.every((p, i) => p.name === updatedReg.profiles[i]?.name && p.preferredTeacher === updatedReg.profiles[i]?.preferredTeacher)
+        ? prev
+        : updatedReg
+    );
     configureSessionIdentity(state.profile.id, state.profile.ageGroup);
   }, [state]);
 
@@ -709,6 +730,63 @@ export default function App() {
     setProfileSub('overview');
   }
 
+  function handleUpdateOgoShop(nextShop: OgoShopState) {
+    setState((prev) => ({ ...prev, ogoShop: nextShop }));
+  }
+
+  function handleCompleteStory(storyId: string, xpReward: number) {
+    setState((prev) => {
+      if (prev.completedStoryIds.includes(storyId)) return prev;
+      const withActivity = recordActivity(prev, { xp: xpReward });
+      return evaluateAchievements({
+        ...withActivity,
+        completedStoryIds: [...withActivity.completedStoryIds, storyId],
+      });
+    });
+  }
+
+  function handleMarkUnitOffline(unitId: string) {
+    setState((prev) => {
+      if (prev.offlineUnitIds.includes(unitId)) return prev;
+      return { ...prev, offlineUnitIds: [...prev.offlineUnitIds, unitId] };
+    });
+  }
+
+  function handleCompleteGuidedMission(missionId: string, xpReward: number) {
+    setState((prev) => {
+      const already = prev.completedGuidedMissionIds.includes(missionId);
+      const withActivity = already ? prev : recordActivity(prev, { xp: xpReward, speaking: 2 });
+      return evaluateAchievements({
+        ...withActivity,
+        completedGuidedMissionIds: already
+          ? withActivity.completedGuidedMissionIds
+          : [...withActivity.completedGuidedMissionIds, missionId],
+      });
+    });
+  }
+
+  function handleSwitchFamilyProfile(profileId: string) {
+    const res = switchFamilyProfile(state, profileId);
+    setFamilyRegistry(res.registry);
+    setState(res.targetState);
+    setActiveLessonId(null);
+  }
+
+  function handleAddFamilyProfile(input: { name: string; ageGroup: AgeGroup; preferredTeacher: TeacherId }) {
+    const res = addFamilyChildProfile(state, input);
+    setFamilyRegistry(res.registry);
+    if (res.ok && res.newState) {
+      setState(res.newState);
+      setActiveLessonId(null);
+    }
+  }
+
+  function handleRemoveFamilyProfile(profileId: string) {
+    const res = removeFamilyProfile(state, profileId);
+    setFamilyRegistry(res.registry);
+    setState(res.activeState);
+  }
+
   if (isAdminRoute) {
     return <AdminPortal onBackToApp={navigateToApp} />;
   }
@@ -969,9 +1047,15 @@ export default function App() {
                 setProfileSub(sub);
                 setActiveTab('profile');
               }}
+              onCompleteStory={handleCompleteStory}
             />
           ) : activeTab === 'learn' ? (
-            <LearningMap state={state} onStartLesson={(lid) => setActiveLessonId(lid)} />
+            <LearningMap
+              state={state}
+              onStartLesson={(lid) => setActiveLessonId(lid)}
+              onCompleteStory={handleCompleteStory}
+              onMarkUnitOffline={handleMarkUnitOffline}
+            />
           ) : activeTab === 'speak' ? (
             <SpeakStudio
               state={state}
@@ -982,6 +1066,7 @@ export default function App() {
               onSaveSession={handleSaveSpeakingSession}
               onSavePronunciation={handleSavePronunciation}
               onSpeakingTurn={handleSpeakingTurn}
+              onCompleteGuidedMission={handleCompleteGuidedMission}
             />
           ) : activeTab === 'words' ? (
             <WordsHub state={state} onReviewCard={handleReviewCard} />
@@ -1009,6 +1094,12 @@ export default function App() {
                   };
                 });
               }}
+              onUpdateOgoShop={handleUpdateOgoShop}
+              familyProfiles={familyRegistry.profiles}
+              activeFamilyProfileId={familyRegistry.activeProfileId}
+              onSwitchFamilyProfile={handleSwitchFamilyProfile}
+              onAddFamilyProfile={handleAddFamilyProfile}
+              onRemoveFamilyProfile={handleRemoveFamilyProfile}
               onToggleUnitPublish={(unitId) =>
                 setState((prev) => {
                   const cur = prev.publishedOverrides[unitId] ?? true;
