@@ -55,6 +55,7 @@ export const unavailableAcousticProvider: AcousticPronunciationProvider = {
 };
 
 export function stopAllSpeech(): void {
+  activeSpeakSeq += 1;
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -169,25 +170,139 @@ function pickDistinctVoice(
   return { voice: v, lang: v?.lang || 'en-US', rate: 0.96, pitch: 1.08 };
 }
 
-const CLIENT_TTS_CACHE_MAX = 80;
-const clientTtsCache = new Map<string, { audioBase64: string; mimeType: string }>();
-let aiTtsCooldownUntil = 0;
+const CLIENT_TTS_CACHE_MAX = 300;
+const TTS_PERSISTENT_CACHE_NAME = 'ogrengo-tts-cache-v1';
+const TTS_FAST_TIMEOUT_MS = 1200;
 
-function saveClientTtsCache(key: string, value: { audioBase64: string; mimeType: string }) {
-  if (clientTtsCache.size >= CLIENT_TTS_CACHE_MAX) {
-    const oldest = clientTtsCache.keys().next().value;
-    if (oldest) clientTtsCache.delete(oldest);
-  }
-  clientTtsCache.set(key, value);
+interface CachedAudioBlob {
+  blob: Blob;
+  mimeType: string;
 }
 
-function audioFromBase64(audioBase64: string, mimeType: string): HTMLAudioElement {
+const clientBlobCache = new Map<string, CachedAudioBlob>();
+const inflightTtsRequests = new Map<string, Promise<CachedAudioBlob | null>>();
+let aiTtsCooldownUntil = 0;
+let activeSpeakSeq = 0;
+
+function getCacheKey(teacherId: TeacherId, text: string): string {
+  return `${teacherId}:${text.trim().toLowerCase()}`;
+}
+
+function getPersistentCacheUrl(cacheKey: string): string {
+  return `/__tts_cache__/${encodeURIComponent(cacheKey)}`;
+}
+
+function base64ToBlob(audioBase64: string, mimeType: string): Blob {
   const binary = window.atob(audioBase64);
   const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  const blob = new Blob([bytes], { type: mimeType });
-  const audio = new Audio(URL.createObjectURL(blob));
-  audio.dataset.objectUrl = audio.src;
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: mimeType });
+}
+
+function saveMemoryBlobCache(key: string, entry: CachedAudioBlob) {
+  if (clientBlobCache.size >= CLIENT_TTS_CACHE_MAX) {
+    const oldest = clientBlobCache.keys().next().value;
+    if (oldest) clientBlobCache.delete(oldest);
+  }
+  clientBlobCache.set(key, entry);
+}
+
+async function readPersistentBlob(key: string): Promise<CachedAudioBlob | null> {
+  if (typeof window === 'undefined' || !('caches' in window)) return null;
+  try {
+    const cache = await window.caches.open(TTS_PERSISTENT_CACHE_NAME);
+    const hit = await cache.match(getPersistentCacheUrl(key));
+    if (!hit) return null;
+    const blob = await hit.blob();
+    if (!blob.size) return null;
+    const mimeType = blob.type || hit.headers.get('content-type') || 'audio/wav';
+    const entry = { blob, mimeType };
+    saveMemoryBlobCache(key, entry);
+    return entry;
+  } catch {
+    return null;
+  }
+}
+
+async function writePersistentBlob(key: string, entry: CachedAudioBlob): Promise<void> {
+  if (typeof window === 'undefined' || !('caches' in window)) return;
+  try {
+    const cache = await window.caches.open(TTS_PERSISTENT_CACHE_NAME);
+    const response = new Response(entry.blob, {
+      headers: { 'Content-Type': entry.mimeType },
+    });
+    await cache.put(getPersistentCacheUrl(key), response);
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function fetchAndCacheTtsBlob(text: string, teacherId: TeacherId): Promise<CachedAudioBlob | null> {
+  const key = getCacheKey(teacherId, text);
+  const mem = clientBlobCache.get(key);
+  if (mem) return Promise.resolve(mem);
+
+  const existing = inflightTtsRequests.get(key);
+  if (existing) return existing;
+
+  const promise = (async () => {
+    const persisted = await readPersistentBlob(key);
+    if (persisted) return persisted;
+    if (Date.now() < aiTtsCooldownUntil) return null;
+
+    try {
+      const result = await requestTeacherTts(text, teacherId);
+      if (result.audioBase64 && result.mimeType) {
+        const blob = base64ToBlob(result.audioBase64, result.mimeType);
+        const entry: CachedAudioBlob = { blob, mimeType: result.mimeType };
+        saveMemoryBlobCache(key, entry);
+        void writePersistentBlob(key, entry);
+        return entry;
+      }
+      if (result.fallbackToBrowser) {
+        const waitSec = result.retryAfterSeconds && result.retryAfterSeconds > 0 ? result.retryAfterSeconds : 30;
+        aiTtsCooldownUntil = Date.now() + waitSec * 1000;
+      }
+    } catch (err) {
+      const status = (err as { status?: number })?.status;
+      if (status === 429) {
+        aiTtsCooldownUntil = Date.now() + 60_000;
+      }
+    }
+    return null;
+  })().finally(() => {
+    inflightTtsRequests.delete(key);
+  });
+
+  inflightTtsRequests.set(key, promise);
+  return promise;
+}
+
+/**
+ * Silently warms up TTS audio in memory + Cache API so the child hears
+ * studio character voices immediately on tap with zero wait.
+ */
+export function prefetchEnglish(texts: string[], teacherId: TeacherId = 'emma'): void {
+  if (typeof window === 'undefined' || Date.now() < aiTtsCooldownUntil) return;
+  const unique = Array.from(
+    new Set(
+      texts
+        .map((t) => t.trim())
+        .filter((t) => t.length > 0 && t.length <= 220)
+    )
+  ).slice(0, 4);
+
+  for (const text of unique) {
+    const key = getCacheKey(teacherId, text);
+    if (clientBlobCache.has(key) || inflightTtsRequests.has(key)) continue;
+    void fetchAndCacheTtsBlob(text, teacherId);
+  }
+}
+
+function audioFromBlob(entry: CachedAudioBlob): HTMLAudioElement {
+  const objectUrl = URL.createObjectURL(entry.blob);
+  const audio = new Audio(objectUrl);
+  audio.dataset.objectUrl = objectUrl;
   return audio;
 }
 
@@ -211,63 +326,26 @@ async function playAudioElement(audio: HTMLAudioElement): Promise<boolean> {
     playbackTimeout = window.setTimeout(() => finish(false), 20_000);
     audio.onended = () => finish(true);
     audio.onerror = () => finish(false);
-    // Ignore transient pause events during Android audio-focus changes.
     audio.play().catch(() => finish(false));
   });
 }
 
-export async function speakEnglish(
+async function playLocalCharacterVoice(
   text: string,
-  teacherId: TeacherId = 'emma',
-  preferAiVoice = true
-): Promise<'native' | 'gemini' | 'browser' | 'none'> {
-  stopAllSpeech();
+  teacherId: TeacherId,
+  clampedRate: number,
+  mySeq: number
+): Promise<'native' | 'browser' | 'none'> {
+  if (mySeq !== activeSpeakSeq) return 'none';
 
-  const cacheKey = `${teacherId}:${text.trim().toLowerCase()}`;
-  const cached = clientTtsCache.get(cacheKey);
-  if (preferAiVoice && cached) {
-    const audio = audioFromBase64(cached.audioBase64, cached.mimeType);
-    currentAudio = audio;
-    const played = await playAudioElement(audio);
-    if (played) return 'gemini';
-  }
-
-  // Try Gemini TTS first on both Web and Android so Ogo (Puck), Emma (Kore), and Alex (Charon)
-  // always speak with three genuinely distinct studio character voices when online.
-  if (preferAiVoice && Date.now() >= aiTtsCooldownUntil) {
-    try {
-      const result = await requestTeacherTts(text, teacherId);
-      if (result.audioBase64 && result.mimeType) {
-        saveClientTtsCache(cacheKey, {
-          audioBase64: result.audioBase64,
-          mimeType: result.mimeType,
-        });
-        const audio = audioFromBase64(result.audioBase64, result.mimeType);
-        currentAudio = audio;
-        const played = await playAudioElement(audio);
-        if (played) return 'gemini';
-      }
-      if (result.fallbackToBrowser) {
-        const waitSec = result.retryAfterSeconds && result.retryAfterSeconds > 0 ? result.retryAfterSeconds : 30;
-        aiTtsCooldownUntil = Date.now() + waitSec * 1000;
-      }
-    } catch (err) {
-      const status = (err as { status?: number })?.status;
-      if (status === 429) {
-        aiTtsCooldownUntil = Date.now() + 60_000;
-      }
-      // Fall back to offline Android/browser voices with sharply separated pitch, rate, and locale.
-    }
-  }
-
-  // Offline / fallback Android system TTS with clearly separated character pitch, rate, and accent.
+  // Offline / fast fallback Android system TTS with clearly separated character pitch, rate, and accent.
   if (Capacitor.getPlatform() === 'android') {
     try {
       const lang = teacherId === 'alex' ? 'en-GB' : 'en-US';
-      const rate = teacherId === 'ogo' ? 0.90 : teacherId === 'alex' ? 1.00 : 0.96;
+      const baseRate = teacherId === 'ogo' ? 0.90 : teacherId === 'alex' ? 1.00 : 0.96;
       const pitch = teacherId === 'ogo' ? 1.45 : teacherId === 'alex' ? 0.72 : 1.12;
       notifySpeaking(true);
-      await NativeTTS.speak({ text, lang, rate, pitch });
+      await NativeTTS.speak({ text, lang, rate: Math.max(0.55, baseRate * clampedRate), pitch });
       notifySpeaking(false);
       return 'native';
     } catch {
@@ -276,14 +354,17 @@ export async function speakEnglish(
     }
   }
 
+  if (mySeq !== activeSpeakSeq) return 'none';
+
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     const voices = await loadBrowserVoices();
+    if (mySeq !== activeSpeakSeq) return 'none';
     const chosen = pickDistinctVoice(voices, teacherId);
     return new Promise((resolve) => {
       const utterance = new SpeechSynthesisUtterance(text);
       if (chosen.voice) utterance.voice = chosen.voice;
       utterance.lang = chosen.lang;
-      utterance.rate = chosen.rate;
+      utterance.rate = Math.max(0.55, chosen.rate * clampedRate);
       utterance.pitch = chosen.pitch;
       utterance.onstart = () => notifySpeaking(true);
       utterance.onend = () => {
@@ -300,6 +381,72 @@ export async function speakEnglish(
   }
 
   return 'none';
+}
+
+export async function speakEnglish(
+  text: string,
+  teacherId: TeacherId = 'emma',
+  preferAiVoice = true,
+  speedRate = 1
+): Promise<'native' | 'gemini' | 'browser' | 'none'> {
+  stopAllSpeech();
+  const mySeq = ++activeSpeakSeq;
+  const clampedRate = Math.min(1.25, Math.max(0.65, speedRate));
+  const cleanText = text.trim();
+  if (!cleanText) return 'none';
+
+  const cacheKey = getCacheKey(teacherId, cleanText);
+
+  // 1. Instant path: pre-decoded Blob already in RAM (<5ms)
+  if (preferAiVoice) {
+    const memHit = clientBlobCache.get(cacheKey);
+    if (memHit) {
+      const audio = audioFromBlob(memHit);
+      audio.playbackRate = clampedRate;
+      currentAudio = audio;
+      const played = await playAudioElement(audio);
+      if (played) return 'gemini';
+      if (mySeq !== activeSpeakSeq) return 'none';
+    }
+
+    // 2. Persistent Cache API hit (<20ms, works across reloads & offline)
+    const persistedHit = await readPersistentBlob(cacheKey);
+    if (mySeq !== activeSpeakSeq) return 'none';
+    if (persistedHit) {
+      const audio = audioFromBlob(persistedHit);
+      audio.playbackRate = clampedRate;
+      currentAudio = audio;
+      const played = await playAudioElement(audio);
+      if (played) return 'gemini';
+      if (mySeq !== activeSpeakSeq) return 'none';
+    }
+
+    // 3. Cold studio fetch with fast 1.2s latency budget so kids never stare at silence.
+    // If Gemini is slower than 1.2s, play the distinct local character voice immediately
+    // while Gemini keeps downloading silently into the persistent cache for instant next taps.
+    if (Date.now() >= aiTtsCooldownUntil) {
+      const fetchPromise = fetchAndCacheTtsBlob(cleanText, teacherId);
+      const entry = await Promise.race<CachedAudioBlob | null | 'timeout'>([
+        fetchPromise,
+        new Promise<'timeout'>((resolve) => {
+          window.setTimeout(() => resolve('timeout'), TTS_FAST_TIMEOUT_MS);
+        }),
+      ]);
+
+      if (mySeq !== activeSpeakSeq) return 'none';
+
+      if (entry && entry !== 'timeout') {
+        const audio = audioFromBlob(entry);
+        audio.playbackRate = clampedRate;
+        currentAudio = audio;
+        const played = await playAudioElement(audio);
+        if (played) return 'gemini';
+        if (mySeq !== activeSpeakSeq) return 'none';
+      }
+    }
+  }
+
+  return playLocalCharacterVoice(cleanText, teacherId, clampedRate, mySeq);
 }
 
 export interface SpeechRecognitionHandle {

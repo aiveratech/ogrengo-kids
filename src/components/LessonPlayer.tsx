@@ -25,14 +25,17 @@ import { ApiClientError, evaluateWritingWithAi, type WritingEvaluationResponse }
 import {
   computeWordMatchClarity,
   isSpeechRecognitionSupported,
+  prefetchEnglish,
   speakEnglish,
   startListeningEnglish,
   stopAllSpeech,
   subscribeSpeakingState,
   type SpeechRecognitionHandle,
 } from '../lib/speech';
+import { playCelebrationSound, playCorrectSound, playRetrySound } from '../lib/soundFx';
 import { OgoCharacter, type OgoState } from './OgoCharacter';
 import { WordIllustration } from './WordIllustration';
+import { CelebrationBurst } from './CelebrationBurst';
 
 interface MemoryCardItem {
   cardId: string;
@@ -152,6 +155,24 @@ export function LessonPlayer({
     }, 900);
     return () => window.clearTimeout(timer);
   }, [checked, isCorrect, index]);
+
+  useEffect(() => {
+    if (!found) return;
+    const { lesson: activeLesson } = found;
+    const upcoming = activeLesson.exercises.slice(index, index + 2);
+    const clips: string[] = [];
+    for (const ex of upcoming) {
+      if (ex.audioText) clips.push(ex.audioText);
+    }
+    if (phase === 'intro') {
+      for (const ex of activeLesson.exercises.slice(0, 2)) {
+        if (ex.audioText) clips.push(ex.audioText);
+      }
+    }
+    if (clips.length > 0) {
+      prefetchEnglish(clips, state.profile.preferredTeacher);
+    }
+  }, [found, index, phase, state.profile.preferredTeacher]);
 
   if (!found) {
     return (
@@ -309,7 +330,10 @@ export function LessonPlayer({
 
     setIsCorrect(ok);
     if (ok) {
+      playCorrectSound();
       setCorrectCount((c) => c + 1);
+    } else {
+      playRetrySound();
     }
     // Incorrect answers are formative practice, not a penalty.
     // Keep the learner's global hearts/lives unchanged during a lesson.
@@ -338,6 +362,7 @@ export function LessonPlayer({
 
   function handleNext() {
     if (index + 1 >= lesson.exercises.length) {
+      playCelebrationSound();
       setPhase('results');
       return;
     }
@@ -439,6 +464,7 @@ export function LessonPlayer({
     const xpEarned = Math.max(10, Math.round(lesson.xpReward * (score / 100)));
     return (
       <div className="max-w-xl mx-auto bg-white rounded-3xl border border-[#DCE6F5] p-8 text-center space-y-6 shadow-sm lesson-results-reveal">
+        <CelebrationBurst active />
         <div className="flex justify-center pt-2">
           <OgoCharacter
             state={score >= 90 ? 'celebrating' : 'lessonComplete'}

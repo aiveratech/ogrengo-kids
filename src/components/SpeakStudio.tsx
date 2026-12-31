@@ -27,6 +27,8 @@ import { TEACHERS } from '../data/assets';
 import { ADVENTURE_SCENARIOS, PRONUNCIATION_DRILLS } from '../data/gamification';
 import { GUIDED_ADVENTURE_MISSIONS } from '../data/guidedMissions';
 import { WordIllustration } from './WordIllustration';
+import { CelebrationBurst } from './CelebrationBurst';
+import { playCelebrationSound, playCorrectSound, playRetrySound } from '../lib/soundFx';
 import {
   ApiClientError,
   evaluatePronunciationAudio,
@@ -245,6 +247,7 @@ export function SpeakStudio({
     const normalized = rawText.trim().toLowerCase();
     const matched = step.acceptedKeywords.some((kw) => normalized.includes(kw.toLowerCase()));
     if (!matched) {
+      playRetrySound();
       setMissionFeedback(
         isTr
           ? `Harika deneme! Şu kelimelerden birini söylemeyi dene: ${step.hintWords.join(', ')}`
@@ -257,9 +260,11 @@ export function SpeakStudio({
     onSpeakingTurn(8);
 
     if (missionStepIdx + 1 >= activeMission.steps.length) {
+      playCelebrationSound();
       setMissionDone(true);
       onCompleteGuidedMission?.(activeMission.id, activeMission.xpReward);
     } else {
+      playCorrectSound();
       window.setTimeout(() => {
         setMissionStepIdx((i) => i + 1);
       }, 900);
@@ -517,6 +522,7 @@ export function SpeakStudio({
 
                 {missionDone ? (
                   <div className="rounded-2xl bg-[#E6F9F9] border border-[#19C6C5]/40 p-6 text-center space-y-3">
+                    <CelebrationBurst active />
                     <CheckCircle2 className="w-10 h-10 text-[#16A34A] mx-auto" />
                     <h3 className="font-display text-xl font-bold text-[#0D2B6B]">
                       {isTr ? 'Görevi Tamamladın!' : 'Mission Complete!'}

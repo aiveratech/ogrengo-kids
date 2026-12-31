@@ -1,13 +1,16 @@
 import { useEffect, useState, useRef } from 'react';
-import { Volume2, Search, RotateCcw, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Volume2, Search, RotateCcw, CheckCircle2, ArrowRight, BookOpen, Ear, Gamepad2 } from 'lucide-react';
 import type { LearnerState } from '../types';
 import { VOCABULARY_BANK } from '../data/curriculum';
 import { isCardDue, type RecallRating } from '../lib/srs';
 import { speakEnglish, subscribeSpeakingState } from '../lib/speech';
+import { playCorrectSound, playRetrySound, playTapSound } from '../lib/soundFx';
 import { getPreA1WordMeta } from '../data/preA1Lexicon';
 import { ProgressRing } from './Brand';
 import { OgoCharacter } from './OgoCharacter';
 import { WordIllustration } from './WordIllustration';
+import { PhonicsLab } from './PhonicsLab';
+import { MiniGameArcade } from './MiniGameArcade';
 
 interface WordsHubProps {
   state: LearnerState;
@@ -16,12 +19,14 @@ interface WordsHubProps {
 
 export function WordsHub({ state, onReviewCard }: WordsHubProps) {
   const isTr = state.profile.uiLang === 'tr';
+  const [mode, setMode] = useState<'words' | 'phonics' | 'games'>('words');
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'all' | 'due' | 'mastered'>('all');
   const [reviewOpen, setReviewOpen] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [slowMode, setSlowMode] = useState(false);
   const shownAtRef = useRef<number>(Date.now());
 
   useEffect(() => subscribeSpeakingState(setIsSpeaking), []);
@@ -62,6 +67,11 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
   function handleRate(rating: RecallRating) {
     if (!activeCard) return;
     const elapsed = Math.max(400, Date.now() - shownAtRef.current);
+    if (rating === 'again') {
+      playRetrySound();
+    } else {
+      playCorrectSound();
+    }
     onReviewCard(activeCard.vocab.id, rating, elapsed);
     setFlipped(false);
     shownAtRef.current = Date.now();
@@ -112,6 +122,44 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
         </button>
       </div>
 
+      {/* Mode Switcher: Words / Phonics Lab / Mini-Games */}
+      <div className="inline-flex p-1 bg-white border border-[#DCE6F5] rounded-2xl gap-1 flex-wrap">
+        {[
+          { id: 'words' as const, icon: BookOpen, labelTr: 'Kelimeler', labelEn: 'Words' },
+          { id: 'phonics' as const, icon: Ear, labelTr: 'Fonik Atölyesi', labelEn: 'Phonics Lab' },
+          { id: 'games' as const, icon: Gamepad2, labelTr: 'Hızlı Oyunlar', labelEn: 'Mini Games' },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const active = mode === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                playTapSound();
+                setMode(tab.id);
+              }}
+              className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap transition-colors ${
+                active ? 'bg-[#0D2B6B] text-white' : 'text-[#52678E] hover:text-[#0D2B6B] hover:bg-[#F4F8FD]'
+              }`}
+            >
+              <Icon className={`w-4 h-4 ${active ? 'text-[#19C6C5]' : ''}`} />
+              {isTr ? tab.labelTr : tab.labelEn}
+            </button>
+          );
+        })}
+      </div>
+
+      {mode === 'phonics' && (
+        <PhonicsLab uiLang={state.profile.uiLang} teacherId={state.profile.preferredTeacher} />
+      )}
+
+      {mode === 'games' && (
+        <MiniGameArcade uiLang={state.profile.uiLang} teacherId={state.profile.preferredTeacher} />
+      )}
+
+      {mode === 'words' && (
+        <>
       {/* Metrics Row */}
       <div className="grid grid-cols-3 gap-2 sm:gap-4">
         <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#DCE6F5] p-3 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 min-w-0">
@@ -170,22 +218,38 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
             <div className="flex items-center justify-center gap-2 flex-wrap">
               <p className="font-display text-3xl font-bold text-[#0D2B6B]">{activeCard.vocab.term}</p>
               {getPreA1WordMeta(activeCard.vocab.term)?.isBonus && (
-                <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#FFF7EB] text-[#B45309] border border-[#FFAB45]/40">
-                  Bonus
-                </span>
+                <span className="text-xs font-medium text-[#B45309]">· Bonus</span>
               )}
             </div>
             <p className="text-sm text-[#52678E]">{activeCard.vocab.phonetic} · {activeCard.vocab.partOfSpeech}</p>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                void speakEnglish(activeCard.vocab.term, state.profile.preferredTeacher, true).catch(() => undefined);
-              }}
-              className="min-h-[38px] px-4 rounded-xl bg-white border border-[#DCE6F5] text-xs font-semibold text-[#287CF5] inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Volume2 className="w-4 h-4" />
-              {isTr ? 'Dinle' : 'Listen'}
-            </button>
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  void speakEnglish(activeCard.vocab.term, state.profile.preferredTeacher, true, slowMode ? 0.75 : 1).catch(() => undefined);
+                }}
+                className="min-h-[38px] px-4 rounded-xl bg-white border border-[#DCE6F5] text-xs font-semibold text-[#287CF5] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Volume2 className="w-4 h-4" />
+                {isTr ? 'Dinle' : 'Listen'}
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const next = !slowMode;
+                  setSlowMode(next);
+                  void speakEnglish(activeCard.vocab.term, state.profile.preferredTeacher, true, next ? 0.75 : 1).catch(() => undefined);
+                }}
+                className={`min-h-[38px] px-3.5 rounded-xl border text-xs font-semibold cursor-pointer ${
+                  slowMode
+                    ? 'bg-[#E6F9F9] border-[#19C6C5] text-[#0D2B6B]'
+                    : 'bg-white border-[#DCE6F5] text-[#52678E]'
+                }`}
+              >
+                {slowMode ? (isTr ? '0.75× Yavaş Açık' : '0.75× Slow On') : (isTr ? '0.75× Yavaş' : '0.75× Slow')}
+              </button>
+            </div>
 
             {flipped ? (
               <div className="pt-3 mt-2 border-t border-[#DCE6F5] w-full space-y-1.5">
@@ -283,9 +347,7 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-display font-bold text-sm text-[#0D2B6B]">{vocab.term}</span>
                     {getPreA1WordMeta(vocab.term)?.isBonus && (
-                      <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#FFF7EB] text-[#B45309] border border-[#FFAB45]/40">
-                        Bonus
-                      </span>
+                      <span className="text-xs font-medium text-[#B45309]">· Bonus</span>
                     )}
                     <span className="text-xs text-[#52678E]">{vocab.phonetic}</span>
                   </div>
@@ -312,6 +374,8 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
           )}
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

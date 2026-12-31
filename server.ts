@@ -1324,7 +1324,7 @@ app.post(
 );
 
 // Bounded in-memory cache + 429 cooldown backoff for Gemini TTS
-const TTS_CACHE_MAX = 150;
+const TTS_CACHE_MAX = 600;
 const ttsAudioCache = new Map<string, { audioBase64: string; mimeType: string; voice: string; language: string }>();
 let ttsRateLimitUntil = 0;
 

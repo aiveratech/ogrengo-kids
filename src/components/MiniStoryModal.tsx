@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react';
 import { Volume2, X, ChevronLeft, ChevronRight, Music, BookOpen, CheckCircle2, Play } from 'lucide-react';
 import type { MiniStory } from '../data/miniStories';
 import type { UILanguage } from '../types';
-import { speakEnglish, stopAllSpeech } from '../lib/speech';
+import { prefetchEnglish, speakEnglish, stopAllSpeech } from '../lib/speech';
+import { playCelebrationSound, playTapSound } from '../lib/soundFx';
 import { TEACHERS } from '../data/assets';
 import { WordIllustration } from './WordIllustration';
+import { CelebrationBurst } from './CelebrationBurst';
 
 interface MiniStoryModalProps {
   story: MiniStory;
@@ -26,8 +28,11 @@ export function MiniStoryModal({
   const [sceneIdx, setSceneIdx] = useState(0);
   const [activeChantLine, setActiveChantLine] = useState<number | null>(null);
   const [showTr, setShowTr] = useState(true);
+  const [slowMode, setSlowMode] = useState(false);
+  const [showBurst, setShowBurst] = useState(false);
   const scene = story.scenes[sceneIdx];
   const narrator = TEACHERS[story.narrator];
+  const rate = slowMode ? 0.75 : 1;
 
   useEffect(() => {
     return () => {
@@ -35,17 +40,22 @@ export function MiniStoryModal({
     };
   }, []);
 
+  useEffect(() => {
+    if (!scene) return;
+    prefetchEnglish([scene.textEn, ...scene.words], story.narrator);
+  }, [scene, story.narrator]);
+
   function readScene(index: number) {
     const s = story.scenes[index];
     if (!s) return;
-    void speakEnglish(s.textEn, story.narrator, true).catch(() => undefined);
+    void speakEnglish(s.textEn, story.narrator, true, rate).catch(() => undefined);
   }
 
   async function playFullChant() {
     for (let i = 0; i < story.chantLines.length; i += 1) {
       setActiveChantLine(i);
       try {
-        await speakEnglish(story.chantLines[i].en, story.narrator, true);
+        await speakEnglish(story.chantLines[i].en, story.narrator, true, rate);
       } catch {
         // continue gracefully
       }
@@ -60,6 +70,7 @@ export function MiniStoryModal({
       aria-modal="true"
       aria-label={isTr ? story.titleTr : story.titleEn}
     >
+      <CelebrationBurst active={showBurst} onDone={() => setShowBurst(false)} />
       <div className="bg-white rounded-3xl border border-[#DCE6F5] w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-xl">
         {/* Top Bar */}
         <div className="p-5 border-b border-[#DCE6F5] flex items-center justify-between gap-3">
@@ -109,15 +120,31 @@ export function MiniStoryModal({
             </button>
           </div>
 
-          <label className="text-xs font-medium text-[#52678E] inline-flex items-center gap-1.5 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={showTr}
-              onChange={(e) => setShowTr(e.target.checked)}
-              className="accent-[#287CF5] w-4 h-4"
-            />
-            {isTr ? 'Türkçe alt yazı' : 'Turkish subtitle'}
-          </label>
+          <div className="flex items-center gap-3 flex-wrap">
+            <button
+              type="button"
+              onClick={() => {
+                playTapSound();
+                setSlowMode((s) => !s);
+              }}
+              className={`min-h-[34px] px-3 rounded-lg border text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                slowMode
+                  ? 'bg-[#E6F9F9] border-[#19C6C5] text-[#0D2B6B]'
+                  : 'bg-[#F4F8FD] border-[#DCE6F5] text-[#52678E]'
+              }`}
+            >
+              {slowMode ? (isTr ? '0.75× Yavaş Açık' : '0.75× Slow On') : (isTr ? '0.75× Yavaş' : '0.75× Slow')}
+            </button>
+            <label className="text-xs font-medium text-[#52678E] inline-flex items-center gap-1.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={showTr}
+                onChange={(e) => setShowTr(e.target.checked)}
+                className="accent-[#287CF5] w-4 h-4"
+              />
+              {isTr ? 'Türkçe alt yazı' : 'Turkish subtitle'}
+            </label>
+          </div>
         </div>
 
         {view === 'story' ? (
@@ -132,7 +159,10 @@ export function MiniStoryModal({
                   <button
                     key={word}
                     type="button"
-                    onClick={() => void speakEnglish(word, story.narrator, true).catch(() => undefined)}
+                    onClick={() => {
+                      playTapSound();
+                      void speakEnglish(word, story.narrator, true, rate).catch(() => undefined);
+                    }}
                     className="group bg-white/95 hover:bg-white rounded-2xl p-3 border border-[#DCE6F5] flex flex-col items-center gap-1.5 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5"
                   >
                     <WordIllustration word={word} size="small" className="w-20 h-20" context={story.id} />
@@ -226,7 +256,7 @@ export function MiniStoryModal({
                     type="button"
                     onClick={() => {
                       setActiveChantLine(i);
-                      void speakEnglish(line.en, story.narrator, true)
+                      void speakEnglish(line.en, story.narrator, true, rate)
                         .finally(() => setActiveChantLine(null))
                         .catch(() => undefined);
                     }}
@@ -247,8 +277,10 @@ export function MiniStoryModal({
             <button
               type="button"
               onClick={() => {
+                playCelebrationSound();
+                setShowBurst(true);
                 onComplete(story);
-                onClose();
+                window.setTimeout(() => onClose(), 850);
               }}
               className="w-full min-h-[48px] rounded-2xl bg-[#FFAB45] hover:bg-[#F59724] text-[#0D2B6B] font-display font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
             >

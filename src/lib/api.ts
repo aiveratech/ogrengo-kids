@@ -110,7 +110,7 @@ async function ensureBearerToken(): Promise<string> {
 
 async function authenticatedRequest<T>(
   url: string,
-  options: { method: 'GET' | 'POST'; body?: unknown },
+  options: { method: 'GET' | 'POST'; body?: unknown; signal?: AbortSignal },
   allowRetry = true
 ): Promise<T> {
   const token = await ensureBearerToken();
@@ -121,6 +121,7 @@ async function authenticatedRequest<T>(
       Authorization: `Bearer ${token}`,
     },
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    signal: options.signal,
   });
 
   const data = (await res.json().catch(() => ({}))) as T & {
@@ -217,11 +218,13 @@ export interface TeacherTtsResponse {
 
 export function requestTeacherTts(
   text: string,
-  teacherId: TeacherId
+  teacherId: TeacherId,
+  signal?: AbortSignal
 ): Promise<TeacherTtsResponse> {
   return authenticatedRequest<TeacherTtsResponse>('/api/ai/tts', {
     method: 'POST',
     body: { text, teacherId },
+    signal,
   });
 }
 

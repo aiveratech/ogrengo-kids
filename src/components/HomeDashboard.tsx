@@ -9,8 +9,11 @@ import {
   ChevronRight,
   Award,
   Shirt,
+  Volume2,
+  VolumeX,
+  Library,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { LearnerState, NavTab, TeacherId } from '../types';
 import { TEACHERS } from '../data/assets';
 import { UI_COPY } from '../data/i18n';
@@ -20,10 +23,12 @@ import { VOCABULARY_BANK } from '../data/curriculum';
 import { MINI_STORIES, type MiniStory } from '../data/miniStories';
 import { getAvailableOgoStars } from '../data/ogoShop';
 import { isCardDue } from '../lib/srs';
+import { isSoundFxEnabled, playTapSound, setSoundFxEnabled, subscribeSoundFx } from '../lib/soundFx';
 import { getTodayKey } from '../lib/storage';
 import { ResilientImage, ProgressRing } from './Brand';
 import { OgoCharacter } from './OgoCharacter';
 import { MiniStoryModal } from './MiniStoryModal';
+import { StoryLibraryModal } from './StoryLibraryModal';
 
 interface HomeDashboardProps {
   state: LearnerState;
@@ -45,6 +50,9 @@ export function HomeDashboard({
   const isTr = state.profile.uiLang === 'tr';
   const t = UI_COPY[state.profile.uiLang];
   const [activeStory, setActiveStory] = useState<MiniStory | null>(null);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const [soundOn, setSoundOn] = useState<boolean>(() => isSoundFxEnabled());
+  useEffect(() => subscribeSoundFx(setSoundOn), []);
   const availableStars = getAvailableOgoStars(state.totalXp, state.ogoShop);
   const nextStory = MINI_STORIES.find((s) => !state.completedStoryIds.includes(s.id)) || MINI_STORIES[0];
 
@@ -102,6 +110,25 @@ export function HomeDashboard({
 
         <div className="flex items-center gap-4 text-sm font-semibold text-[#0D2B6B] tabular-nums">
           <button
+            type="button"
+            onClick={() => {
+              const next = !soundOn;
+              setSoundFxEnabled(next);
+              setSoundOn(next);
+              if (next) playTapSound();
+            }}
+            className="flex items-center gap-1.5 hover:text-[#287CF5] transition-colors cursor-pointer whitespace-nowrap"
+            aria-label={soundOn ? (isTr ? 'Ses efektlerini kapat' : 'Mute sound effects') : (isTr ? 'Ses efektlerini aç' : 'Enable sound effects')}
+          >
+            {soundOn ? (
+              <Volume2 className="w-4 h-4 text-[#19C6C5]" />
+            ) : (
+              <VolumeX className="w-4 h-4 text-[#52678E]" />
+            )}
+            <span className="hidden sm:inline">{soundOn ? (isTr ? 'Ses Açık' : 'Sound On') : (isTr ? 'Sessiz' : 'Muted')}</span>
+          </button>
+          <span className="text-[#DCE6F5]" aria-hidden="true">|</span>
+          <button
             onClick={() => onOpenProfileView('wardrobe')}
             className="flex items-center gap-1.5 hover:text-[#287CF5] transition-colors cursor-pointer whitespace-nowrap"
           >
@@ -119,6 +146,62 @@ export function HomeDashboard({
         </div>
       </div>
 
+      {/* Guided 3-Step Daily Routine Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {[
+          {
+            step: '1',
+            title: isTr ? 'Mikro Ders' : 'Micro Lesson',
+            meta: isTr ? `${todayStats.lessonsCompleted} tamamlandı bugün` : `${todayStats.lessonsCompleted} done today`,
+            done: todayStats.lessonsCompleted > 0,
+            onClick: () => onStartLesson(nextLesson.id),
+          },
+          {
+            step: '2',
+            title: isTr ? 'Mini Hikâye ve Şarkı' : 'Mini Story & Chant',
+            meta: isTr
+              ? `${state.completedStoryIds.length} / ${MINI_STORIES.length} hikâye`
+              : `${state.completedStoryIds.length} / ${MINI_STORIES.length} stories`,
+            done: state.completedStoryIds.length > 0,
+            onClick: () => setLibraryOpen(true),
+          },
+          {
+            step: '3',
+            title: isTr ? 'Sesli Görev' : 'Voice Mission',
+            meta: isTr
+              ? `${state.completedGuidedMissionIds.length} / 5 macera`
+              : `${state.completedGuidedMissionIds.length} / 5 missions`,
+            done: todayStats.speakingTurns > 0 || state.completedGuidedMissionIds.length > 0,
+            onClick: () => onNavigate('speak'),
+          },
+        ].map((item) => (
+          <button
+            key={item.step}
+            type="button"
+            onClick={() => {
+              playTapSound();
+              item.onClick();
+            }}
+            className="bg-white hover:bg-[#EAF2FD]/60 border border-[#DCE6F5] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              {item.done ? (
+                <CheckCircle2 className="w-5 h-5 text-[#19C6C5] shrink-0" />
+              ) : (
+                <span className="w-6 h-6 rounded-full bg-[#EAF2FD] text-[#287CF5] font-display font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">
+                  {item.step}
+                </span>
+              )}
+              <div className="min-w-0">
+                <p className="font-display font-bold text-sm text-[#0D2B6B] truncate">{item.title}</p>
+                <p className="text-xs text-[#52678E] tabular-nums truncate">{item.meta}</p>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[#52678E] shrink-0" />
+          </button>
+        ))}
+      </div>
+
       {/* Main Responsive Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Dominant Column */}
@@ -129,6 +212,8 @@ export function HomeDashboard({
               <div className="flex items-center gap-4 min-w-0">
                 <div className="flex shrink-0">
                   <OgoCharacter
+                    variant={state.ogoShop.equippedOutfit}
+                    accessory={state.ogoShop.equippedAccessory}
                     state="startLesson"
                     size="md"
                     interactive
@@ -265,14 +350,30 @@ export function HomeDashboard({
                     : `${nextStory.scenes.length} illustrated scenes · tap to listen`}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveStory(nextStory)}
-                className="min-h-[44px] px-5 rounded-xl bg-[#19C6C5] hover:bg-[#14AEAD] text-[#0D2B6B] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
-              >
-                <BookOpen className="w-4 h-4" />
-                {isTr ? 'Hikâyeyi Aç' : 'Read Story'}
-              </button>
+              <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    setLibraryOpen(true);
+                  }}
+                  className="min-h-[44px] px-4 rounded-xl bg-[#F4F8FD] hover:bg-[#EAF2FD] border border-[#DCE6F5] text-[#0D2B6B] font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                >
+                  <Library className="w-4 h-4 text-[#287CF5]" />
+                  {isTr ? `Tümü (${MINI_STORIES.length})` : `Library (${MINI_STORIES.length})`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    setActiveStory(nextStory);
+                  }}
+                  className="min-h-[44px] px-5 rounded-xl bg-[#19C6C5] hover:bg-[#14AEAD] text-[#0D2B6B] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  {isTr ? 'Hikâyeyi Aç' : 'Read Story'}
+                </button>
+              </div>
             </section>
           )}
         </div>
@@ -391,6 +492,17 @@ export function HomeDashboard({
           completed={state.completedStoryIds.includes(activeStory.id)}
           onComplete={(s) => onCompleteStory?.(s.id, s.xpReward)}
           onClose={() => setActiveStory(null)}
+        />
+      )}
+      {libraryOpen && (
+        <StoryLibraryModal
+          uiLang={state.profile.uiLang}
+          completedStoryIds={state.completedStoryIds}
+          onSelectStory={(story) => {
+            setLibraryOpen(false);
+            setActiveStory(story);
+          }}
+          onClose={() => setLibraryOpen(false)}
         />
       )}
     </div>
