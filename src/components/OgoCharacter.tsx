@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { OgoOutfitType } from '../types';
 import { BRAND_ASSETS, OGO_SPRITE_ASSETS } from '../data/assets';
+import { OgoAccessoryLayer, OgoBackLayer, OgoCostumeLayer } from './ogo/OgoWearables';
 
 export type OgoState =
   | 'idle'
@@ -14,7 +16,7 @@ export type OgoState =
   | 'lessonComplete'
   | 'levelUp';
 
-export type OgoVariant = 'default' | 'explorer' | 'scientist' | 'athlete';
+export type OgoVariant = OgoOutfitType;
 
 export type OgoSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
@@ -122,6 +124,30 @@ const TAP_MESSAGES: Record<OgoVariant, { tr: string[]; en: string[] }> = {
     tr: ['Günlük serini koru!', 'Hedefine doğru koşuyorsun!'],
     en: ['Keep your streak alive!', 'Sprinting toward your daily goal!'],
   },
+  astronaut: {
+    tr: ['Yıldızlara yolculuk başlasın!', 'Uzaydan merhaba kaşif!'],
+    en: ['Blast off to the stars!', 'Hello from outer space!'],
+  },
+  chef: {
+    tr: ['Lezzetli kelimeler hazır!', 'Birlikte tarif yapalım!'],
+    en: ['Tasty words are ready!', 'Let us cook up fun sentences!'],
+  },
+  artist: {
+    tr: ['Renkli hayal gücü zamanı!', 'Bugün yeni kelimeler boyayalım!'],
+    en: ['Time for colorful ideas!', 'Let us paint new words today!'],
+  },
+  pirate: {
+    tr: ['Hazine haritası hazır!', 'Yeni kelimeleri bulalım kaptan!'],
+    en: ['Treasure map is ready!', 'Let us find golden words!'],
+  },
+  wizard: {
+    tr: ['Sihirli kelimeler parlıyor!', 'Birlikte büyü gibi öğrenelim!'],
+    en: ['Magic words are glowing!', 'Learning feels like magic!'],
+  },
+  superhero: {
+    tr: ['Süper güç: İngilizce!', 'Harika bir kahraman gibisin!'],
+    en: ['Superpower: English!', 'You are a learning hero!'],
+  },
 };
 
 let spritesPreloaded = false;
@@ -177,7 +203,7 @@ export function OgoCharacter({
   const motionSpec = STATE_MOTION[effectiveState];
 
   const spriteUrl =
-    variant !== 'default'
+    variant === 'explorer' || variant === 'scientist' || variant === 'athlete'
       ? OGO_SPRITE_ASSETS.variants[variant]
       : OGO_SPRITE_ASSETS.states[effectiveState];
 
@@ -298,60 +324,18 @@ export function OgoCharacter({
         style={{ transformOrigin: '50% 88%' }}
         className="relative w-full h-full flex items-center justify-center"
       >
+        <OgoBackLayer variant={variant} accessory={accessory} />
         <img
           src={resolvedSrc}
           alt={alt}
           decoding="async"
           onError={() => setSpriteSrcError(spriteUrl)}
-          className={`w-full h-full object-contain drop-shadow-[0_6px_14px_rgba(13,43,107,0.2)] ${
+          className={`relative z-0 w-full h-full object-contain drop-shadow-[0_6px_14px_rgba(13,43,107,0.2)] ${
             resolvedSrc === BRAND_ASSETS.ogo ? 'rounded-full object-cover' : ''
           }`}
         />
-        {accessory === 'crown' && (
-          <svg
-            viewBox="0 0 64 36"
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-[14%] left-1/2 -translate-x-1/2 w-[52%] drop-shadow-sm accessory-float"
-          >
-            <path d="M6 30 L12 10 L26 20 L32 6 L38 20 L52 10 L58 30 Z" fill="#FACC15" stroke="#B45309" strokeWidth="2.5" strokeLinejoin="round" />
-            <circle cx="32" cy="18" r="3" fill="#287CF5" />
-          </svg>
-        )}
-        {accessory === 'party_hat' && (
-          <svg
-            viewBox="0 0 64 46"
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-[20%] left-1/2 -translate-x-1/2 w-[48%] drop-shadow-sm accessory-float"
-          >
-            <polygon points="32,4 14,40 50,40" fill="#287CF5" stroke="#0D2B6B" strokeWidth="2.5" strokeLinejoin="round" />
-            <circle cx="32" cy="5" r="4" fill="#FFAB45" />
-            <path d="M22 28 L42 28" stroke="#FFAB45" strokeWidth="3.5" strokeLinecap="round" />
-          </svg>
-        )}
-        {accessory === 'star_glasses' && (
-          <svg viewBox="0 0 80 30" aria-hidden="true" className="pointer-events-none absolute top-[28%] left-1/2 -translate-x-1/2 w-[62%] drop-shadow-sm">
-            <polygon points="20,4 24,12 33,13 26,19 28,27 20,23 12,27 14,19 7,13 16,12" fill="#FACC15" fillOpacity="0.88" stroke="#0D2B6B" strokeWidth="2" />
-            <polygon points="60,4 64,12 73,13 66,19 68,27 60,23 52,27 54,19 47,13 56,12" fill="#FACC15" fillOpacity="0.88" stroke="#0D2B6B" strokeWidth="2" />
-            <path d="M32 15 L48 15" stroke="#0D2B6B" strokeWidth="3" strokeLinecap="round" />
-          </svg>
-        )}
-        {accessory === 'scarf' && (
-          <svg viewBox="0 0 80 28" aria-hidden="true" className="pointer-events-none absolute bottom-[22%] left-1/2 -translate-x-1/2 w-[66%] drop-shadow-sm">
-            <rect x="10" y="6" width="60" height="11" rx="5.5" fill="#EF4444" stroke="#991B1B" strokeWidth="2" />
-            <rect x="52" y="13" width="12" height="14" rx="3" fill="#DC2626" stroke="#991B1B" strokeWidth="2" />
-          </svg>
-        )}
-        {accessory === 'music_notes' && (
-          <svg
-            viewBox="0 0 80 40"
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-[8%] -right-[10%] w-[44%] drop-shadow-sm accessory-float"
-          >
-            <path d="M24 28 V10 L46 6 V24" fill="none" stroke="#19C6C5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="20" cy="28" r="5" fill="#287CF5" />
-            <circle cx="42" cy="24" r="5" fill="#FFAB45" />
-          </svg>
-        )}
+        <OgoCostumeLayer variant={variant} />
+        <OgoAccessoryLayer accessory={accessory} />
       </motion.div>
     </div>
   );

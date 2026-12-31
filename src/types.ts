@@ -269,11 +269,23 @@ export interface DailyActivity {
   speakingTurns: number;
 }
 
+export type OgoOutfitType =
+  | 'default'
+  | 'explorer'
+  | 'scientist'
+  | 'athlete'
+  | 'astronaut'
+  | 'chef'
+  | 'artist'
+  | 'pirate'
+  | 'wizard'
+  | 'superhero';
+
 export interface OgoShopState {
   unlockedOutfits: string[];
   unlockedRooms: string[];
   unlockedAccessories: string[];
-  equippedOutfit: 'default' | 'explorer' | 'scientist' | 'athlete';
+  equippedOutfit: OgoOutfitType;
   equippedRoom: string;
   equippedAccessory: string;
   spentXp: number;
