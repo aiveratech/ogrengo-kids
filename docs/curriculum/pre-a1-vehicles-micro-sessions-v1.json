@@ -10,76 +10,324 @@
   "support_language": "Turkish",
   "cefr_design_label": "Pre-A1",
   "status": "integrated",
-  "modules": [
+  "sessions": [
     {
-      "id": "pre-a1-vehicles",
-      "title": { "en": "Vehicles", "tr": "Taşıtlar" },
-      "sessions": [
+      "id": "vehicles-01",
+      "title": {
+        "en": "Car and Bus",
+        "tr": "Araba ve Otobüs"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
         {
-          "id": "vehicles-01",
-          "title": { "en": "Car and Bus", "tr": "Araba ve Otobüs" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "car", "en": "car", "tr": "araba", "pronunciation": "/kɑːr/" },
-            { "id": "bus", "en": "bus", "tr": "otobüs", "pronunciation": "/bʌs/" }
+          "id": "car",
+          "en": "car",
+          "tr": "araba",
+          "pronunciation": "/kɑːr/"
+        },
+        {
+          "id": "bus",
+          "en": "bus",
+          "tr": "otobüs",
+          "pronunciation": "/bʌs/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Ready to go on a ride?",
+          "support_tr": "Yolculuğa hazır mısın?"
+        },
+        {
+          "id": "model-car",
+          "stage": "model",
+          "seconds": 45,
+          "target": "car",
+          "teacher_en": "Look! A car.",
+          "support_tr": "Bak! Araba."
+        },
+        {
+          "id": "model-bus",
+          "stage": "model",
+          "seconds": 45,
+          "target": "bus",
+          "teacher_en": "Look! A bus.",
+          "support_tr": "Bak! Otobüs."
+        },
+        {
+          "id": "guided-car",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "car",
+          "teacher_en": "Find the car.",
+          "support_tr": "Arabayı bul.",
+          "options": [
+            "car",
+            "bus"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Ready to go on a ride?", "support_tr": "Yolculuğa hazır mısın?" },
-            { "id": "model-car", "stage": "model", "seconds": 45, "target": "car", "teacher_en": "Look! A car.", "support_tr": "Bak! Araba." },
-            { "id": "model-bus", "stage": "model", "seconds": 45, "target": "bus", "teacher_en": "Look! A bus.", "support_tr": "Bak! Otobüs." },
-            { "id": "guided-car", "stage": "guided_choice", "seconds": 60, "target": "car", "teacher_en": "Find the car.", "support_tr": "Arabayı bul.", "options": ["car", "bus"], "correct": "car", "feedback_correct_en": "Yes! Car." },
-            { "id": "guided-bus", "stage": "guided_choice", "seconds": 60, "target": "bus", "teacher_en": "Find the bus.", "support_tr": "Otobüsü bul.", "options": ["bus", "car"], "correct": "bus", "feedback_correct_en": "Great! Bus." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Nice!", "support_tr": "Çok güzel!" }
+          "correct": "car",
+          "feedback_correct_en": "Yes! Car."
+        },
+        {
+          "id": "guided-bus",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "bus",
+          "teacher_en": "Find the bus.",
+          "support_tr": "Otobüsü bul.",
+          "options": [
+            "bus",
+            "car"
+          ],
+          "correct": "bus",
+          "feedback_correct_en": "Great! Bus."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Nice!",
+          "support_tr": "Çok güzel!"
+        }
+      ]
+    },
+    {
+      "id": "vehicles-02",
+      "title": {
+        "en": "Train and Bike",
+        "tr": "Tren ve Bisiklet"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "train",
+          "en": "train",
+          "tr": "tren",
+          "pronunciation": "/treɪn/"
+        },
+        {
+          "id": "bike",
+          "en": "bike",
+          "tr": "bisiklet",
+          "pronunciation": "/baɪk/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Tracks and wheels!",
+          "support_tr": "Raylar ve tekerlekler!"
+        },
+        {
+          "id": "model-train",
+          "stage": "model",
+          "seconds": 45,
+          "target": "train",
+          "teacher_en": "Look! A train.",
+          "support_tr": "Bak! Tren."
+        },
+        {
+          "id": "model-bike",
+          "stage": "model",
+          "seconds": 45,
+          "target": "bike",
+          "teacher_en": "Look! A bike.",
+          "support_tr": "Bak! Bisiklet."
+        },
+        {
+          "id": "guided-train",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "train",
+          "teacher_en": "Choose train.",
+          "support_tr": "Treni seç.",
+          "options": [
+            "train",
+            "bike"
+          ],
+          "correct": "train",
+          "feedback_correct_en": "Yes! Train."
+        },
+        {
+          "id": "guided-bike",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "bike",
+          "teacher_en": "Choose bike.",
+          "support_tr": "Bisikleti seç.",
+          "options": [
+            "bike",
+            "train"
+          ],
+          "correct": "bike",
+          "feedback_correct_en": "Awesome! Bike."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "vehicles-03",
+      "title": {
+        "en": "Plane and Boat",
+        "tr": "Uçak ve Tekne"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "plane",
+          "en": "plane",
+          "tr": "uçak",
+          "pronunciation": "/pleɪn/"
+        },
+        {
+          "id": "boat",
+          "en": "boat",
+          "tr": "tekne",
+          "pronunciation": "/boʊt/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "In the sky and on the sea!",
+          "support_tr": "Gökyüzünde ve denizde!"
+        },
+        {
+          "id": "model-plane",
+          "stage": "model",
+          "seconds": 45,
+          "target": "plane",
+          "teacher_en": "Look! A plane.",
+          "support_tr": "Bak! Uçak."
+        },
+        {
+          "id": "model-boat",
+          "stage": "model",
+          "seconds": 45,
+          "target": "boat",
+          "teacher_en": "Look! A boat.",
+          "support_tr": "Bak! Tekne."
+        },
+        {
+          "id": "guided-plane",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "plane",
+          "teacher_en": "Find plane.",
+          "support_tr": "Uçağı bul.",
+          "options": [
+            "plane",
+            "boat"
+          ],
+          "correct": "plane",
+          "feedback_correct_en": "Spot on! Plane."
+        },
+        {
+          "id": "guided-boat",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "boat",
+          "teacher_en": "Find boat.",
+          "support_tr": "Tekneyi bul.",
+          "options": [
+            "boat",
+            "plane"
+          ],
+          "correct": "boat",
+          "feedback_correct_en": "Great! Boat."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Super!",
+          "support_tr": "Harika!"
+        }
+      ]
+    },
+    {
+      "id": "vehicles-04",
+      "title": {
+        "en": "Vehicles Review",
+        "tr": "Taşıtlar Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "car",
+        "bus",
+        "train",
+        "bike",
+        "plane",
+        "boat"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review vehicles!",
+          "support_tr": "Taşıtları tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "car",
+            "bus",
+            "train"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "car",
+            "bus",
+            "train"
           ]
         },
         {
-          "id": "vehicles-02",
-          "title": { "en": "Train and Bike", "tr": "Tren ve Bisiklet" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "train", "en": "train", "tr": "tren", "pronunciation": "/treɪn/" },
-            { "id": "bike", "en": "bike", "tr": "bisiklet", "pronunciation": "/baɪk/" }
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "bike",
+            "plane",
+            "boat"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Tracks and wheels!", "support_tr": "Raylar ve tekerlekler!" },
-            { "id": "model-train", "stage": "model", "seconds": 45, "target": "train", "teacher_en": "Look! A train.", "support_tr": "Bak! Tren." },
-            { "id": "model-bike", "stage": "model", "seconds": 45, "target": "bike", "teacher_en": "Look! A bike.", "support_tr": "Bak! Bisiklet." },
-            { "id": "guided-train", "stage": "guided_choice", "seconds": 60, "target": "train", "teacher_en": "Choose train.", "support_tr": "Treni seç.", "options": ["train", "bike"], "correct": "train", "feedback_correct_en": "Yes! Train." },
-            { "id": "guided-bike", "stage": "guided_choice", "seconds": 60, "target": "bike", "teacher_en": "Choose bike.", "support_tr": "Bisikleti seç.", "options": ["bike", "train"], "correct": "bike", "feedback_correct_en": "Awesome! Bike." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Aferin!" }
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "bike",
+            "plane",
+            "boat"
           ]
         },
         {
-          "id": "vehicles-03",
-          "title": { "en": "Plane and Boat", "tr": "Uçak ve Tekne" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "plane", "en": "plane", "tr": "uçak", "pronunciation": "/pleɪn/" },
-            { "id": "boat", "en": "boat", "tr": "tekne", "pronunciation": "/boʊt/" }
-          ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "In the sky and on the sea!", "support_tr": "Gökyüzünde ve denizde!" },
-            { "id": "model-plane", "stage": "model", "seconds": 45, "target": "plane", "teacher_en": "Look! A plane.", "support_tr": "Bak! Uçak." },
-            { "id": "model-boat", "stage": "model", "seconds": 45, "target": "boat", "teacher_en": "Look! A boat.", "support_tr": "Bak! Tekne." },
-            { "id": "guided-plane", "stage": "guided_choice", "seconds": 60, "target": "plane", "teacher_en": "Find plane.", "support_tr": "Uçağı bul.", "options": ["plane", "boat"], "correct": "plane", "feedback_correct_en": "Spot on! Plane." },
-            { "id": "guided-boat", "stage": "guided_choice", "seconds": 60, "target": "boat", "teacher_en": "Find boat.", "support_tr": "Tekneyi bul.", "options": ["boat", "plane"], "correct": "boat", "feedback_correct_en": "Great! Boat." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Super!", "support_tr": "Harika!" }
-          ]
-        },
-        {
-          "id": "vehicles-04",
-          "title": { "en": "Vehicles Review", "tr": "Taşıtlar Tekrarı" },
-          "duration_seconds": 240,
-          "new_targets": [],
-          "review_targets": ["car", "bus", "train", "bike", "plane", "boat"],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review vehicles!", "support_tr": "Taşıtları tekrar edelim!" },
-            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["car", "bus", "train"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["car", "bus", "train"] },
-            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["bike", "plane", "boat"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["bike", "plane", "boat"] },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Vehicles unit complete!", "support_tr": "Taşıtlar ünitesi tamamlandı!" }
-          ]
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Vehicles unit complete!",
+          "support_tr": "Taşıtlar ünitesi tamamlandı!"
         }
       ]
     }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }

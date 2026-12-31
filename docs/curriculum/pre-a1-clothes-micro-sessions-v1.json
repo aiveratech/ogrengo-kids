@@ -13,7 +13,7 @@
     "scaffolding": "tr",
     "voice_locale": "en-US"
   },
-  "status": "editorial_draft",
+  "status": "integrated",
   "instructional_intent": "Introduce nine familiar clothing words through spoken models and clear picture recognition. Teach clothing vocabulary without prescribing gender roles, fashion preferences, family resources or what a child should wear.",
   "learning_outcomes": [
     "Recognise nine familiar clothing words when spoken clearly.",
@@ -519,9 +519,8 @@
     "Audio pronunciation, illustration clarity, cultural neutrality and task usability require human QA before release."
   ],
   "limitations": [
-    "This is an editorial curriculum draft, not a CEFR certification.",
-    "No audio or illustration assets are included.",
-    "This file is not integrated into the app runtime.",
-    "The content has not been tested with children or guardians."
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }

@@ -10,76 +10,324 @@
   "support_language": "Turkish",
   "cefr_design_label": "Pre-A1",
   "status": "integrated",
-  "modules": [
+  "sessions": [
     {
-      "id": "pre-a1-school",
-      "title": { "en": "School", "tr": "Okul" },
-      "sessions": [
+      "id": "school-01",
+      "title": {
+        "en": "Book and Bag",
+        "tr": "Kitap ve Çanta"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
         {
-          "id": "school-01",
-          "title": { "en": "Book and Bag", "tr": "Kitap ve Çanta" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "book", "en": "book", "tr": "kitap", "pronunciation": "/bʊk/" },
-            { "id": "bag", "en": "bag", "tr": "çanta", "pronunciation": "/bæɡ/" }
+          "id": "book",
+          "en": "book",
+          "tr": "kitap",
+          "pronunciation": "/bʊk/"
+        },
+        {
+          "id": "bag",
+          "en": "bag",
+          "tr": "çanta",
+          "pronunciation": "/bæɡ/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Welcome to school!",
+          "support_tr": "Okula hoş geldin!"
+        },
+        {
+          "id": "model-book",
+          "stage": "model",
+          "seconds": 45,
+          "target": "book",
+          "teacher_en": "Look! A book.",
+          "support_tr": "Bak! Bir kitap."
+        },
+        {
+          "id": "model-bag",
+          "stage": "model",
+          "seconds": 45,
+          "target": "bag",
+          "teacher_en": "Look! A bag.",
+          "support_tr": "Bak! Bir çanta."
+        },
+        {
+          "id": "guided-book",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "book",
+          "teacher_en": "Find the book.",
+          "support_tr": "Kitabı bul.",
+          "options": [
+            "book",
+            "bag"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Welcome to school!", "support_tr": "Okula hoş geldin!" },
-            { "id": "model-book", "stage": "model", "seconds": 45, "target": "book", "teacher_en": "Look! A book.", "support_tr": "Bak! Bir kitap." },
-            { "id": "model-bag", "stage": "model", "seconds": 45, "target": "bag", "teacher_en": "Look! A bag.", "support_tr": "Bak! Bir çanta." },
-            { "id": "guided-book", "stage": "guided_choice", "seconds": 60, "target": "book", "teacher_en": "Find the book.", "support_tr": "Kitabı bul.", "options": ["book", "bag"], "correct": "book", "feedback_correct_en": "Yes! Book." },
-            { "id": "guided-bag", "stage": "guided_choice", "seconds": 60, "target": "bag", "teacher_en": "Find the bag.", "support_tr": "Çantayı bul.", "options": ["bag", "book"], "correct": "bag", "feedback_correct_en": "Great! Bag." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Nice work!", "support_tr": "Harika iş!" }
+          "correct": "book",
+          "feedback_correct_en": "Yes! Book."
+        },
+        {
+          "id": "guided-bag",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "bag",
+          "teacher_en": "Find the bag.",
+          "support_tr": "Çantayı bul.",
+          "options": [
+            "bag",
+            "book"
+          ],
+          "correct": "bag",
+          "feedback_correct_en": "Great! Bag."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Nice work!",
+          "support_tr": "Harika iş!"
+        }
+      ]
+    },
+    {
+      "id": "school-02",
+      "title": {
+        "en": "Pen and Pencil",
+        "tr": "Tükenmez ve Kurşun Kalem"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "pen",
+          "en": "pen",
+          "tr": "tükenmez kalem",
+          "pronunciation": "/pen/"
+        },
+        {
+          "id": "pencil",
+          "en": "pencil",
+          "tr": "kurşun kalem",
+          "pronunciation": "/ˈpensəl/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's draw and write!",
+          "support_tr": "Hadi çizelim ve yazalım!"
+        },
+        {
+          "id": "model-pen",
+          "stage": "model",
+          "seconds": 45,
+          "target": "pen",
+          "teacher_en": "Look! A pen.",
+          "support_tr": "Bak! Tükenmez kalem."
+        },
+        {
+          "id": "model-pencil",
+          "stage": "model",
+          "seconds": 45,
+          "target": "pencil",
+          "teacher_en": "Look! A pencil.",
+          "support_tr": "Bak! Kurşun kalem."
+        },
+        {
+          "id": "guided-pen",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "pen",
+          "teacher_en": "Choose pen.",
+          "support_tr": "Tükenmez kalemi seç.",
+          "options": [
+            "pen",
+            "pencil"
+          ],
+          "correct": "pen",
+          "feedback_correct_en": "Correct! Pen."
+        },
+        {
+          "id": "guided-pencil",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "pencil",
+          "teacher_en": "Choose pencil.",
+          "support_tr": "Kurşun kalemi seç.",
+          "options": [
+            "pencil",
+            "pen"
+          ],
+          "correct": "pencil",
+          "feedback_correct_en": "Well done! Pencil."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "school-03",
+      "title": {
+        "en": "Desk and Teacher",
+        "tr": "Sıra ve Öğretmen"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "desk",
+          "en": "desk",
+          "tr": "sıra",
+          "pronunciation": "/desk/"
+        },
+        {
+          "id": "teacher",
+          "en": "teacher",
+          "tr": "öğretmen",
+          "pronunciation": "/ˈtiːtʃər/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Look around the classroom!",
+          "support_tr": "Sınıfa göz atalım!"
+        },
+        {
+          "id": "model-desk",
+          "stage": "model",
+          "seconds": 45,
+          "target": "desk",
+          "teacher_en": "Look! A desk.",
+          "support_tr": "Bak! Bir sıra."
+        },
+        {
+          "id": "model-teacher",
+          "stage": "model",
+          "seconds": 45,
+          "target": "teacher",
+          "teacher_en": "Look! A teacher.",
+          "support_tr": "Bak! Bir öğretmen."
+        },
+        {
+          "id": "guided-desk",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "desk",
+          "teacher_en": "Find desk.",
+          "support_tr": "Sırayı bul.",
+          "options": [
+            "desk",
+            "teacher"
+          ],
+          "correct": "desk",
+          "feedback_correct_en": "Yes! Desk."
+        },
+        {
+          "id": "guided-teacher",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "teacher",
+          "teacher_en": "Find teacher.",
+          "support_tr": "Öğretmeni bul.",
+          "options": [
+            "teacher",
+            "desk"
+          ],
+          "correct": "teacher",
+          "feedback_correct_en": "Great! Teacher."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Awesome!",
+          "support_tr": "Süper!"
+        }
+      ]
+    },
+    {
+      "id": "school-04",
+      "title": {
+        "en": "School Review",
+        "tr": "Okul Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "book",
+        "bag",
+        "pen",
+        "pencil",
+        "desk",
+        "teacher"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review school words!",
+          "support_tr": "Okul kelimelerini tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "book",
+            "bag",
+            "pen"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "book",
+            "bag",
+            "pen"
           ]
         },
         {
-          "id": "school-02",
-          "title": { "en": "Pen and Pencil", "tr": "Tükenmez ve Kurşun Kalem" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "pen", "en": "pen", "tr": "tükenmez kalem", "pronunciation": "/pen/" },
-            { "id": "pencil", "en": "pencil", "tr": "kurşun kalem", "pronunciation": "/ˈpensəl/" }
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "pencil",
+            "desk",
+            "teacher"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's draw and write!", "support_tr": "Hadi çizelim ve yazalım!" },
-            { "id": "model-pen", "stage": "model", "seconds": 45, "target": "pen", "teacher_en": "Look! A pen.", "support_tr": "Bak! Tükenmez kalem." },
-            { "id": "model-pencil", "stage": "model", "seconds": 45, "target": "pencil", "teacher_en": "Look! A pencil.", "support_tr": "Bak! Kurşun kalem." },
-            { "id": "guided-pen", "stage": "guided_choice", "seconds": 60, "target": "pen", "teacher_en": "Choose pen.", "support_tr": "Tükenmez kalemi seç.", "options": ["pen", "pencil"], "correct": "pen", "feedback_correct_en": "Correct! Pen." },
-            { "id": "guided-pencil", "stage": "guided_choice", "seconds": 60, "target": "pencil", "teacher_en": "Choose pencil.", "support_tr": "Kurşun kalemi seç.", "options": ["pencil", "pen"], "correct": "pencil", "feedback_correct_en": "Well done! Pencil." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Aferin!" }
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "pencil",
+            "desk",
+            "teacher"
           ]
         },
         {
-          "id": "school-03",
-          "title": { "en": "Desk and Teacher", "tr": "Sıra ve Öğretmen" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "desk", "en": "desk", "tr": "sıra", "pronunciation": "/desk/" },
-            { "id": "teacher", "en": "teacher", "tr": "öğretmen", "pronunciation": "/ˈtiːtʃər/" }
-          ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Look around the classroom!", "support_tr": "Sınıfa göz atalım!" },
-            { "id": "model-desk", "stage": "model", "seconds": 45, "target": "desk", "teacher_en": "Look! A desk.", "support_tr": "Bak! Bir sıra." },
-            { "id": "model-teacher", "stage": "model", "seconds": 45, "target": "teacher", "teacher_en": "Look! A teacher.", "support_tr": "Bak! Bir öğretmen." },
-            { "id": "guided-desk", "stage": "guided_choice", "seconds": 60, "target": "desk", "teacher_en": "Find desk.", "support_tr": "Sırayı bul.", "options": ["desk", "teacher"], "correct": "desk", "feedback_correct_en": "Yes! Desk." },
-            { "id": "guided-teacher", "stage": "guided_choice", "seconds": 60, "target": "teacher", "teacher_en": "Find teacher.", "support_tr": "Öğretmeni bul.", "options": ["teacher", "desk"], "correct": "teacher", "feedback_correct_en": "Great! Teacher." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Awesome!", "support_tr": "Süper!" }
-          ]
-        },
-        {
-          "id": "school-04",
-          "title": { "en": "School Review", "tr": "Okul Tekrarı" },
-          "duration_seconds": 240,
-          "new_targets": [],
-          "review_targets": ["book", "bag", "pen", "pencil", "desk", "teacher"],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review school words!", "support_tr": "Okul kelimelerini tekrar edelim!" },
-            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["book", "bag", "pen"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["book", "bag", "pen"] },
-            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["pencil", "desk", "teacher"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["pencil", "desk", "teacher"] },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Classroom ready!", "support_tr": "Okul ünitesi tamamlandı!" }
-          ]
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Classroom ready!",
+          "support_tr": "Okul ünitesi tamamlandı!"
         }
       ]
     }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }

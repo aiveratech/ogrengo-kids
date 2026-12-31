@@ -79,11 +79,15 @@ for (const file of files) {
     errors.push(`${file}: missing content_id`);
   }
 
-  const sessions = Array.isArray(content.sessions)
-    ? content.sessions
-    : Array.isArray(content.modules)
-      ? content.modules.flatMap((module) => Array.isArray(module.sessions) ? module.sessions : [])
-      : [];
+  if (content.status !== 'integrated') {
+    errors.push(`${file}: expected status 'integrated', found '${content.status ?? ''}'`);
+  }
+
+  if (!Array.isArray(content.sessions) || Array.isArray(content.modules)) {
+    errors.push(`${file}: must use unified top-level 'sessions' schema without 'modules'`);
+  }
+
+  const sessions = Array.isArray(content.sessions) ? content.sessions : [];
 
   if (sessions.length !== 4) {
     errors.push(`${file}: expected 4 sessions, found ${sessions.length}`);

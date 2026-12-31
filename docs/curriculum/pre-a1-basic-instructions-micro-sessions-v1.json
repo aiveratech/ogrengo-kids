@@ -10,76 +10,324 @@
   "support_language": "Turkish",
   "cefr_design_label": "Pre-A1",
   "status": "integrated",
-  "modules": [
+  "sessions": [
     {
-      "id": "pre-a1-basic-instructions",
-      "title": { "en": "Basic Instructions", "tr": "Temel Yönergeler" },
-      "sessions": [
+      "id": "instructions-01",
+      "title": {
+        "en": "Look and Listen",
+        "tr": "Bak ve Dinle"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
         {
-          "id": "instructions-01",
-          "title": { "en": "Look and Listen", "tr": "Bak ve Dinle" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "look", "en": "look", "tr": "bak", "pronunciation": "/lʊk/" },
-            { "id": "listen", "en": "listen", "tr": "dinle", "pronunciation": "/ˈlɪsən/" }
+          "id": "look",
+          "en": "look",
+          "tr": "bak",
+          "pronunciation": "/lʊk/"
+        },
+        {
+          "id": "listen",
+          "en": "listen",
+          "tr": "dinle",
+          "pronunciation": "/ˈlɪsən/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Follow the friendly classroom steps!",
+          "support_tr": "Sınıf yönergelerini takip edelim!"
+        },
+        {
+          "id": "model-look",
+          "stage": "model",
+          "seconds": 45,
+          "target": "look",
+          "teacher_en": "Look!",
+          "support_tr": "Bak!"
+        },
+        {
+          "id": "model-listen",
+          "stage": "model",
+          "seconds": 45,
+          "target": "listen",
+          "teacher_en": "Listen!",
+          "support_tr": "Dinle!"
+        },
+        {
+          "id": "guided-look",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "look",
+          "teacher_en": "Choose look.",
+          "support_tr": "Bak yönergesini seç.",
+          "options": [
+            "look",
+            "listen"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Follow the friendly classroom steps!", "support_tr": "Sınıf yönergelerini takip edelim!" },
-            { "id": "model-look", "stage": "model", "seconds": 45, "target": "look", "teacher_en": "Look!", "support_tr": "Bak!" },
-            { "id": "model-listen", "stage": "model", "seconds": 45, "target": "listen", "teacher_en": "Listen!", "support_tr": "Dinle!" },
-            { "id": "guided-look", "stage": "guided_choice", "seconds": 60, "target": "look", "teacher_en": "Choose look.", "support_tr": "Bak yönergesini seç.", "options": ["look", "listen"], "correct": "look", "feedback_correct_en": "Yes! Look." },
-            { "id": "guided-listen", "stage": "guided_choice", "seconds": 60, "target": "listen", "teacher_en": "Choose listen.", "support_tr": "Dinle yönergesini seç.", "options": ["listen", "look"], "correct": "listen", "feedback_correct_en": "Great! Listen." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Aferin!" }
+          "correct": "look",
+          "feedback_correct_en": "Yes! Look."
+        },
+        {
+          "id": "guided-listen",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "listen",
+          "teacher_en": "Choose listen.",
+          "support_tr": "Dinle yönergesini seç.",
+          "options": [
+            "listen",
+            "look"
+          ],
+          "correct": "listen",
+          "feedback_correct_en": "Great! Listen."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Well done!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "instructions-02",
+      "title": {
+        "en": "Point and Open",
+        "tr": "İşaret Et ve Aç"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "point",
+          "en": "point",
+          "tr": "işaret et",
+          "pronunciation": "/pɔɪnt/"
+        },
+        {
+          "id": "open",
+          "en": "open",
+          "tr": "aç",
+          "pronunciation": "/ˈoʊpən/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "More classroom actions!",
+          "support_tr": "Yeni sınıf yönergeleri!"
+        },
+        {
+          "id": "model-point",
+          "stage": "model",
+          "seconds": 45,
+          "target": "point",
+          "teacher_en": "Point!",
+          "support_tr": "İşaret et!"
+        },
+        {
+          "id": "model-open",
+          "stage": "model",
+          "seconds": 45,
+          "target": "open",
+          "teacher_en": "Open!",
+          "support_tr": "Aç!"
+        },
+        {
+          "id": "guided-point",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "point",
+          "teacher_en": "Find point.",
+          "support_tr": "İşaret et kelimesini bul.",
+          "options": [
+            "point",
+            "open"
+          ],
+          "correct": "point",
+          "feedback_correct_en": "Yes! Point."
+        },
+        {
+          "id": "guided-open",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "open",
+          "teacher_en": "Find open.",
+          "support_tr": "Aç kelimesini bul.",
+          "options": [
+            "open",
+            "point"
+          ],
+          "correct": "open",
+          "feedback_correct_en": "Great! Open."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Harika!"
+        }
+      ]
+    },
+    {
+      "id": "instructions-03",
+      "title": {
+        "en": "Close and Stop",
+        "tr": "Kapat ve Dur"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "close",
+          "en": "close",
+          "tr": "kapat",
+          "pronunciation": "/kloʊz/"
+        },
+        {
+          "id": "stop",
+          "en": "stop",
+          "tr": "dur",
+          "pronunciation": "/stɑːp/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Close the book and stop!",
+          "support_tr": "Kitabı kapat ve dur!"
+        },
+        {
+          "id": "model-close",
+          "stage": "model",
+          "seconds": 45,
+          "target": "close",
+          "teacher_en": "Close!",
+          "support_tr": "Kapat!"
+        },
+        {
+          "id": "model-stop",
+          "stage": "model",
+          "seconds": 45,
+          "target": "stop",
+          "teacher_en": "Stop!",
+          "support_tr": "Dur!"
+        },
+        {
+          "id": "guided-close",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "close",
+          "teacher_en": "Choose close.",
+          "support_tr": "Kapat kelimesini seç.",
+          "options": [
+            "close",
+            "stop"
+          ],
+          "correct": "close",
+          "feedback_correct_en": "Spot on! Close."
+        },
+        {
+          "id": "guided-stop",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "stop",
+          "teacher_en": "Choose stop.",
+          "support_tr": "Dur kelimesini seç.",
+          "options": [
+            "stop",
+            "close"
+          ],
+          "correct": "stop",
+          "feedback_correct_en": "Awesome! Stop."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Great work!",
+          "support_tr": "Çok güzel!"
+        }
+      ]
+    },
+    {
+      "id": "instructions-04",
+      "title": {
+        "en": "Instructions Review",
+        "tr": "Yönergeler Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "look",
+        "listen",
+        "point",
+        "open",
+        "close",
+        "stop"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review instructions!",
+          "support_tr": "Yönergeleri tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "look",
+            "listen",
+            "point"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "look",
+            "listen",
+            "point"
           ]
         },
         {
-          "id": "instructions-02",
-          "title": { "en": "Point and Open", "tr": "İşaret Et ve Aç" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "point", "en": "point", "tr": "işaret et", "pronunciation": "/pɔɪnt/" },
-            { "id": "open", "en": "open", "tr": "aç", "pronunciation": "/ˈoʊpən/" }
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "open",
+            "close",
+            "stop"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "More classroom actions!", "support_tr": "Yeni sınıf yönergeleri!" },
-            { "id": "model-point", "stage": "model", "seconds": 45, "target": "point", "teacher_en": "Point!", "support_tr": "İşaret et!" },
-            { "id": "model-open", "stage": "model", "seconds": 45, "target": "open", "teacher_en": "Open!", "support_tr": "Aç!" },
-            { "id": "guided-point", "stage": "guided_choice", "seconds": 60, "target": "point", "teacher_en": "Find point.", "support_tr": "İşaret et kelimesini bul.", "options": ["point", "open"], "correct": "point", "feedback_correct_en": "Yes! Point." },
-            { "id": "guided-open", "stage": "guided_choice", "seconds": 60, "target": "open", "teacher_en": "Find open.", "support_tr": "Aç kelimesini bul.", "options": ["open", "point"], "correct": "open", "feedback_correct_en": "Great! Open." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Harika!" }
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "open",
+            "close",
+            "stop"
           ]
         },
         {
-          "id": "instructions-03",
-          "title": { "en": "Close and Stop", "tr": "Kapat ve Dur" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "close", "en": "close", "tr": "kapat", "pronunciation": "/kloʊz/" },
-            { "id": "stop", "en": "stop", "tr": "dur", "pronunciation": "/stɑːp/" }
-          ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Close the book and stop!", "support_tr": "Kitabı kapat ve dur!" },
-            { "id": "model-close", "stage": "model", "seconds": 45, "target": "close", "teacher_en": "Close!", "support_tr": "Kapat!" },
-            { "id": "model-stop", "stage": "model", "seconds": 45, "target": "stop", "teacher_en": "Stop!", "support_tr": "Dur!" },
-            { "id": "guided-close", "stage": "guided_choice", "seconds": 60, "target": "close", "teacher_en": "Choose close.", "support_tr": "Kapat kelimesini seç.", "options": ["close", "stop"], "correct": "close", "feedback_correct_en": "Spot on! Close." },
-            { "id": "guided-stop", "stage": "guided_choice", "seconds": 60, "target": "stop", "teacher_en": "Choose stop.", "support_tr": "Dur kelimesini seç.", "options": ["stop", "close"], "correct": "stop", "feedback_correct_en": "Awesome! Stop." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Great work!", "support_tr": "Çok güzel!" }
-          ]
-        },
-        {
-          "id": "instructions-04",
-          "title": { "en": "Instructions Review", "tr": "Yönergeler Tekrarı" },
-          "duration_seconds": 240,
-          "new_targets": [],
-          "review_targets": ["look", "listen", "point", "open", "close", "stop"],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review instructions!", "support_tr": "Yönergeleri tekrar edelim!" },
-            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["look", "listen", "point"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["look", "listen", "point"] },
-            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["open", "close", "stop"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["open", "close", "stop"] },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Instructions complete!", "support_tr": "Yönergeler ünitesi tamamlandı!" }
-          ]
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Instructions complete!",
+          "support_tr": "Yönergeler ünitesi tamamlandı!"
         }
       ]
     }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }

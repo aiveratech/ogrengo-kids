@@ -10,76 +10,324 @@
   "support_language": "Turkish",
   "cefr_design_label": "Pre-A1",
   "status": "integrated",
-  "modules": [
+  "sessions": [
     {
-      "id": "pre-a1-weather",
-      "title": { "en": "Weather", "tr": "Hava Durumu" },
-      "sessions": [
+      "id": "weather-01",
+      "title": {
+        "en": "Sunny and Rainy",
+        "tr": "Güneşli ve Yağmurlu"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
         {
-          "id": "weather-01",
-          "title": { "en": "Sunny and Rainy", "tr": "Güneşli ve Yağmurlu" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "sunny", "en": "sunny", "tr": "güneşli", "pronunciation": "/ˈsʌni/" },
-            { "id": "rainy", "en": "rainy", "tr": "yağmurlu", "pronunciation": "/ˈreɪni/" }
+          "id": "sunny",
+          "en": "sunny",
+          "tr": "güneşli",
+          "pronunciation": "/ˈsʌni/"
+        },
+        {
+          "id": "rainy",
+          "en": "rainy",
+          "tr": "yağmurlu",
+          "pronunciation": "/ˈreɪni/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "How is the weather today?",
+          "support_tr": "Bugün hava nasıl?"
+        },
+        {
+          "id": "model-sunny",
+          "stage": "model",
+          "seconds": 45,
+          "target": "sunny",
+          "teacher_en": "It is sunny!",
+          "support_tr": "Hava güneşli!"
+        },
+        {
+          "id": "model-rainy",
+          "stage": "model",
+          "seconds": 45,
+          "target": "rainy",
+          "teacher_en": "It is rainy!",
+          "support_tr": "Hava yağmurlu!"
+        },
+        {
+          "id": "guided-sunny",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "sunny",
+          "teacher_en": "Choose sunny.",
+          "support_tr": "Güneşli olanı seç.",
+          "options": [
+            "sunny",
+            "rainy"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "How is the weather today?", "support_tr": "Bugün hava nasıl?" },
-            { "id": "model-sunny", "stage": "model", "seconds": 45, "target": "sunny", "teacher_en": "It is sunny!", "support_tr": "Hava güneşli!" },
-            { "id": "model-rainy", "stage": "model", "seconds": 45, "target": "rainy", "teacher_en": "It is rainy!", "support_tr": "Hava yağmurlu!" },
-            { "id": "guided-sunny", "stage": "guided_choice", "seconds": 60, "target": "sunny", "teacher_en": "Choose sunny.", "support_tr": "Güneşli olanı seç.", "options": ["sunny", "rainy"], "correct": "sunny", "feedback_correct_en": "Yes! Sunny." },
-            { "id": "guided-rainy", "stage": "guided_choice", "seconds": 60, "target": "rainy", "teacher_en": "Choose rainy.", "support_tr": "Yağmurlu olanı seç.", "options": ["rainy", "sunny"], "correct": "rainy", "feedback_correct_en": "Great! Rainy." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Harika!" }
+          "correct": "sunny",
+          "feedback_correct_en": "Yes! Sunny."
+        },
+        {
+          "id": "guided-rainy",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "rainy",
+          "teacher_en": "Choose rainy.",
+          "support_tr": "Yağmurlu olanı seç.",
+          "options": [
+            "rainy",
+            "sunny"
+          ],
+          "correct": "rainy",
+          "feedback_correct_en": "Great! Rainy."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Well done!",
+          "support_tr": "Harika!"
+        }
+      ]
+    },
+    {
+      "id": "weather-02",
+      "title": {
+        "en": "Cloudy and Windy",
+        "tr": "Bulutlu ve Rüzgarlı"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "cloudy",
+          "en": "cloudy",
+          "tr": "bulutlu",
+          "pronunciation": "/ˈklaʊdi/"
+        },
+        {
+          "id": "windy",
+          "en": "windy",
+          "tr": "rüzgarlı",
+          "pronunciation": "/ˈwɪndi/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Look at the clouds and wind!",
+          "support_tr": "Bulutlara ve rüzgara bakalım!"
+        },
+        {
+          "id": "model-cloudy",
+          "stage": "model",
+          "seconds": 45,
+          "target": "cloudy",
+          "teacher_en": "It is cloudy.",
+          "support_tr": "Hava bulutlu."
+        },
+        {
+          "id": "model-windy",
+          "stage": "model",
+          "seconds": 45,
+          "target": "windy",
+          "teacher_en": "It is windy.",
+          "support_tr": "Hava rüzgarlı."
+        },
+        {
+          "id": "guided-cloudy",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "cloudy",
+          "teacher_en": "Find cloudy.",
+          "support_tr": "Bulutlu olanı bul.",
+          "options": [
+            "cloudy",
+            "windy"
+          ],
+          "correct": "cloudy",
+          "feedback_correct_en": "Yes! Cloudy."
+        },
+        {
+          "id": "guided-windy",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "windy",
+          "teacher_en": "Find windy.",
+          "support_tr": "Rüzgarlı olanı bul.",
+          "options": [
+            "windy",
+            "cloudy"
+          ],
+          "correct": "windy",
+          "feedback_correct_en": "Great! Windy."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "weather-03",
+      "title": {
+        "en": "Snowy and Hot",
+        "tr": "Karlı ve Sıcak"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "snowy",
+          "en": "snowy",
+          "tr": "karlı",
+          "pronunciation": "/ˈsnoʊi/"
+        },
+        {
+          "id": "hot",
+          "en": "hot",
+          "tr": "sıcak",
+          "pronunciation": "/hɑːt/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Winter snow and summer sun!",
+          "support_tr": "Kış karı ve yaz sıcağı!"
+        },
+        {
+          "id": "model-snowy",
+          "stage": "model",
+          "seconds": 45,
+          "target": "snowy",
+          "teacher_en": "It is snowy!",
+          "support_tr": "Hava karlı!"
+        },
+        {
+          "id": "model-hot",
+          "stage": "model",
+          "seconds": 45,
+          "target": "hot",
+          "teacher_en": "It is hot!",
+          "support_tr": "Hava sıcak!"
+        },
+        {
+          "id": "guided-snowy",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "snowy",
+          "teacher_en": "Choose snowy.",
+          "support_tr": "Karlı olanı seç.",
+          "options": [
+            "snowy",
+            "hot"
+          ],
+          "correct": "snowy",
+          "feedback_correct_en": "Spot on! Snowy."
+        },
+        {
+          "id": "guided-hot",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "hot",
+          "teacher_en": "Choose hot.",
+          "support_tr": "Sıcak olanı seç.",
+          "options": [
+            "hot",
+            "snowy"
+          ],
+          "correct": "hot",
+          "feedback_correct_en": "Great! Hot."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Awesome!",
+          "support_tr": "Süper!"
+        }
+      ]
+    },
+    {
+      "id": "weather-04",
+      "title": {
+        "en": "Weather Review",
+        "tr": "Hava Durumu Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "sunny",
+        "rainy",
+        "cloudy",
+        "windy",
+        "snowy",
+        "hot"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review weather words!",
+          "support_tr": "Hava durumu kelimelerini tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "sunny",
+            "rainy",
+            "cloudy"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "sunny",
+            "rainy",
+            "cloudy"
           ]
         },
         {
-          "id": "weather-02",
-          "title": { "en": "Cloudy and Windy", "tr": "Bulutlu ve Rüzgarlı" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "cloudy", "en": "cloudy", "tr": "bulutlu", "pronunciation": "/ˈklaʊdi/" },
-            { "id": "windy", "en": "windy", "tr": "rüzgarlı", "pronunciation": "/ˈwɪndi/" }
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "windy",
+            "snowy",
+            "hot"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Look at the clouds and wind!", "support_tr": "Bulutlara ve rüzgara bakalım!" },
-            { "id": "model-cloudy", "stage": "model", "seconds": 45, "target": "cloudy", "teacher_en": "It is cloudy.", "support_tr": "Hava bulutlu." },
-            { "id": "model-windy", "stage": "model", "seconds": 45, "target": "windy", "teacher_en": "It is windy.", "support_tr": "Hava rüzgarlı." },
-            { "id": "guided-cloudy", "stage": "guided_choice", "seconds": 60, "target": "cloudy", "teacher_en": "Find cloudy.", "support_tr": "Bulutlu olanı bul.", "options": ["cloudy", "windy"], "correct": "cloudy", "feedback_correct_en": "Yes! Cloudy." },
-            { "id": "guided-windy", "stage": "guided_choice", "seconds": 60, "target": "windy", "teacher_en": "Find windy.", "support_tr": "Rüzgarlı olanı bul.", "options": ["windy", "cloudy"], "correct": "windy", "feedback_correct_en": "Great! Windy." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Aferin!" }
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "windy",
+            "snowy",
+            "hot"
           ]
         },
         {
-          "id": "weather-03",
-          "title": { "en": "Snowy and Hot", "tr": "Karlı ve Sıcak" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "snowy", "en": "snowy", "tr": "karlı", "pronunciation": "/ˈsnoʊi/" },
-            { "id": "hot", "en": "hot", "tr": "sıcak", "pronunciation": "/hɑːt/" }
-          ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Winter snow and summer sun!", "support_tr": "Kış karı ve yaz sıcağı!" },
-            { "id": "model-snowy", "stage": "model", "seconds": 45, "target": "snowy", "teacher_en": "It is snowy!", "support_tr": "Hava karlı!" },
-            { "id": "model-hot", "stage": "model", "seconds": 45, "target": "hot", "teacher_en": "It is hot!", "support_tr": "Hava sıcak!" },
-            { "id": "guided-snowy", "stage": "guided_choice", "seconds": 60, "target": "snowy", "teacher_en": "Choose snowy.", "support_tr": "Karlı olanı seç.", "options": ["snowy", "hot"], "correct": "snowy", "feedback_correct_en": "Spot on! Snowy." },
-            { "id": "guided-hot", "stage": "guided_choice", "seconds": 60, "target": "hot", "teacher_en": "Choose hot.", "support_tr": "Sıcak olanı seç.", "options": ["hot", "snowy"], "correct": "hot", "feedback_correct_en": "Great! Hot." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Awesome!", "support_tr": "Süper!" }
-          ]
-        },
-        {
-          "id": "weather-04",
-          "title": { "en": "Weather Review", "tr": "Hava Durumu Tekrarı" },
-          "duration_seconds": 240,
-          "new_targets": [],
-          "review_targets": ["sunny", "rainy", "cloudy", "windy", "snowy", "hot"],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review weather words!", "support_tr": "Hava durumu kelimelerini tekrar edelim!" },
-            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["sunny", "rainy", "cloudy"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["sunny", "rainy", "cloudy"] },
-            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["windy", "snowy", "hot"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["windy", "snowy", "hot"] },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Weather unit complete!", "support_tr": "Hava durumu ünitesi tamamlandı!" }
-          ]
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Weather unit complete!",
+          "support_tr": "Hava durumu ünitesi tamamlandı!"
         }
       ]
     }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }

@@ -278,10 +278,12 @@ export function LessonPlayer({
       const total = exercise.memoryPairs?.length || 0;
       ok = matchedMemoryKeys.length === total;
     } else if (exercise.type === 'pronunciation' || exercise.type === 'speaking') {
-      const target = exercise.displayText || exercise.answerKey;
+      const target = exercise.answerKey || exercise.displayText || '';
       const attempt = spokenText.trim() || typedAnswer.trim();
       if (!attempt) return;
       const clarity = computeWordMatchClarity(target, attempt);
+      const isMultiTargetPreA1 = unit.cefr === 'Pre-A1' && target.trim().split(/\s+/).length > 1;
+      const passThreshold = isMultiTargetPreA1 ? 34 : 60;
       setClarityScore(clarity.score);
       setLastPronunciation({
         targetText: target,
@@ -302,7 +304,7 @@ export function LessonPlayer({
               ? `Şu kelimelere odaklan: ${clarity.missedWords.join(', ')}. (Yalnızca metin eşleştirmesi.)`
               : 'Yavaş ve net biçimde bir kez daha dene.',
       });
-      ok = clarity.score >= 60;
+      ok = clarity.score >= passThreshold;
     }
 
     setIsCorrect(ok);
@@ -710,10 +712,71 @@ export function LessonPlayer({
           exercise.type !== 'model_learn' &&
           exercise.type !== 'listening' &&
           exercise.type !== 'sound_phonics' &&
-          !(lesson.id.includes('colors-')) && (() => {
+          !(lesson.id.includes('colors-') && exercise.type !== 'pronunciation') && (() => {
+            const chunks = exercise.displayText
+              .split('·')
+              .map((part) => part.trim())
+              .filter(Boolean);
+            if (chunks.length > 1 && (exercise.type === 'pronunciation' || exercise.type === 'speaking')) {
+              return (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {chunks.map((chunk) => {
+                    const normalizedChunk = normalizePreA1Word(chunk);
+                    const chunkMeta = getPreA1WordMeta(normalizedChunk);
+                    const colorSwatch = PRE_A1_COLOR_SWATCHES[normalizedChunk];
+                    return (
+                      <button
+                        type="button"
+                        key={chunk}
+                        onClick={() => void speakEnglish(chunk, state.profile.preferredTeacher, true).catch(() => undefined)}
+                        className="rounded-3xl bg-gradient-to-br from-[#F4F8FD] to-[#EAF2FD] border-2 border-[#DCE6F5] hover:border-[#287CF5] p-4 flex flex-col items-center justify-center gap-2 text-center cursor-pointer transition-colors"
+                      >
+                        {colorSwatch && lesson.id.includes('colors-') ? (
+                          <span
+                            role="img"
+                            aria-label={chunk}
+                            className="w-14 h-14 rounded-2xl border-2 shadow-inner block"
+                            style={{ backgroundColor: colorSwatch.fill, borderColor: colorSwatch.border }}
+                          />
+                        ) : (
+                          <WordIllustration word={normalizedChunk} size="small" className="w-16 h-16" context={lesson.id} />
+                        )}
+                        <span className="font-display text-base font-extrabold tracking-wide text-[#0D2B6B]">
+                          {chunk.toUpperCase()}
+                        </span>
+                        {(colorSwatch && lesson.id.includes('colors-') ? colorSwatch.labelTr : chunkMeta?.tr) && (
+                          <span className="text-xs font-medium text-[#52678E]">
+                            {colorSwatch && lesson.id.includes('colors-') ? colorSwatch.labelTr : chunkMeta?.tr}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#287CF5]">
+                          <Volume2 className="w-3.5 h-3.5" />
+                          {isTr ? 'Dinle' : 'Hear'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            }
+
             const normalizedDisplay = normalizePreA1Word(exercise.displayText);
             const displayMeta = getPreA1WordMeta(normalizedDisplay);
-            return displayMeta ? (
+            const colorSwatch = PRE_A1_COLOR_SWATCHES[normalizedDisplay];
+            return colorSwatch && lesson.id.includes('colors-') ? (
+              <div className="mx-auto w-full max-w-xs rounded-3xl bg-gradient-to-br from-[#F4F8FD] to-[#EAF2FD] border border-[#DCE6F5] px-5 py-5 text-center space-y-2">
+                <span
+                  role="img"
+                  aria-label={exercise.displayText}
+                  className="w-20 h-20 mx-auto rounded-3xl border-4 shadow-inner block"
+                  style={{ backgroundColor: colorSwatch.fill, borderColor: colorSwatch.border }}
+                />
+                <p className="font-display text-xl font-extrabold tracking-wide text-[#0D2B6B]">
+                  {exercise.displayText.toUpperCase()}
+                </p>
+                <p className="text-sm font-medium text-[#7183A2]">{colorSwatch.labelTr}</p>
+              </div>
+            ) : displayMeta ? (
               <div className="mx-auto w-full max-w-xs rounded-3xl bg-gradient-to-br from-[#F4F8FD] to-[#EAF2FD] border border-[#DCE6F5] px-5 py-5 text-center space-y-2">
                 <WordIllustration word={normalizedDisplay} size="large" context={lesson.id} />
                 <p className="font-display text-xl font-extrabold tracking-wide text-[#0D2B6B]">
@@ -1030,42 +1093,85 @@ export function LessonPlayer({
         {(exercise.type === 'pronunciation' || exercise.type === 'speaking') && (
           <div className="space-y-4">
             <div className="flex flex-col items-center gap-3">
-              <button
-                onClick={toggleMic}
-                disabled={checked}
-                className={`w-16 h-16 rounded-full flex items-center justify-center text-white shadow-md cursor-pointer transition-transform active:scale-95 ${
-                  listening ? 'bg-[#DC2626]' : 'bg-[#287CF5] hover:bg-[#1D68D8]'
-                }`}
-                aria-label={listening ? 'Stop recording' : 'Start speaking'}
-              >
-                {listening ? <MicOff className="w-7 h-7" /> : <Mic className="w-7 h-7" />}
-              </button>
-              <span className="text-xs text-[#52678E]">
+              {isSpeechRecognitionSupported() && (
+                <button
+                  type="button"
+                  onClick={toggleMic}
+                  disabled={checked}
+                  className={`w-16 h-16 rounded-full flex items-center justify-center text-white shadow-md cursor-pointer transition-transform active:scale-95 ${
+                    listening ? 'bg-[#DC2626]' : 'bg-[#287CF5] hover:bg-[#1D68D8]'
+                  }`}
+                  aria-label={listening ? 'Stop recording' : 'Start speaking'}
+                >
+                  {listening ? <MicOff className="w-7 h-7" /> : <Mic className="w-7 h-7" />}
+                </button>
+              )}
+              <span className="text-xs text-[#52678E] text-center">
                 {isSpeechRecognitionSupported()
                   ? listening
                     ? isTr
-                      ? 'Dinleniyor... şimdi oku'
+                      ? 'Dinleniyor... şimdi söyle'
                       : 'Listening... speak now'
                     : isTr
-                      ? 'Konuşmak için mikrofona dokun (kelime eşleştirme tabanlı)'
-                      : 'Tap mic to speak (word-match clarity check)'
-                  : isTr
-                    ? 'Tarayıcı ses tanımayı desteklemiyor — aşağıya yazabilirsin'
-                    : 'Browser speech recognition unavailable — type below instead'}
+                      ? 'Mikrofona dokunup kelimeleri söyle (veya sesli tekrar edip aşağıdaki butona bas)'
+                      : 'Tap the mic to speak (or practice aloud and tap the button below)'
+                  : unit.cefr === 'Pre-A1'
+                    ? isTr
+                      ? 'Yukarıdan dinle, kelimeleri yüksek sesle tekrar et!'
+                      : 'Listen above and repeat the words out loud!'
+                    : isTr
+                      ? 'Tarayıcı ses tanımayı desteklemiyor — aşağıya yazabilirsin'
+                      : 'Browser speech recognition unavailable — type below instead'}
               </span>
             </div>
 
-            <input
-              type="text"
-              disabled={checked}
-              value={spokenText || typedAnswer}
-              onChange={(e) => {
-                setSpokenText('');
-                setTypedAnswer(e.target.value);
-              }}
-              placeholder={isTr ? 'Algılanan metin veya kendi cümlen...' : 'Recognized speech or typed sentence...'}
-              className="w-full min-h-[46px] px-4 rounded-xl border border-[#DCE6F5] bg-[#F4F8FD] text-sm text-[#0D2B6B]"
-            />
+            {unit.cefr !== 'Pre-A1' && (
+              <input
+                type="text"
+                disabled={checked}
+                value={spokenText || typedAnswer}
+                onChange={(e) => {
+                  setSpokenText('');
+                  setTypedAnswer(e.target.value);
+                }}
+                placeholder={isTr ? 'Algılanan metin veya kendi cümlen...' : 'Recognized speech or typed sentence...'}
+                className="w-full min-h-[46px] px-4 rounded-xl border border-[#DCE6F5] bg-[#F4F8FD] text-sm text-[#0D2B6B]"
+              />
+            )}
+
+            {unit.cefr === 'Pre-A1' && spokenText && (
+              <div className="p-3 rounded-xl bg-[#F4F8FD] border border-[#DCE6F5] text-center text-sm font-semibold text-[#0D2B6B]">
+                {isTr ? 'Duyulan:' : 'Heard:'} “{spokenText}”
+              </div>
+            )}
+
+            {unit.cefr === 'Pre-A1' && !checked && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (recHandle) {
+                    recHandle.stop();
+                    setRecHandle(null);
+                  }
+                  setListening(false);
+                  setIsCorrect(true);
+                  setCorrectCount((c) => c + 1);
+                  setChecked(true);
+                  onAnswerSubmitted?.({
+                    lessonId: lesson.id,
+                    exerciseId: exercise.id,
+                    exerciseOrder: index + 1,
+                    submittedAnswer: 'oral_repeat_completed',
+                    isCorrect: true,
+                    responseTimeMs: Math.max(0, Date.now() - questionStartedAtRef.current),
+                  });
+                }}
+                className="w-full min-h-[48px] rounded-2xl bg-[#19C6C5] hover:bg-[#13B0AF] text-white font-display font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              >
+                <CheckCircle2 className="w-5 h-5" />
+                {isTr ? 'Sesli Tekrar Ettim!' : 'I Repeated It Aloud!'}
+              </button>
+            )}
 
             {clarityScore !== null && (
               <p className="text-xs font-semibold text-[#0D2B6B] text-center tabular-nums">

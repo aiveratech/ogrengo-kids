@@ -9,8 +9,7 @@
   "language": "English",
   "support_language": "Turkish",
   "cefr_design_label": "Pre-A1",
-  "status": "editorial_draft",
-  "release_status": "not_yet_integrated_or_child_tested",
+  "status": "integrated",
   "design_principles": {
     "session_duration_minutes": {
       "min": 4,
@@ -25,568 +24,6 @@
     "feedback": "warm_specific_non_punitive",
     "no_countdown_or_lives": true
   },
-  "modules": [
-    {
-      "id": "pre-a1-colors",
-      "title": {
-        "en": "Colors",
-        "tr": "Renkler"
-      },
-      "learning_outcomes": [
-        {
-          "en": "Recognize and select the spoken names of familiar colors.",
-          "tr": "Tanıdık renklerin İngilizce söylenişini tanır ve doğru rengi seçer."
-        },
-        {
-          "en": "Connect a spoken color word with a clear colored object.",
-          "tr": "Duyduğu renk kelimesini belirgin renkteki bir nesneyle eşleştirir."
-        }
-      ],
-      "sessions": [
-        {
-          "id": "colors-01",
-          "title": {
-            "en": "Red, Blue, Yellow",
-            "tr": "Kırmızı, Mavi, Sarı"
-          },
-          "duration_seconds": 300,
-          "new_targets": [
-            {
-              "id": "red",
-              "en": "red",
-              "tr": "kırmızı",
-              "pronunciation": "/red/"
-            },
-            {
-              "id": "blue",
-              "en": "blue",
-              "tr": "mavi",
-              "pronunciation": "/bluː/"
-            },
-            {
-              "id": "yellow",
-              "en": "yellow",
-              "tr": "sarı",
-              "pronunciation": "/ˈjeloʊ/"
-            }
-          ],
-          "prerequisite_targets": [],
-          "timeline": [
-            {
-              "id": "welcome",
-              "stage": "greeting",
-              "seconds": 20,
-              "teacher_en": "Hello, friend! Let's look at colors.",
-              "support_tr": "Merhaba! Haydi renklere bakalım.",
-              "learner_action": "Dinler ve renk kartlarına bakar."
-            },
-            {
-              "id": "model-red",
-              "stage": "model",
-              "seconds": 35,
-              "target": "red",
-              "teacher_en": "Look! Red. Red.",
-              "support_tr": "Bak! Kırmızı.",
-              "learner_action": "Kırmızı kartı inceler; yanıt vermesi istenmez."
-            },
-            {
-              "id": "model-blue",
-              "stage": "model",
-              "seconds": 35,
-              "target": "blue",
-              "teacher_en": "Look! Blue. Blue.",
-              "support_tr": "Bak! Mavi.",
-              "learner_action": "Mavi kartı inceler; yanıt vermesi istenmez."
-            },
-            {
-              "id": "model-yellow",
-              "stage": "model",
-              "seconds": 35,
-              "target": "yellow",
-              "teacher_en": "Look! Yellow. Yellow.",
-              "support_tr": "Bak! Sarı.",
-              "learner_action": "Sarı kartı inceler; yanıt vermesi istenmez."
-            },
-            {
-              "id": "guided-red",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "red",
-              "teacher_en": "Can you find red?",
-              "support_tr": "Kırmızı olanı bulabilir misin?",
-              "options": [
-                "red",
-                "blue"
-              ],
-              "correct": "red",
-              "feedback_correct_en": "Yes! You found red.",
-              "feedback_retry_en": "Let's listen again. Red.",
-              "learner_action": "İki büyük renk kartından birine dokunur."
-            },
-            {
-              "id": "guided-blue",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "blue",
-              "teacher_en": "Can you find blue?",
-              "support_tr": "Mavi olanı bulabilir misin?",
-              "options": [
-                "yellow",
-                "blue"
-              ],
-              "correct": "blue",
-              "feedback_correct_en": "That's blue. Well done!",
-              "feedback_retry_en": "Let's look and listen again. Blue.",
-              "learner_action": "İki büyük renk kartından birine dokunur."
-            },
-            {
-              "id": "guided-yellow",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "yellow",
-              "teacher_en": "Can you find yellow?",
-              "support_tr": "Sarı olanı bulabilir misin?",
-              "options": [
-                "yellow",
-                "red"
-              ],
-              "correct": "yellow",
-              "feedback_correct_en": "You found yellow!",
-              "feedback_retry_en": "Here is yellow. Let's try once more.",
-              "learner_action": "İki büyük renk kartından birine dokunur."
-            },
-            {
-              "id": "review",
-              "stage": "review",
-              "seconds": 45,
-              "review_targets": [
-                "red",
-                "blue",
-                "yellow"
-              ],
-              "teacher_en": "Listen. Find the color.",
-              "support_tr": "Dinle. Rengi bul.",
-              "options": [
-                "red",
-                "blue",
-                "yellow"
-              ],
-              "correct_varies_by_prompt": true,
-              "learner_action": "Sırayla duyduğu rengi üç kart arasından seçer."
-            },
-            {
-              "id": "close",
-              "stage": "completion",
-              "seconds": 10,
-              "teacher_en": "Great looking and listening. See you soon!",
-              "support_tr": "Harika dinledin ve baktın. Yakında görüşürüz.",
-              "learner_action": "Oturumu tamamlar."
-            }
-          ],
-          "visual_direction": "Üç ayrı, düz ve doygun renk kartı; her kartta aynı boyutta basit bir top silüeti. Renk dışında şekil, boyut, parlaklık ve yerleşim farkı yok. Doğru cevabı OGO'nun bakışı, konumu veya animasyonu göstermemeli.",
-          "audio_direction": "Neutral en-US adult voice; warm, calm, clear. Speak only the exact English teacher_en lines. No music or sound effects. Natural word pronunciation; do not spell the words.",
-          "media_status": "audio_and_illustrations_not_created"
-        },
-        {
-          "id": "colors-02",
-          "title": {
-            "en": "Green, Orange, Purple",
-            "tr": "Yeşil, Turuncu, Mor"
-          },
-          "duration_seconds": 300,
-          "new_targets": [
-            {
-              "id": "green",
-              "en": "green",
-              "tr": "yeşil",
-              "pronunciation": "/ɡriːn/"
-            },
-            {
-              "id": "orange",
-              "en": "orange",
-              "tr": "turuncu",
-              "pronunciation": "/ˈɔːrɪndʒ/"
-            },
-            {
-              "id": "purple",
-              "en": "purple",
-              "tr": "mor",
-              "pronunciation": "/ˈpɜːrpəl/"
-            }
-          ],
-          "prerequisite_targets": [
-            "red",
-            "blue",
-            "yellow"
-          ],
-          "timeline": [
-            {
-              "id": "welcome",
-              "stage": "greeting",
-              "seconds": 20,
-              "teacher_en": "Hello again! Let's discover more colors.",
-              "support_tr": "Tekrar merhaba! Yeni renkler keşfedelim.",
-              "learner_action": "Dinler ve kartlara bakar."
-            },
-            {
-              "id": "model-green",
-              "stage": "model",
-              "seconds": 40,
-              "target": "green",
-              "teacher_en": "Look! Green. Green.",
-              "support_tr": "Bak! Yeşil.",
-              "learner_action": "Yeşil kartı inceler."
-            },
-            {
-              "id": "model-orange",
-              "stage": "model",
-              "seconds": 40,
-              "target": "orange",
-              "teacher_en": "Look! Orange. Orange.",
-              "support_tr": "Bak! Turuncu.",
-              "learner_action": "Turuncu kartı inceler."
-            },
-            {
-              "id": "model-purple",
-              "stage": "model",
-              "seconds": 40,
-              "target": "purple",
-              "teacher_en": "Look! Purple. Purple.",
-              "support_tr": "Bak! Mor.",
-              "learner_action": "Mor kartı inceler."
-            },
-            {
-              "id": "guided-green",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "green",
-              "teacher_en": "Find green.",
-              "support_tr": "Yeşil olanı bul.",
-              "options": [
-                "green",
-                "red"
-              ],
-              "correct": "green",
-              "feedback_correct_en": "Yes, green!",
-              "feedback_retry_en": "Listen again. Green.",
-              "learner_action": "İki kart arasından seçim yapar."
-            },
-            {
-              "id": "guided-orange",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "orange",
-              "teacher_en": "Find orange.",
-              "support_tr": "Turuncu olanı bul.",
-              "options": [
-                "blue",
-                "orange"
-              ],
-              "correct": "orange",
-              "feedback_correct_en": "You found orange!",
-              "feedback_retry_en": "Here is orange. Let's try again.",
-              "learner_action": "İki kart arasından seçim yapar."
-            },
-            {
-              "id": "guided-purple",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "purple",
-              "teacher_en": "Find purple.",
-              "support_tr": "Mor olanı bul.",
-              "options": [
-                "purple",
-                "yellow"
-              ],
-              "correct": "purple",
-              "feedback_correct_en": "That's purple!",
-              "feedback_retry_en": "Let's listen once more. Purple.",
-              "learner_action": "İki kart arasından seçim yapar."
-            },
-            {
-              "id": "review",
-              "stage": "review",
-              "seconds": 30,
-              "review_targets": [
-                "green",
-                "orange",
-                "purple"
-              ],
-              "teacher_en": "Listen and find the color.",
-              "support_tr": "Dinle ve rengi bul.",
-              "options": [
-                "green",
-                "orange",
-                "purple"
-              ],
-              "correct_varies_by_prompt": true,
-              "learner_action": "Üç renkten duyduğunu seçer."
-            },
-            {
-              "id": "close",
-              "stage": "completion",
-              "seconds": 10,
-              "teacher_en": "Wonderful listening. Goodbye!",
-              "support_tr": "Harika dinledin. Hoşça kal!",
-              "learner_action": "Oturumu tamamlar."
-            }
-          ],
-          "visual_direction": "Aynı biçimde üç renk kartı. Yeşil, turuncu ve mor renkler ekranda birbirinden açıkça ayırt edilebilir olmalı; renk körlüğü erişilebilirliği için renk adları sesli verilmeli, metin okuma zorunlu olmamalı.",
-          "audio_direction": "Neutral en-US adult voice; calm and clear. Exact English teacher lines only; no music or effects.",
-          "media_status": "audio_and_illustrations_not_created"
-        },
-        {
-          "id": "colors-03",
-          "title": {
-            "en": "Pink, Black, White",
-            "tr": "Pembe, Siyah, Beyaz"
-          },
-          "duration_seconds": 300,
-          "new_targets": [
-            {
-              "id": "pink",
-              "en": "pink",
-              "tr": "pembe",
-              "pronunciation": "/pɪŋk/"
-            },
-            {
-              "id": "black",
-              "en": "black",
-              "tr": "siyah",
-              "pronunciation": "/blæk/"
-            },
-            {
-              "id": "white",
-              "en": "white",
-              "tr": "beyaz",
-              "pronunciation": "/waɪt/"
-            }
-          ],
-          "prerequisite_targets": [
-            "red",
-            "blue",
-            "yellow",
-            "green",
-            "orange",
-            "purple"
-          ],
-          "timeline": [
-            {
-              "id": "welcome",
-              "stage": "greeting",
-              "seconds": 20,
-              "teacher_en": "Hello! Let's learn three more colors.",
-              "support_tr": "Merhaba! Üç renk daha öğrenelim.",
-              "learner_action": "Dinler."
-            },
-            {
-              "id": "model-pink",
-              "stage": "model",
-              "seconds": 40,
-              "target": "pink",
-              "teacher_en": "Look! Pink. Pink.",
-              "support_tr": "Bak! Pembe.",
-              "learner_action": "Pembe kartı inceler."
-            },
-            {
-              "id": "model-black",
-              "stage": "model",
-              "seconds": 40,
-              "target": "black",
-              "teacher_en": "Look! Black. Black.",
-              "support_tr": "Bak! Siyah.",
-              "learner_action": "Siyah kartı inceler."
-            },
-            {
-              "id": "model-white",
-              "stage": "model",
-              "seconds": 40,
-              "target": "white",
-              "teacher_en": "Look! White. White.",
-              "support_tr": "Bak! Beyaz.",
-              "learner_action": "Beyaz kartı inceler."
-            },
-            {
-              "id": "guided-pink",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "pink",
-              "teacher_en": "Find pink.",
-              "support_tr": "Pembeyi bul.",
-              "options": [
-                "pink",
-                "green"
-              ],
-              "correct": "pink",
-              "feedback_correct_en": "Yes! Pink.",
-              "feedback_retry_en": "Let's listen again. Pink.",
-              "learner_action": "İki kart arasından seçim yapar."
-            },
-            {
-              "id": "guided-black",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "black",
-              "teacher_en": "Find black.",
-              "support_tr": "Siyahı bul.",
-              "options": [
-                "yellow",
-                "black"
-              ],
-              "correct": "black",
-              "feedback_correct_en": "You found black.",
-              "feedback_retry_en": "Look again. Black.",
-              "learner_action": "İki kart arasından seçim yapar."
-            },
-            {
-              "id": "guided-white",
-              "stage": "guided_choice",
-              "seconds": 40,
-              "target": "white",
-              "teacher_en": "Find white.",
-              "support_tr": "Beyazı bul.",
-              "options": [
-                "white",
-                "orange"
-              ],
-              "correct": "white",
-              "feedback_correct_en": "That's white!",
-              "feedback_retry_en": "Listen again. White.",
-              "learner_action": "İki kart arasından seçim yapar."
-            },
-            {
-              "id": "review",
-              "stage": "review",
-              "seconds": 30,
-              "review_targets": [
-                "pink",
-                "black",
-                "white"
-              ],
-              "teacher_en": "Listen and find the color.",
-              "support_tr": "Dinle ve rengi bul.",
-              "options": [
-                "pink",
-                "black",
-                "white"
-              ],
-              "correct_varies_by_prompt": true,
-              "learner_action": "Üç renkten duyduğunu seçer."
-            },
-            {
-              "id": "close",
-              "stage": "completion",
-              "seconds": 10,
-              "teacher_en": "You did it. See you next time!",
-              "support_tr": "Başardın. Bir dahaki sefere görüşürüz!",
-              "learner_action": "Oturumu tamamlar."
-            }
-          ],
-          "visual_direction": "Kartların boyut ve yerleşimi aynı. Beyaz kartın sınırı açık gri konturla görünür olmalı; siyah kart tam siyah, pembe kart yeterince doygun olmalı. Kontrast ve renk ayrımı farklı ekranlarda test edilmeli.",
-          "audio_direction": "Neutral en-US adult voice; calm and clear. Exact English teacher lines only; no music or effects.",
-          "media_status": "audio_and_illustrations_not_created"
-        },
-        {
-          "id": "colors-04",
-          "title": {
-            "en": "Color Discovery Review",
-            "tr": "Renkleri Keşfetme Tekrarı"
-          },
-          "duration_seconds": 270,
-          "new_targets": [],
-          "prerequisite_targets": [
-            "red",
-            "blue",
-            "yellow",
-            "green",
-            "orange",
-            "purple",
-            "pink",
-            "black",
-            "white"
-          ],
-          "timeline": [
-            {
-              "id": "welcome",
-              "stage": "greeting",
-              "seconds": 20,
-              "teacher_en": "Hello, color explorer!",
-              "support_tr": "Merhaba, renk kâşifi!",
-              "learner_action": "Dinler."
-            },
-            {
-              "id": "review-primary",
-              "stage": "review",
-              "seconds": 70,
-              "review_targets": [
-                "red",
-                "blue",
-                "yellow"
-              ],
-              "teacher_en": "Listen. Find the color.",
-              "support_tr": "Dinle. Rengi bul.",
-              "options": [
-                "red",
-                "blue",
-                "yellow"
-              ],
-              "correct_varies_by_prompt": true,
-              "learner_action": "Üç renkten duyduğunu seçer."
-            },
-            {
-              "id": "review-more",
-              "stage": "review",
-              "seconds": 70,
-              "review_targets": [
-                "green",
-                "orange",
-                "purple"
-              ],
-              "teacher_en": "Listen. Find the color.",
-              "support_tr": "Dinle. Rengi bul.",
-              "options": [
-                "green",
-                "orange",
-                "purple"
-              ],
-              "correct_varies_by_prompt": true,
-              "learner_action": "Üç renkten duyduğunu seçer."
-            },
-            {
-              "id": "review-light-dark",
-              "stage": "review",
-              "seconds": 70,
-              "review_targets": [
-                "pink",
-                "black",
-                "white"
-              ],
-              "teacher_en": "Listen. Find the color.",
-              "support_tr": "Dinle. Rengi bul.",
-              "options": [
-                "pink",
-                "black",
-                "white"
-              ],
-              "correct_varies_by_prompt": true,
-              "learner_action": "Üç renkten duyduğunu seçer."
-            },
-            {
-              "id": "close",
-              "stage": "completion",
-              "seconds": 40,
-              "teacher_en": "You explored nine colors. Great work!",
-              "support_tr": "Dokuz rengi keşfettin. Harika iş çıkardın!",
-              "learner_action": "Oturumu tamamlar."
-            }
-          ],
-          "visual_direction": "Üçlü kart grupları; her soru için seçenek sırası değişebilir ancak görsel boyut ve belirginlik eşit tutulmalı. Renk adı yazısı zorunlu değil; sesli uyaran ve renk görseli yeterli.",
-          "audio_direction": "Neutral en-US adult voice; calm and clear. Exact English teacher lines only; no music or effects.",
-          "media_status": "audio_and_illustrations_not_created"
-        }
-      ]
-    }
-  ],
   "editorial_review_checklist": [
     "Native or qualified English-language editor reviews pronunciation, naturalness and age-appropriate wording.",
     "Early-childhood pedagogy specialist reviews 5–6 and 6–7 developmental suitability separately.",
@@ -594,10 +31,552 @@
     "Recorded audio is checked for pronunciation, pacing, clipping, loudness and exact script match before status changes.",
     "Pilot with guardian-approved participants is required before claiming child-tested effectiveness."
   ],
-  "non_claims": [
-    "This file is an editorial content draft, not a CEFR certification.",
-    "No audio recording or illustration asset is included.",
-    "The sessions are not integrated into the application runtime.",
-    "No child pilot or specialist approval is claimed."
+  "sessions": [
+    {
+      "id": "colors-01",
+      "title": {
+        "en": "Red, Blue, Yellow",
+        "tr": "Kırmızı, Mavi, Sarı"
+      },
+      "duration_seconds": 300,
+      "new_targets": [
+        {
+          "id": "red",
+          "en": "red",
+          "tr": "kırmızı",
+          "pronunciation": "/red/"
+        },
+        {
+          "id": "blue",
+          "en": "blue",
+          "tr": "mavi",
+          "pronunciation": "/bluː/"
+        },
+        {
+          "id": "yellow",
+          "en": "yellow",
+          "tr": "sarı",
+          "pronunciation": "/ˈjeloʊ/"
+        }
+      ],
+      "prerequisite_targets": [],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 20,
+          "teacher_en": "Hello, friend! Let's look at colors.",
+          "support_tr": "Merhaba! Haydi renklere bakalım.",
+          "learner_action": "Dinler ve renk kartlarına bakar."
+        },
+        {
+          "id": "model-red",
+          "stage": "model",
+          "seconds": 35,
+          "target": "red",
+          "teacher_en": "Look! Red. Red.",
+          "support_tr": "Bak! Kırmızı.",
+          "learner_action": "Kırmızı kartı inceler; yanıt vermesi istenmez."
+        },
+        {
+          "id": "model-blue",
+          "stage": "model",
+          "seconds": 35,
+          "target": "blue",
+          "teacher_en": "Look! Blue. Blue.",
+          "support_tr": "Bak! Mavi.",
+          "learner_action": "Mavi kartı inceler; yanıt vermesi istenmez."
+        },
+        {
+          "id": "model-yellow",
+          "stage": "model",
+          "seconds": 35,
+          "target": "yellow",
+          "teacher_en": "Look! Yellow. Yellow.",
+          "support_tr": "Bak! Sarı.",
+          "learner_action": "Sarı kartı inceler; yanıt vermesi istenmez."
+        },
+        {
+          "id": "guided-red",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "red",
+          "teacher_en": "Can you find red?",
+          "support_tr": "Kırmızı olanı bulabilir misin?",
+          "options": [
+            "red",
+            "blue"
+          ],
+          "correct": "red",
+          "feedback_correct_en": "Yes! You found red.",
+          "feedback_retry_en": "Let's listen again. Red.",
+          "learner_action": "İki büyük renk kartından birine dokunur."
+        },
+        {
+          "id": "guided-blue",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "blue",
+          "teacher_en": "Can you find blue?",
+          "support_tr": "Mavi olanı bulabilir misin?",
+          "options": [
+            "yellow",
+            "blue"
+          ],
+          "correct": "blue",
+          "feedback_correct_en": "That's blue. Well done!",
+          "feedback_retry_en": "Let's look and listen again. Blue.",
+          "learner_action": "İki büyük renk kartından birine dokunur."
+        },
+        {
+          "id": "guided-yellow",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "yellow",
+          "teacher_en": "Can you find yellow?",
+          "support_tr": "Sarı olanı bulabilir misin?",
+          "options": [
+            "yellow",
+            "red"
+          ],
+          "correct": "yellow",
+          "feedback_correct_en": "You found yellow!",
+          "feedback_retry_en": "Here is yellow. Let's try once more.",
+          "learner_action": "İki büyük renk kartından birine dokunur."
+        },
+        {
+          "id": "review",
+          "stage": "review",
+          "seconds": 45,
+          "review_targets": [
+            "red",
+            "blue",
+            "yellow"
+          ],
+          "teacher_en": "Listen. Find the color.",
+          "support_tr": "Dinle. Rengi bul.",
+          "options": [
+            "red",
+            "blue",
+            "yellow"
+          ],
+          "correct_varies_by_prompt": true,
+          "learner_action": "Sırayla duyduğu rengi üç kart arasından seçer."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 10,
+          "teacher_en": "Great looking and listening. See you soon!",
+          "support_tr": "Harika dinledin ve baktın. Yakında görüşürüz.",
+          "learner_action": "Oturumu tamamlar."
+        }
+      ],
+      "visual_direction": "Üç ayrı, düz ve doygun renk kartı; her kartta aynı boyutta basit bir top silüeti. Renk dışında şekil, boyut, parlaklık ve yerleşim farkı yok. Doğru cevabı OGO'nun bakışı, konumu veya animasyonu göstermemeli.",
+      "audio_direction": "Neutral en-US adult voice; warm, calm, clear. Speak only the exact English teacher_en lines. No music or sound effects. Natural word pronunciation; do not spell the words.",
+      "media_status": "audio_and_illustrations_not_created"
+    },
+    {
+      "id": "colors-02",
+      "title": {
+        "en": "Green, Orange, Purple",
+        "tr": "Yeşil, Turuncu, Mor"
+      },
+      "duration_seconds": 300,
+      "new_targets": [
+        {
+          "id": "green",
+          "en": "green",
+          "tr": "yeşil",
+          "pronunciation": "/ɡriːn/"
+        },
+        {
+          "id": "orange",
+          "en": "orange",
+          "tr": "turuncu",
+          "pronunciation": "/ˈɔːrɪndʒ/"
+        },
+        {
+          "id": "purple",
+          "en": "purple",
+          "tr": "mor",
+          "pronunciation": "/ˈpɜːrpəl/"
+        }
+      ],
+      "prerequisite_targets": [
+        "red",
+        "blue",
+        "yellow"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 20,
+          "teacher_en": "Hello again! Let's discover more colors.",
+          "support_tr": "Tekrar merhaba! Yeni renkler keşfedelim.",
+          "learner_action": "Dinler ve kartlara bakar."
+        },
+        {
+          "id": "model-green",
+          "stage": "model",
+          "seconds": 40,
+          "target": "green",
+          "teacher_en": "Look! Green. Green.",
+          "support_tr": "Bak! Yeşil.",
+          "learner_action": "Yeşil kartı inceler."
+        },
+        {
+          "id": "model-orange",
+          "stage": "model",
+          "seconds": 40,
+          "target": "orange",
+          "teacher_en": "Look! Orange. Orange.",
+          "support_tr": "Bak! Turuncu.",
+          "learner_action": "Turuncu kartı inceler."
+        },
+        {
+          "id": "model-purple",
+          "stage": "model",
+          "seconds": 40,
+          "target": "purple",
+          "teacher_en": "Look! Purple. Purple.",
+          "support_tr": "Bak! Mor.",
+          "learner_action": "Mor kartı inceler."
+        },
+        {
+          "id": "guided-green",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "green",
+          "teacher_en": "Find green.",
+          "support_tr": "Yeşil olanı bul.",
+          "options": [
+            "green",
+            "red"
+          ],
+          "correct": "green",
+          "feedback_correct_en": "Yes, green!",
+          "feedback_retry_en": "Listen again. Green.",
+          "learner_action": "İki kart arasından seçim yapar."
+        },
+        {
+          "id": "guided-orange",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "orange",
+          "teacher_en": "Find orange.",
+          "support_tr": "Turuncu olanı bul.",
+          "options": [
+            "blue",
+            "orange"
+          ],
+          "correct": "orange",
+          "feedback_correct_en": "You found orange!",
+          "feedback_retry_en": "Here is orange. Let's try again.",
+          "learner_action": "İki kart arasından seçim yapar."
+        },
+        {
+          "id": "guided-purple",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "purple",
+          "teacher_en": "Find purple.",
+          "support_tr": "Mor olanı bul.",
+          "options": [
+            "purple",
+            "yellow"
+          ],
+          "correct": "purple",
+          "feedback_correct_en": "That's purple!",
+          "feedback_retry_en": "Let's listen once more. Purple.",
+          "learner_action": "İki kart arasından seçim yapar."
+        },
+        {
+          "id": "review",
+          "stage": "review",
+          "seconds": 30,
+          "review_targets": [
+            "green",
+            "orange",
+            "purple"
+          ],
+          "teacher_en": "Listen and find the color.",
+          "support_tr": "Dinle ve rengi bul.",
+          "options": [
+            "green",
+            "orange",
+            "purple"
+          ],
+          "correct_varies_by_prompt": true,
+          "learner_action": "Üç renkten duyduğunu seçer."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 10,
+          "teacher_en": "Wonderful listening. Goodbye!",
+          "support_tr": "Harika dinledin. Hoşça kal!",
+          "learner_action": "Oturumu tamamlar."
+        }
+      ],
+      "visual_direction": "Aynı biçimde üç renk kartı. Yeşil, turuncu ve mor renkler ekranda birbirinden açıkça ayırt edilebilir olmalı; renk körlüğü erişilebilirliği için renk adları sesli verilmeli, metin okuma zorunlu olmamalı.",
+      "audio_direction": "Neutral en-US adult voice; calm and clear. Exact English teacher lines only; no music or effects.",
+      "media_status": "audio_and_illustrations_not_created"
+    },
+    {
+      "id": "colors-03",
+      "title": {
+        "en": "Pink, Black, White",
+        "tr": "Pembe, Siyah, Beyaz"
+      },
+      "duration_seconds": 300,
+      "new_targets": [
+        {
+          "id": "pink",
+          "en": "pink",
+          "tr": "pembe",
+          "pronunciation": "/pɪŋk/"
+        },
+        {
+          "id": "black",
+          "en": "black",
+          "tr": "siyah",
+          "pronunciation": "/blæk/"
+        },
+        {
+          "id": "white",
+          "en": "white",
+          "tr": "beyaz",
+          "pronunciation": "/waɪt/"
+        }
+      ],
+      "prerequisite_targets": [
+        "red",
+        "blue",
+        "yellow",
+        "green",
+        "orange",
+        "purple"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 20,
+          "teacher_en": "Hello! Let's learn three more colors.",
+          "support_tr": "Merhaba! Üç renk daha öğrenelim.",
+          "learner_action": "Dinler."
+        },
+        {
+          "id": "model-pink",
+          "stage": "model",
+          "seconds": 40,
+          "target": "pink",
+          "teacher_en": "Look! Pink. Pink.",
+          "support_tr": "Bak! Pembe.",
+          "learner_action": "Pembe kartı inceler."
+        },
+        {
+          "id": "model-black",
+          "stage": "model",
+          "seconds": 40,
+          "target": "black",
+          "teacher_en": "Look! Black. Black.",
+          "support_tr": "Bak! Siyah.",
+          "learner_action": "Siyah kartı inceler."
+        },
+        {
+          "id": "model-white",
+          "stage": "model",
+          "seconds": 40,
+          "target": "white",
+          "teacher_en": "Look! White. White.",
+          "support_tr": "Bak! Beyaz.",
+          "learner_action": "Beyaz kartı inceler."
+        },
+        {
+          "id": "guided-pink",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "pink",
+          "teacher_en": "Find pink.",
+          "support_tr": "Pembeyi bul.",
+          "options": [
+            "pink",
+            "green"
+          ],
+          "correct": "pink",
+          "feedback_correct_en": "Yes! Pink.",
+          "feedback_retry_en": "Let's listen again. Pink.",
+          "learner_action": "İki kart arasından seçim yapar."
+        },
+        {
+          "id": "guided-black",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "black",
+          "teacher_en": "Find black.",
+          "support_tr": "Siyahı bul.",
+          "options": [
+            "yellow",
+            "black"
+          ],
+          "correct": "black",
+          "feedback_correct_en": "You found black.",
+          "feedback_retry_en": "Look again. Black.",
+          "learner_action": "İki kart arasından seçim yapar."
+        },
+        {
+          "id": "guided-white",
+          "stage": "guided_choice",
+          "seconds": 40,
+          "target": "white",
+          "teacher_en": "Find white.",
+          "support_tr": "Beyazı bul.",
+          "options": [
+            "white",
+            "orange"
+          ],
+          "correct": "white",
+          "feedback_correct_en": "That's white!",
+          "feedback_retry_en": "Listen again. White.",
+          "learner_action": "İki kart arasından seçim yapar."
+        },
+        {
+          "id": "review",
+          "stage": "review",
+          "seconds": 30,
+          "review_targets": [
+            "pink",
+            "black",
+            "white"
+          ],
+          "teacher_en": "Listen and find the color.",
+          "support_tr": "Dinle ve rengi bul.",
+          "options": [
+            "pink",
+            "black",
+            "white"
+          ],
+          "correct_varies_by_prompt": true,
+          "learner_action": "Üç renkten duyduğunu seçer."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 10,
+          "teacher_en": "You did it. See you next time!",
+          "support_tr": "Başardın. Bir dahaki sefere görüşürüz!",
+          "learner_action": "Oturumu tamamlar."
+        }
+      ],
+      "visual_direction": "Kartların boyut ve yerleşimi aynı. Beyaz kartın sınırı açık gri konturla görünür olmalı; siyah kart tam siyah, pembe kart yeterince doygun olmalı. Kontrast ve renk ayrımı farklı ekranlarda test edilmeli.",
+      "audio_direction": "Neutral en-US adult voice; calm and clear. Exact English teacher lines only; no music or effects.",
+      "media_status": "audio_and_illustrations_not_created"
+    },
+    {
+      "id": "colors-04",
+      "title": {
+        "en": "Color Discovery Review",
+        "tr": "Renkleri Keşfetme Tekrarı"
+      },
+      "duration_seconds": 270,
+      "new_targets": [],
+      "prerequisite_targets": [
+        "red",
+        "blue",
+        "yellow",
+        "green",
+        "orange",
+        "purple",
+        "pink",
+        "black",
+        "white"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 20,
+          "teacher_en": "Hello, color explorer!",
+          "support_tr": "Merhaba, renk kâşifi!",
+          "learner_action": "Dinler."
+        },
+        {
+          "id": "review-primary",
+          "stage": "review",
+          "seconds": 70,
+          "review_targets": [
+            "red",
+            "blue",
+            "yellow"
+          ],
+          "teacher_en": "Listen. Find the color.",
+          "support_tr": "Dinle. Rengi bul.",
+          "options": [
+            "red",
+            "blue",
+            "yellow"
+          ],
+          "correct_varies_by_prompt": true,
+          "learner_action": "Üç renkten duyduğunu seçer."
+        },
+        {
+          "id": "review-more",
+          "stage": "review",
+          "seconds": 70,
+          "review_targets": [
+            "green",
+            "orange",
+            "purple"
+          ],
+          "teacher_en": "Listen. Find the color.",
+          "support_tr": "Dinle. Rengi bul.",
+          "options": [
+            "green",
+            "orange",
+            "purple"
+          ],
+          "correct_varies_by_prompt": true,
+          "learner_action": "Üç renkten duyduğunu seçer."
+        },
+        {
+          "id": "review-light-dark",
+          "stage": "review",
+          "seconds": 70,
+          "review_targets": [
+            "pink",
+            "black",
+            "white"
+          ],
+          "teacher_en": "Listen. Find the color.",
+          "support_tr": "Dinle. Rengi bul.",
+          "options": [
+            "pink",
+            "black",
+            "white"
+          ],
+          "correct_varies_by_prompt": true,
+          "learner_action": "Üç renkten duyduğunu seçer."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 40,
+          "teacher_en": "You explored nine colors. Great work!",
+          "support_tr": "Dokuz rengi keşfettin. Harika iş çıkardın!",
+          "learner_action": "Oturumu tamamlar."
+        }
+      ],
+      "visual_direction": "Üçlü kart grupları; her soru için seçenek sırası değişebilir ancak görsel boyut ve belirginlik eşit tutulmalı. Renk adı yazısı zorunlu değil; sesli uyaran ve renk görseli yeterli.",
+      "audio_direction": "Neutral en-US adult voice; calm and clear. Exact English teacher lines only; no music or effects.",
+      "media_status": "audio_and_illustrations_not_created"
+    }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }

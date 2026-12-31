@@ -1,5 +1,9 @@
 import type { CurriculumUnit, ExerciseItem, LessonItem, VocabItem } from '../types';
-import { getPreA1WordMeta, normalizePreA1Word } from './preA1Lexicon';
+import {
+  getPreA1ExampleSentence,
+  getPreA1PhonicsSound,
+  getPreA1WordMeta,
+} from './preA1Lexicon';
 import colorsDraft from '../../docs/curriculum/pre-a1-colors-micro-sessions-v1.json';
 import animalsDraft from '../../docs/curriculum/pre-a1-animals-micro-sessions-v1.json';
 import numbersDraft from '../../docs/curriculum/pre-a1-numbers-micro-sessions-v1.json';
@@ -199,32 +203,82 @@ function makePhonicsExercise(
   contentId: string,
   sessionId: string,
   targets: string[],
+  unitTargets: string[] = [],
 ): ExerciseItem | null {
   if (targets.length < 2) return null;
-  const primary = targets[0];
-  const primaryLetter = normalizePreA1Word(primary).charAt(0).toUpperCase();
-  const distinctOthers = targets.filter(
-    (item) => normalizePreA1Word(item).charAt(0).toUpperCase() !== primaryLetter,
-  );
-  if (!primaryLetter || distinctOthers.length === 0) return null;
 
-  const options = [primary, distinctOthers[0]];
-  if (targets[2] && !options.includes(targets[2]) && normalizePreA1Word(targets[2]).charAt(0).toUpperCase() !== primaryLetter) {
-    options.push(targets[2]);
+  // Pick a target word that has a clear phoneme and at least one phoneme-distinct distractor
+  const pool = [...new Set([...targets, ...unitTargets])];
+  let chosenTarget: string | null = null;
+  let chosenSound = getPreA1PhonicsSound(targets[0]);
+  let distinctDistractors: string[] = [];
+
+  for (const candidate of targets) {
+    const sound = getPreA1PhonicsSound(candidate);
+    if (!sound) continue;
+    const sessionDistractors = targets.filter((item) => {
+      if (item === candidate) return false;
+      const otherSound = getPreA1PhonicsSound(item);
+      return Boolean(otherSound && otherSound.key !== sound.key);
+    });
+    if (sessionDistractors.length > 0) {
+      chosenTarget = candidate;
+      chosenSound = sound;
+      const extraUnitDistractors = pool.filter((item) => {
+        if (item === candidate || sessionDistractors.includes(item)) return false;
+        const otherSound = getPreA1PhonicsSound(item);
+        return Boolean(otherSound && otherSound.key !== sound.key);
+      });
+      distinctDistractors = [...sessionDistractors, ...extraUnitDistractors];
+      break;
+    }
   }
+
+  if (!chosenTarget || !chosenSound || distinctDistractors.length === 0) return null;
+
+  const options = [chosenTarget, ...distinctDistractors.slice(0, 2)];
 
   return {
     id: `ex_kids_${contentId}_${sessionId}_phonics`,
     type: 'sound_phonics',
     hidePromptDisplay: true,
-    phonicsHint: `"${primaryLetter}" ${primaryLetter.toLowerCase()}...`,
-    promptEn: `Listen! Which word starts with the "${primaryLetter}" sound?`,
-    promptTr: `Dinle! Hangi kelime "${primaryLetter}" sesiyle başlıyor?`,
-    audioText: primary,
+    phonicsHint: {
+      letter: chosenSound.label,
+      soundLabel: chosenSound.cueTr,
+    },
+    promptEn: `Listen! Which word starts with the ${chosenSound.cueEn} sound?`,
+    promptTr: `Dinle! Hangi kelime ${chosenSound.cueTr} ile başlıyor?`,
+    audioText: chosenTarget,
     options,
-    answerKey: primary,
-    explanationEn: `"${primary}" begins with the "${primaryLetter}" sound.`,
-    explanationTr: `"${primary}" kelimesi "${primaryLetter}" sesiyle başlar.`,
+    answerKey: chosenTarget,
+    explanationEn: `"${chosenTarget}" begins with the ${chosenSound.cueEn} sound (${chosenSound.ipa}).`,
+    explanationTr: `"${chosenTarget}" kelimesi ${chosenSound.cueTr} ile başlar.`,
+    difficulty: 1,
+  };
+}
+
+function makeSpeakingExercise(
+  contentId: string,
+  sessionId: string,
+  words: string[],
+): ExerciseItem | null {
+  const uniqueWords = [...new Set(words.map((w) => w.trim()).filter(Boolean))].slice(0, 3);
+  if (uniqueWords.length === 0) return null;
+
+  const displayJoin = uniqueWords.join(' · ');
+  const spokenJoin = uniqueWords.join(', ');
+  const answerJoin = uniqueWords.join(' ');
+
+  return {
+    id: `ex_kids_${contentId}_${sessionId}_speak`,
+    type: 'pronunciation',
+    promptEn: 'Repeat after me! Listen and say these words aloud.',
+    promptTr: 'Benden sonra tekrar et! Dinle ve kelimeleri sesli söyle.',
+    displayText: displayJoin,
+    audioText: spokenJoin,
+    answerKey: answerJoin,
+    explanationEn: `Great speaking practice! Words: ${spokenJoin}.`,
+    explanationTr: `Harika konuşma pratiği! Tekrar edilen kelimeler: ${spokenJoin}.`,
     difficulty: 1,
   };
 }
@@ -268,7 +322,7 @@ function buildDraftUnit(draft: Draft, unitNumber: number): CurriculumUnit {
 
     // 2. Guided listening choice checks (never reveal answer in displayText)
     const guided = phases.filter((phase) => ['guided_choice', 'guided-choice'].includes(phase.type || phase.stage || ''));
-    let guidedExercises: ExerciseItem[] = guided.map((phase, phaseIndex) => {
+    const guidedExercises: ExerciseItem[] = guided.map((phase, phaseIndex) => {
       const target = targetText(phase.target);
       const options = phase.choices || phase.options || [];
       const answer = phase.correct || target;
@@ -288,16 +342,18 @@ function buildDraftUnit(draft: Draft, unitNumber: number): CurriculumUnit {
 
     const newSessionTargets = (session.new_targets || []).map(targetText).filter(Boolean);
     const phonicsExercise = newSessionTargets.length >= 2
-      ? makePhonicsExercise(contentId, session.id, newSessionTargets)
+      ? makePhonicsExercise(contentId, session.id, newSessionTargets, uniqueTargets)
       : null;
+    const speakingExercise = makeSpeakingExercise(contentId, session.id, newSessionTargets);
 
     let exercises: ExerciseItem[] = [
       ...modelExercises,
       ...guidedExercises,
       ...(phonicsExercise ? [phonicsExercise] : []),
+      ...(speakingExercise ? [speakingExercise] : []),
     ];
 
-    // 3. Review session: listening checks + picture-word matching + memory card game
+    // 3. Review session: listening checks + picture-word matching + memory card game + repeat aloud
     if (guided.length === 0) {
       const reviewTargets = session.review_targets?.map(targetText).filter(Boolean) || uniqueTargets;
       const listeningChecks = reviewTargets.slice(0, 4).map((target, reviewIndex) => {
@@ -355,10 +411,13 @@ function buildDraftUnit(draft: Draft, unitNumber: number): CurriculumUnit {
           }
         : null;
 
+      const reviewSpeakingExercise = makeSpeakingExercise(contentId, session.id, reviewTargets.slice(0, 3));
+
       exercises = [
         ...listeningChecks,
         ...(matchingExercise ? [matchingExercise] : []),
         ...(memoryExercise ? [memoryExercise] : []),
+        ...(reviewSpeakingExercise ? [reviewSpeakingExercise] : []),
       ];
     }
 
@@ -370,12 +429,12 @@ function buildDraftUnit(draft: Draft, unitNumber: number): CurriculumUnit {
       titleEn: sessionTitle.en,
       titleTr: sessionTitleTr,
       lessonType: guided.length === 0 ? 'mixed' : 'listening',
-      objectiveEn: `Recognize and understand key words in ${title.en}.`,
-      objectiveTr: `${resolvedUnitTitleTr} konusundaki temel İngilizce kelimeleri görerek ve dinleyerek tanı.`,
+      objectiveEn: `Recognize, say, and understand key words in ${title.en}.`,
+      objectiveTr: `${resolvedUnitTitleTr} konusundaki temel İngilizce kelimeleri görerek, dinleyerek ve söyleyerek öğren.`,
       xpReward: guided.length === 0 ? 20 : 15,
       estimatedMinutes: Math.max(3, Math.round((session.duration_seconds || 240) / 60)),
-      introSummaryEn: `Explore, listen and practice words in ${sessionTitle.en}.`,
-      introSummaryTr: `${sessionTitleTr} konusunu keşfet, dinle ve etkileşimli etkinliklerle pekiştir.`,
+      introSummaryEn: `Explore, listen, repeat aloud, and practice words in ${sessionTitle.en}.`,
+      introSummaryTr: `${sessionTitleTr} konusunu keşfet, dinle, sesli tekrar et ve pekiştir.`,
       exercises,
     };
   });
@@ -386,16 +445,16 @@ function buildDraftUnit(draft: Draft, unitNumber: number): CurriculumUnit {
     unitNumber,
     titleEn: title.en,
     titleTr: resolvedUnitTitleTr,
-    objectiveEn: `Recognize and understand familiar words about ${title.en.toLowerCase()}.`,
-    objectiveTr: `${resolvedUnitTitleTr} konusundaki temel İngilizce kelimeleri tanı.`,
+    objectiveEn: `Recognize and say familiar words about ${title.en.toLowerCase()}.`,
+    objectiveTr: `${resolvedUnitTitleTr} konusundaki temel İngilizce kelimeleri tanı ve söyle.`,
     status: 'published',
     grammar: {
       id: `g_kids_${contentId}`,
-      titleEn: 'See, listen, and match',
-      titleTr: 'Gör, dinle ve eşleştir',
-      summaryEn: 'Explore each picture and sound first, then choose or match the word.',
-      summaryTr: 'Önce görseli ve sesi tanı, ardından duyduğun kelimeyi seç veya kartları eşleştir.',
-      examples: [{ en: 'Listen. Choose.', tr: 'Dinle. Seç.' }],
+      titleEn: 'See, listen, and repeat',
+      titleTr: 'Gör, dinle ve söyle',
+      summaryEn: 'Explore each picture and sound first, then choose, match, and say the words aloud.',
+      summaryTr: 'Önce görseli ve sesi tanı, ardından seç, eşleştir ve kelimeleri sesli tekrar et.',
+      examples: [{ en: 'Listen. Choose. Repeat.', tr: 'Dinle. Seç. Tekrar Et.' }],
     },
     vocabIds: uniqueTargets.map(vocabId),
     lessons,
@@ -444,6 +503,7 @@ for (const draft of drafts) {
       const id = vocabId(term);
       if (preA1VocabById.has(id)) continue;
       const meta = getPreA1WordMeta(term);
+      const example = getPreA1ExampleSentence(term, unitId);
       preA1VocabById.set(id, {
         id,
         unitId,
@@ -452,8 +512,8 @@ for (const draft of drafts) {
         translationTr: targetTranslation(target),
         phonetic: typeof target === 'string' ? meta?.phonetic || '' : target.pronunciation || meta?.phonetic || '',
         partOfSpeech: 'word',
-        exampleEn: term,
-        exampleTr: targetTranslation(target),
+        exampleEn: example.exampleEn,
+        exampleTr: example.exampleTr,
         icon: 'Book',
         difficulty: 1,
       });

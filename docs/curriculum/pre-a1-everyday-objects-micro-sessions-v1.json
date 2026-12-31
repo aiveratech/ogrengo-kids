@@ -10,76 +10,324 @@
   "support_language": "Turkish",
   "cefr_design_label": "Pre-A1",
   "status": "integrated",
-  "modules": [
+  "sessions": [
     {
-      "id": "pre-a1-everyday-objects",
-      "title": { "en": "Everyday Objects", "tr": "Günlük Eşyalar" },
-      "sessions": [
+      "id": "objects-01",
+      "title": {
+        "en": "Cup and Spoon",
+        "tr": "Fincan ve Kaşık"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
         {
-          "id": "objects-01",
-          "title": { "en": "Cup and Spoon", "tr": "Fincan ve Kaşık" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "cup", "en": "cup", "tr": "fincan", "pronunciation": "/kʌp/" },
-            { "id": "spoon", "en": "spoon", "tr": "kaşık", "pronunciation": "/spuːn/" }
+          "id": "cup",
+          "en": "cup",
+          "tr": "fincan",
+          "pronunciation": "/kʌp/"
+        },
+        {
+          "id": "spoon",
+          "en": "spoon",
+          "tr": "kaşık",
+          "pronunciation": "/spuːn/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Objects we use every day!",
+          "support_tr": "Her gün kullandığımız eşyalar!"
+        },
+        {
+          "id": "model-cup",
+          "stage": "model",
+          "seconds": 45,
+          "target": "cup",
+          "teacher_en": "Look! A cup.",
+          "support_tr": "Bak! Fincan."
+        },
+        {
+          "id": "model-spoon",
+          "stage": "model",
+          "seconds": 45,
+          "target": "spoon",
+          "teacher_en": "Look! A spoon.",
+          "support_tr": "Bak! Kaşık."
+        },
+        {
+          "id": "guided-cup",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "cup",
+          "teacher_en": "Find cup.",
+          "support_tr": "Fincanı bul.",
+          "options": [
+            "cup",
+            "spoon"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Objects we use every day!", "support_tr": "Her gün kullandığımız eşyalar!" },
-            { "id": "model-cup", "stage": "model", "seconds": 45, "target": "cup", "teacher_en": "Look! A cup.", "support_tr": "Bak! Fincan." },
-            { "id": "model-spoon", "stage": "model", "seconds": 45, "target": "spoon", "teacher_en": "Look! A spoon.", "support_tr": "Bak! Kaşık." },
-            { "id": "guided-cup", "stage": "guided_choice", "seconds": 60, "target": "cup", "teacher_en": "Find cup.", "support_tr": "Fincanı bul.", "options": ["cup", "spoon"], "correct": "cup", "feedback_correct_en": "Yes! Cup." },
-            { "id": "guided-spoon", "stage": "guided_choice", "seconds": 60, "target": "spoon", "teacher_en": "Find spoon.", "support_tr": "Kaşığı bul.", "options": ["spoon", "cup"], "correct": "spoon", "feedback_correct_en": "Great! Spoon." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Aferin!" }
+          "correct": "cup",
+          "feedback_correct_en": "Yes! Cup."
+        },
+        {
+          "id": "guided-spoon",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "spoon",
+          "teacher_en": "Find spoon.",
+          "support_tr": "Kaşığı bul.",
+          "options": [
+            "spoon",
+            "cup"
+          ],
+          "correct": "spoon",
+          "feedback_correct_en": "Great! Spoon."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Well done!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "objects-02",
+      "title": {
+        "en": "Key and Clock",
+        "tr": "Anahtar ve Saat"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "key",
+          "en": "key",
+          "tr": "anahtar",
+          "pronunciation": "/kiː/"
+        },
+        {
+          "id": "clock",
+          "en": "clock",
+          "tr": "saat",
+          "pronunciation": "/klɑːk/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "What is on the table?",
+          "support_tr": "Masanın üstünde ne var?"
+        },
+        {
+          "id": "model-key",
+          "stage": "model",
+          "seconds": 45,
+          "target": "key",
+          "teacher_en": "Look! A key.",
+          "support_tr": "Bak! Anahtar."
+        },
+        {
+          "id": "model-clock",
+          "stage": "model",
+          "seconds": 45,
+          "target": "clock",
+          "teacher_en": "Look! A clock.",
+          "support_tr": "Bak! Saat."
+        },
+        {
+          "id": "guided-key",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "key",
+          "teacher_en": "Choose key.",
+          "support_tr": "Anahtarı seç.",
+          "options": [
+            "key",
+            "clock"
+          ],
+          "correct": "key",
+          "feedback_correct_en": "Yes! Key."
+        },
+        {
+          "id": "guided-clock",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "clock",
+          "teacher_en": "Choose clock.",
+          "support_tr": "Saati seç.",
+          "options": [
+            "clock",
+            "key"
+          ],
+          "correct": "clock",
+          "feedback_correct_en": "Great! Clock."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Nice!",
+          "support_tr": "Harika!"
+        }
+      ]
+    },
+    {
+      "id": "objects-03",
+      "title": {
+        "en": "Phone and Lamp",
+        "tr": "Telefon ve Lamba"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "phone",
+          "en": "phone",
+          "tr": "telefon",
+          "pronunciation": "/foʊn/"
+        },
+        {
+          "id": "lamp",
+          "en": "lamp",
+          "tr": "lamba",
+          "pronunciation": "/læmp/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's learn two more objects!",
+          "support_tr": "İki eşya daha öğrenelim!"
+        },
+        {
+          "id": "model-phone",
+          "stage": "model",
+          "seconds": 45,
+          "target": "phone",
+          "teacher_en": "Look! A phone.",
+          "support_tr": "Bak! Telefon."
+        },
+        {
+          "id": "model-lamp",
+          "stage": "model",
+          "seconds": 45,
+          "target": "lamp",
+          "teacher_en": "Look! A lamp.",
+          "support_tr": "Bak! Lamba."
+        },
+        {
+          "id": "guided-phone",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "phone",
+          "teacher_en": "Find phone.",
+          "support_tr": "Telefonu bul.",
+          "options": [
+            "phone",
+            "lamp"
+          ],
+          "correct": "phone",
+          "feedback_correct_en": "Spot on! Phone."
+        },
+        {
+          "id": "guided-lamp",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "lamp",
+          "teacher_en": "Find lamp.",
+          "support_tr": "Lambayı bul.",
+          "options": [
+            "lamp",
+            "phone"
+          ],
+          "correct": "lamp",
+          "feedback_correct_en": "Awesome! Lamp."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Çok güzel!"
+        }
+      ]
+    },
+    {
+      "id": "objects-04",
+      "title": {
+        "en": "Objects Review",
+        "tr": "Eşyalar Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "cup",
+        "spoon",
+        "key",
+        "clock",
+        "phone",
+        "lamp"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review everyday objects!",
+          "support_tr": "Günlük eşyaları tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "cup",
+            "spoon",
+            "key"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "cup",
+            "spoon",
+            "key"
           ]
         },
         {
-          "id": "objects-02",
-          "title": { "en": "Key and Clock", "tr": "Anahtar ve Saat" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "key", "en": "key", "tr": "anahtar", "pronunciation": "/kiː/" },
-            { "id": "clock", "en": "clock", "tr": "saat", "pronunciation": "/klɑːk/" }
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "clock",
+            "phone",
+            "lamp"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "What is on the table?", "support_tr": "Masanın üstünde ne var?" },
-            { "id": "model-key", "stage": "model", "seconds": 45, "target": "key", "teacher_en": "Look! A key.", "support_tr": "Bak! Anahtar." },
-            { "id": "model-clock", "stage": "model", "seconds": 45, "target": "clock", "teacher_en": "Look! A clock.", "support_tr": "Bak! Saat." },
-            { "id": "guided-key", "stage": "guided_choice", "seconds": 60, "target": "key", "teacher_en": "Choose key.", "support_tr": "Anahtarı seç.", "options": ["key", "clock"], "correct": "key", "feedback_correct_en": "Yes! Key." },
-            { "id": "guided-clock", "stage": "guided_choice", "seconds": 60, "target": "clock", "teacher_en": "Choose clock.", "support_tr": "Saati seç.", "options": ["clock", "key"], "correct": "clock", "feedback_correct_en": "Great! Clock." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Nice!", "support_tr": "Harika!" }
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "clock",
+            "phone",
+            "lamp"
           ]
         },
         {
-          "id": "objects-03",
-          "title": { "en": "Phone and Lamp", "tr": "Telefon ve Lamba" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "phone", "en": "phone", "tr": "telefon", "pronunciation": "/foʊn/" },
-            { "id": "lamp", "en": "lamp", "tr": "lamba", "pronunciation": "/læmp/" }
-          ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's learn two more objects!", "support_tr": "İki eşya daha öğrenelim!" },
-            { "id": "model-phone", "stage": "model", "seconds": 45, "target": "phone", "teacher_en": "Look! A phone.", "support_tr": "Bak! Telefon." },
-            { "id": "model-lamp", "stage": "model", "seconds": 45, "target": "lamp", "teacher_en": "Look! A lamp.", "support_tr": "Bak! Lamba." },
-            { "id": "guided-phone", "stage": "guided_choice", "seconds": 60, "target": "phone", "teacher_en": "Find phone.", "support_tr": "Telefonu bul.", "options": ["phone", "lamp"], "correct": "phone", "feedback_correct_en": "Spot on! Phone." },
-            { "id": "guided-lamp", "stage": "guided_choice", "seconds": 60, "target": "lamp", "teacher_en": "Find lamp.", "support_tr": "Lambayı bul.", "options": ["lamp", "phone"], "correct": "lamp", "feedback_correct_en": "Awesome! Lamp." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Çok güzel!" }
-          ]
-        },
-        {
-          "id": "objects-04",
-          "title": { "en": "Objects Review", "tr": "Eşyalar Tekrarı" },
-          "duration_seconds": 240,
-          "new_targets": [],
-          "review_targets": ["cup", "spoon", "key", "clock", "phone", "lamp"],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review everyday objects!", "support_tr": "Günlük eşyaları tekrar edelim!" },
-            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["cup", "spoon", "key"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["cup", "spoon", "key"] },
-            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["clock", "phone", "lamp"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["clock", "phone", "lamp"] },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Objects unit complete!", "support_tr": "Günlük eşyalar ünitesi tamamlandı!" }
-          ]
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Objects unit complete!",
+          "support_tr": "Günlük eşyalar ünitesi tamamlandı!"
         }
       ]
     }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }

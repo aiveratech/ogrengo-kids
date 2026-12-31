@@ -47,3 +47,30 @@ test('due check respects nextReviewAt', () => {
   assert.equal(isCardDue(future), false);
   assert.equal(isCardDue(future, Date.now() + 61_000), true);
 });
+
+test('easeFactor genuinely scales nextReviewAt intervals and adapts ladder steps', () => {
+  const baseCard = {
+    ...createInitialReviewState('word-apple'),
+    intervalDays: 7 as const,
+    exposures: 4,
+    correctCount: 3,
+  };
+  const lowEaseCard = { ...baseCard, easeFactor: 1.5 };
+  const highEaseCard = { ...baseCard, easeFactor: 2.9 };
+
+  const hardNext = scheduleNextReview(lowEaseCard, 'word-apple', 'hard', 2500);
+  const easyGoodNext = scheduleNextReview(highEaseCard, 'word-apple', 'good', 1000);
+
+  // Low ease pulls back a rung on 'hard', while high ease accelerates on 'good'
+  assert.equal(hardNext.intervalDays, 3);
+  assert.equal(easyGoodNext.intervalDays, 30);
+
+  // Even at identical intervalDays (e.g. 3 days), lower easeFactor schedules sooner than higher easeFactor
+  const lowAt3 = scheduleNextReview({ ...baseCard, intervalDays: 3, easeFactor: 1.6 }, 'word-cat', 'good', 1500);
+  const highAt3 = scheduleNextReview({ ...baseCard, intervalDays: 3, easeFactor: 2.7 }, 'word-cat', 'good', 1500);
+  assert.ok(
+    new Date(lowAt3.nextReviewAt).getTime() < new Date(highAt3.nextReviewAt).getTime(),
+    'Lower easeFactor must schedule an earlier nextReviewAt than higher easeFactor'
+  );
+});
+

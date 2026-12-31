@@ -10,76 +10,324 @@
   "support_language": "Turkish",
   "cefr_design_label": "Pre-A1",
   "status": "integrated",
-  "modules": [
+  "sessions": [
     {
-      "id": "pre-a1-emotions",
-      "title": { "en": "Emotions", "tr": "Duygular" },
-      "sessions": [
+      "id": "emotions-01",
+      "title": {
+        "en": "Happy and Sad",
+        "tr": "Mutlu ve Üzgün"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
         {
-          "id": "emotions-01",
-          "title": { "en": "Happy and Sad", "tr": "Mutlu ve Üzgün" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "happy", "en": "happy", "tr": "mutlu", "pronunciation": "/ˈhæpi/" },
-            { "id": "sad", "en": "sad", "tr": "üzgün", "pronunciation": "/sæd/" }
+          "id": "happy",
+          "en": "happy",
+          "tr": "mutlu",
+          "pronunciation": "/ˈhæpi/"
+        },
+        {
+          "id": "sad",
+          "en": "sad",
+          "tr": "üzgün",
+          "pronunciation": "/sæd/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "How do you feel today?",
+          "support_tr": "Bugün kendini nasıl hissediyorsun?"
+        },
+        {
+          "id": "model-happy",
+          "stage": "model",
+          "seconds": 45,
+          "target": "happy",
+          "teacher_en": "Look! Happy.",
+          "support_tr": "Bak! Mutlu."
+        },
+        {
+          "id": "model-sad",
+          "stage": "model",
+          "seconds": 45,
+          "target": "sad",
+          "teacher_en": "Look! Sad.",
+          "support_tr": "Bak! Üzgün."
+        },
+        {
+          "id": "guided-happy",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "happy",
+          "teacher_en": "Choose happy.",
+          "support_tr": "Mutlu olanı seç.",
+          "options": [
+            "happy",
+            "sad"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "How do you feel today?", "support_tr": "Bugün kendini nasıl hissediyorsun?" },
-            { "id": "model-happy", "stage": "model", "seconds": 45, "target": "happy", "teacher_en": "Look! Happy.", "support_tr": "Bak! Mutlu." },
-            { "id": "model-sad", "stage": "model", "seconds": 45, "target": "sad", "teacher_en": "Look! Sad.", "support_tr": "Bak! Üzgün." },
-            { "id": "guided-happy", "stage": "guided_choice", "seconds": 60, "target": "happy", "teacher_en": "Choose happy.", "support_tr": "Mutlu olanı seç.", "options": ["happy", "sad"], "correct": "happy", "feedback_correct_en": "Yes! Happy." },
-            { "id": "guided-sad", "stage": "guided_choice", "seconds": 60, "target": "sad", "teacher_en": "Choose sad.", "support_tr": "Üzgün olanı seç.", "options": ["sad", "happy"], "correct": "sad", "feedback_correct_en": "Great! Sad." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Well done!", "support_tr": "Aferin!" }
+          "correct": "happy",
+          "feedback_correct_en": "Yes! Happy."
+        },
+        {
+          "id": "guided-sad",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "sad",
+          "teacher_en": "Choose sad.",
+          "support_tr": "Üzgün olanı seç.",
+          "options": [
+            "sad",
+            "happy"
+          ],
+          "correct": "sad",
+          "feedback_correct_en": "Great! Sad."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Well done!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "emotions-02",
+      "title": {
+        "en": "Angry and Scared",
+        "tr": "Kızgın ve Korkmuş"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "angry",
+          "en": "angry",
+          "tr": "kızgın",
+          "pronunciation": "/ˈæŋɡri/"
+        },
+        {
+          "id": "scared",
+          "en": "scared",
+          "tr": "korkmuş",
+          "pronunciation": "/skerd/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "All feelings are okay!",
+          "support_tr": "Her duygu doğaldır!"
+        },
+        {
+          "id": "model-angry",
+          "stage": "model",
+          "seconds": 45,
+          "target": "angry",
+          "teacher_en": "Look! Angry.",
+          "support_tr": "Bak! Kızgın."
+        },
+        {
+          "id": "model-scared",
+          "stage": "model",
+          "seconds": 45,
+          "target": "scared",
+          "teacher_en": "Look! Scared.",
+          "support_tr": "Bak! Korkmuş."
+        },
+        {
+          "id": "guided-angry",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "angry",
+          "teacher_en": "Find angry.",
+          "support_tr": "Kızgın olanı bul.",
+          "options": [
+            "angry",
+            "scared"
+          ],
+          "correct": "angry",
+          "feedback_correct_en": "Yes! Angry."
+        },
+        {
+          "id": "guided-scared",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "scared",
+          "teacher_en": "Find scared.",
+          "support_tr": "Korkmuş olanı bul.",
+          "options": [
+            "scared",
+            "angry"
+          ],
+          "correct": "scared",
+          "feedback_correct_en": "Great! Scared."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Harika!"
+        }
+      ]
+    },
+    {
+      "id": "emotions-03",
+      "title": {
+        "en": "Sleepy and Surprised",
+        "tr": "Uykulu ve Şaşırmış"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "sleepy",
+          "en": "sleepy",
+          "tr": "uykulu",
+          "pronunciation": "/ˈsliːpi/"
+        },
+        {
+          "id": "surprised",
+          "en": "surprised",
+          "tr": "şaşırmış",
+          "pronunciation": "/sərˈpraɪzd/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's learn two more feelings!",
+          "support_tr": "İki duygu daha öğrenelim!"
+        },
+        {
+          "id": "model-sleepy",
+          "stage": "model",
+          "seconds": 45,
+          "target": "sleepy",
+          "teacher_en": "Look! Sleepy.",
+          "support_tr": "Bak! Uykulu."
+        },
+        {
+          "id": "model-surprised",
+          "stage": "model",
+          "seconds": 45,
+          "target": "surprised",
+          "teacher_en": "Look! Surprised.",
+          "support_tr": "Bak! Şaşırmış."
+        },
+        {
+          "id": "guided-sleepy",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "sleepy",
+          "teacher_en": "Choose sleepy.",
+          "support_tr": "Uykulu olanı seç.",
+          "options": [
+            "sleepy",
+            "surprised"
+          ],
+          "correct": "sleepy",
+          "feedback_correct_en": "Spot on! Sleepy."
+        },
+        {
+          "id": "guided-surprised",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "surprised",
+          "teacher_en": "Choose surprised.",
+          "support_tr": "Şaşırmış olanı seç.",
+          "options": [
+            "surprised",
+            "sleepy"
+          ],
+          "correct": "surprised",
+          "feedback_correct_en": "Great! Surprised."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Awesome!",
+          "support_tr": "Süper!"
+        }
+      ]
+    },
+    {
+      "id": "emotions-04",
+      "title": {
+        "en": "Emotions Review",
+        "tr": "Duygular Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "happy",
+        "sad",
+        "angry",
+        "scared",
+        "sleepy",
+        "surprised"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review feelings!",
+          "support_tr": "Duyguları tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "happy",
+            "sad",
+            "angry"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "happy",
+            "sad",
+            "angry"
           ]
         },
         {
-          "id": "emotions-02",
-          "title": { "en": "Angry and Scared", "tr": "Kızgın ve Korkmuş" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "angry", "en": "angry", "tr": "kızgın", "pronunciation": "/ˈæŋɡri/" },
-            { "id": "scared", "en": "scared", "tr": "korkmuş", "pronunciation": "/skerd/" }
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "scared",
+            "sleepy",
+            "surprised"
           ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "All feelings are okay!", "support_tr": "Her duygu doğaldır!" },
-            { "id": "model-angry", "stage": "model", "seconds": 45, "target": "angry", "teacher_en": "Look! Angry.", "support_tr": "Bak! Kızgın." },
-            { "id": "model-scared", "stage": "model", "seconds": 45, "target": "scared", "teacher_en": "Look! Scared.", "support_tr": "Bak! Korkmuş." },
-            { "id": "guided-angry", "stage": "guided_choice", "seconds": 60, "target": "angry", "teacher_en": "Find angry.", "support_tr": "Kızgın olanı bul.", "options": ["angry", "scared"], "correct": "angry", "feedback_correct_en": "Yes! Angry." },
-            { "id": "guided-scared", "stage": "guided_choice", "seconds": 60, "target": "scared", "teacher_en": "Find scared.", "support_tr": "Korkmuş olanı bul.", "options": ["scared", "angry"], "correct": "scared", "feedback_correct_en": "Great! Scared." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Good job!", "support_tr": "Harika!" }
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "scared",
+            "sleepy",
+            "surprised"
           ]
         },
         {
-          "id": "emotions-03",
-          "title": { "en": "Sleepy and Surprised", "tr": "Uykulu ve Şaşırmış" },
-          "duration_seconds": 270,
-          "new_targets": [
-            { "id": "sleepy", "en": "sleepy", "tr": "uykulu", "pronunciation": "/ˈsliːpi/" },
-            { "id": "surprised", "en": "surprised", "tr": "şaşırmış", "pronunciation": "/sərˈpraɪzd/" }
-          ],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's learn two more feelings!", "support_tr": "İki duygu daha öğrenelim!" },
-            { "id": "model-sleepy", "stage": "model", "seconds": 45, "target": "sleepy", "teacher_en": "Look! Sleepy.", "support_tr": "Bak! Uykulu." },
-            { "id": "model-surprised", "stage": "model", "seconds": 45, "target": "surprised", "teacher_en": "Look! Surprised.", "support_tr": "Bak! Şaşırmış." },
-            { "id": "guided-sleepy", "stage": "guided_choice", "seconds": 60, "target": "sleepy", "teacher_en": "Choose sleepy.", "support_tr": "Uykulu olanı seç.", "options": ["sleepy", "surprised"], "correct": "sleepy", "feedback_correct_en": "Spot on! Sleepy." },
-            { "id": "guided-surprised", "stage": "guided_choice", "seconds": 60, "target": "surprised", "teacher_en": "Choose surprised.", "support_tr": "Şaşırmış olanı seç.", "options": ["surprised", "sleepy"], "correct": "surprised", "feedback_correct_en": "Great! Surprised." },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Awesome!", "support_tr": "Süper!" }
-          ]
-        },
-        {
-          "id": "emotions-04",
-          "title": { "en": "Emotions Review", "tr": "Duygular Tekrarı" },
-          "duration_seconds": 240,
-          "new_targets": [],
-          "review_targets": ["happy", "sad", "angry", "scared", "sleepy", "surprised"],
-          "timeline": [
-            { "id": "welcome", "stage": "greeting", "seconds": 30, "teacher_en": "Let's review feelings!", "support_tr": "Duyguları tekrar edelim!" },
-            { "id": "review-1", "stage": "review", "seconds": 90, "review_targets": ["happy", "sad", "angry"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["happy", "sad", "angry"] },
-            { "id": "review-2", "stage": "review", "seconds": 90, "review_targets": ["scared", "sleepy", "surprised"], "teacher_en": "Listen and choose.", "support_tr": "Dinle ve seç.", "options": ["scared", "sleepy", "surprised"] },
-            { "id": "close", "stage": "completion", "seconds": 30, "teacher_en": "Emotions unit complete!", "support_tr": "Duygular ünitesi tamamlandı!" }
-          ]
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Emotions unit complete!",
+          "support_tr": "Duygular ünitesi tamamlandı!"
         }
       ]
     }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }

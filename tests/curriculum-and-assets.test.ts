@@ -8,11 +8,12 @@ import {
   PRE_A1_COLOR_SWATCHES,
   PRE_A1_WORD_LEXICON,
   getAnimalIllustrationUrl,
+  getPreA1PhonicsSound,
   getPreA1WordMeta,
   normalizePreA1Word,
 } from '../src/data/preA1Lexicon.ts';
 import { ILLUSTRATED_WORD_SLUGS } from '../src/components/WordIllustration.tsx';
-import { CURRICULUM_UNITS } from '../src/data/curriculum.ts';
+import { CURRICULUM_UNITS, VOCABULARY_BANK } from '../src/data/curriculum.ts';
 
 const root = process.cwd();
 
@@ -69,7 +70,67 @@ test('Pre-A1 listening and sound_phonics exercises never leak answer displayText
   }
 });
 
-test('Pre-A1 lessons include model_learn discovery, sound_phonics, word_matching, and memory_game activities', () => {
+test('Pre-A1 sound_phonics uses accurate initial phonemes without first-letter bugs', () => {
+  // Explicitly verify tricky digraph and irregular initial phonemes
+  assert.equal(getPreA1PhonicsSound('shirt')?.key, 'SH');
+  assert.equal(getPreA1PhonicsSound('shoes')?.key, 'SH');
+  assert.equal(getPreA1PhonicsSound('shop')?.key, 'SH');
+  assert.equal(getPreA1PhonicsSound('phone')?.key, 'F');
+  assert.equal(getPreA1PhonicsSound('one')?.key, 'W');
+  assert.equal(getPreA1PhonicsSound('circle')?.key, 'S');
+  assert.equal(getPreA1PhonicsSound('chair')?.key, 'CH');
+  assert.equal(getPreA1PhonicsSound('cheese')?.key, 'CH');
+  assert.equal(getPreA1PhonicsSound('three')?.key, 'TH');
+  assert.equal(getPreA1PhonicsSound('thank you')?.key, 'TH');
+  assert.equal(getPreA1PhonicsSound('giraffe')?.key, 'J');
+
+  let phonicsCount = 0;
+  for (const unit of PRE_A1_KIDS_UNITS) {
+    for (const lesson of unit.lessons) {
+      for (const ex of lesson.exercises) {
+        if (ex.type !== 'sound_phonics') continue;
+        phonicsCount += 1;
+        const targetSound = getPreA1PhonicsSound(ex.answerKey);
+        assert.ok(targetSound, `Missing initialSound for ${ex.answerKey}`);
+        assert.ok(ex.promptTr.includes(targetSound.cueTr), `Phonics promptTr must cite true phoneme for ${ex.answerKey}`);
+        for (const opt of ex.options || []) {
+          if (opt === ex.answerKey) continue;
+          const optSound = getPreA1PhonicsSound(opt);
+          assert.notEqual(
+            optSound?.key,
+            targetSound.key,
+            `Distractor '${opt}' in ${ex.id} shares phoneme key '${targetSound.key}' with '${ex.answerKey}'`,
+          );
+        }
+      }
+    }
+  }
+  assert.ok(phonicsCount >= 40, `Expected phonics checks across Pre-A1 sessions, found ${phonicsCount}`);
+});
+
+test('Every Pre-A1 micro-lesson includes an active Repeat After Me speaking exercise', () => {
+  let lessonCount = 0;
+  for (const unit of PRE_A1_KIDS_UNITS) {
+    for (const lesson of unit.lessons) {
+      lessonCount += 1;
+      const hasSpeaking = lesson.exercises.some(
+        (ex) => ex.type === 'pronunciation' || ex.type === 'speaking',
+      );
+      assert.ok(hasSpeaking, `Lesson ${lesson.id} is missing an active speaking/pronunciation exercise`);
+    }
+  }
+  assert.equal(lessonCount, 88);
+});
+
+test('Every Pre-A1 vocabulary card provides a 3-5 word child-friendly example sentence', () => {
+  for (const item of PRE_A1_KIDS_VOCAB) {
+    assert.notEqual(item.exampleEn.trim(), item.term.trim(), `Missing exampleEn sentence for ${item.term}`);
+    assert.notEqual(item.exampleTr.trim(), item.translationTr.trim(), `Missing exampleTr sentence for ${item.term}`);
+    assert.ok(item.exampleEn.trim().split(/\s+/).length >= 3, `Example too short for ${item.term}: ${item.exampleEn}`);
+  }
+});
+
+test('Pre-A1 lessons include model_learn discovery, sound_phonics, word_matching, memory_game, and pronunciation activities', () => {
   const exerciseTypes = new Set<string>();
   for (const unit of CURRICULUM_UNITS) {
     for (const lesson of unit.lessons) {
@@ -78,8 +139,27 @@ test('Pre-A1 lessons include model_learn discovery, sound_phonics, word_matching
       }
     }
   }
-  for (const requiredType of ['model_learn', 'listening', 'sound_phonics', 'word_matching', 'memory_game']) {
+  for (const requiredType of ['model_learn', 'listening', 'sound_phonics', 'word_matching', 'memory_game', 'pronunciation']) {
     assert.ok(exerciseTypes.has(requiredType), `Missing exercise type '${requiredType}'`);
+  }
+});
+
+test('Legacy adult A1/A2 vocabulary terms are removed from Kids curriculum', () => {
+  const combinedText = JSON.stringify({ VOCABULARY_BANK, CURRICULUM_UNITS });
+  for (const forbidden of ['Credit card', 'Return ticket', 'Reservation', 'university student']) {
+    assert.equal(combinedText.includes(forbidden), false, `Adult leftover found: ${forbidden}`);
+  }
+});
+
+test('All 22 Pre-A1 curriculum JSON files use unified top-level sessions schema and integrated status', () => {
+  const dir = join(root, 'docs', 'curriculum');
+  const files = readdirSync(dir).filter((name) => /^pre-a1-.*-micro-sessions-v1\.json$/.test(name)).sort();
+  assert.equal(files.length, 22);
+  for (const file of files) {
+    const parsed = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+    assert.equal(parsed.status, 'integrated', `${file} should have status 'integrated'`);
+    assert.ok(Array.isArray(parsed.sessions) && parsed.sessions.length === 4, `${file} must have 4 top-level sessions`);
+    assert.equal('modules' in parsed, false, `${file} should not retain legacy modules wrapper`);
   }
 });
 
@@ -127,3 +207,4 @@ test('Brand name never appears as ÖGRENGÖ, ÖğrenGO, or ÖGRENGO in applicati
     assert.equal(forbidden.test(text), false, `Forbidden brand casing found in ${file}`);
   }
 });
+

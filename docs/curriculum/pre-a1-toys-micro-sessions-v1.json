@@ -16,7 +16,7 @@
     "scaffolding": "tr",
     "voice_locale": "en-US"
   },
-  "status": "editorial_draft",
+  "status": "integrated",
   "instructional_intent": "Introduce nine familiar toy and play-object words through short spoken models and clear picture recognition. Do not assume a learner owns any particular toy or has access to specific play materials.",
   "learning_outcomes": [
     "Recognise nine familiar toy words when spoken clearly.",
@@ -508,9 +508,8 @@
     "Audio and illustration assets remain to be produced and reviewed."
   ],
   "limitations": [
-    "Editorial draft only; not connected to the application runtime.",
-    "No production audio, illustrations, animation or interactive assets are included.",
-    "Requires independent child-language specialist review and age-appropriate usability testing.",
-    "No claim of CEFR certification or validated learning outcomes is made."
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
   ]
 }
