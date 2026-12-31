@@ -26,6 +26,9 @@ import objectsDraft from '../../docs/curriculum/pre-a1-everyday-objects-micro-se
 import greetingsDraft from '../../docs/curriculum/pre-a1-greetings-micro-sessions-v1.json';
 import instructionsDraft from '../../docs/curriculum/pre-a1-basic-instructions-micro-sessions-v1.json';
 import oppositesDraft from '../../docs/curriculum/pre-a1-basic-opposites-micro-sessions-v1.json';
+import positionsDraft from '../../docs/curriculum/pre-a1-positions-micro-sessions-v1.json';
+import daysDraft from '../../docs/curriculum/pre-a1-days-of-week-micro-sessions-v1.json';
+import aboutMeDraft from '../../docs/curriculum/pre-a1-about-me-micro-sessions-v1.json';
 
 type Bilingual = string | { en?: string; tr?: string };
 type Target = string | { id?: string; en?: string; tr?: string; pronunciation?: string };
@@ -116,6 +119,9 @@ const unitTitleTr: Record<string, string> = {
   'pre-a1-greetings-micro-sessions-v1': 'Selamlaşma ve Nezaket',
   'pre-a1-basic-instructions-micro-sessions-v1': 'Temel Yönergeler',
   'pre-a1-basic-opposites-micro-sessions-v1': 'Temel Zıt Kavramlar',
+  'pre-a1-positions-micro-sessions-v1': 'Nerede? (Yer Edatları)',
+  'pre-a1-days-of-week-micro-sessions-v1': 'Haftanın Günleri',
+  'pre-a1-about-me-micro-sessions-v1': 'Kendimi Tanıtıyorum',
 };
 
 function bilingual(value: Bilingual | undefined, fallback = '') {
@@ -484,10 +490,13 @@ const drafts = [
   greetingsDraft,
   instructionsDraft,
   oppositesDraft,
+  positionsDraft,
+  daysDraft,
+  aboutMeDraft,
 ] as unknown as Draft[];
 
 // The legacy Pre-A1 starter unit occupies unit_number 1 in this course.
-// Start the 22 Pre-A1 Kids thematic units at unit_number 2 without collisions.
+// Start the 25 Pre-A1 Kids thematic units at unit_number 2 without collisions.
 export const PRE_A1_KIDS_UNITS: CurriculumUnit[] = drafts.map((draft, index) =>
   buildDraftUnit(draft, index + 2),
 );

@@ -1,7 +1,10 @@
 {
   "schema_version": "1.0.0",
   "content_id": "pre-a1-food-drinks-micro-sessions-v1",
-  "title": "Food and Drinks",
+  "title": {
+    "en": "Food and Drinks",
+    "tr": "Yiyecekler ve İçecekler"
+  },
   "domain": "everyday_english_vocabulary",
   "level_design_label": "Pre-A1",
   "target_age": {
@@ -57,7 +60,10 @@
   "sessions": [
     {
       "id": "food-01",
-      "title": "Fruit",
+      "title": {
+        "en": "Fruit",
+        "tr": "Meyveler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "apple",
@@ -157,7 +163,10 @@
     },
     {
       "id": "food-02",
-      "title": "Everyday Food and Drinks",
+      "title": {
+        "en": "Everyday Food and Drinks",
+        "tr": "Günlük Yiyecekler ve İçecekler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "bread",
@@ -257,7 +266,10 @@
     },
     {
       "id": "food-03",
-      "title": "More Food and Drinks",
+      "title": {
+        "en": "More Food and Drinks",
+        "tr": "Diğer Yiyecekler ve İçecekler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "egg",
@@ -357,7 +369,10 @@
     },
     {
       "id": "food-04",
-      "title": "Food and Drinks Review",
+      "title": {
+        "en": "Food and Drinks Review",
+        "tr": "Yiyecekleri ve İçecekleri Tekrar Edelim"
+      },
       "duration_seconds": 270,
       "new_targets": [],
       "review_targets": [

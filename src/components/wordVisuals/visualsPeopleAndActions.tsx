@@ -799,6 +799,89 @@ export function renderPeopleAndActionsVisual(word: string, uid: string): ReactNo
         </g>
       );
 
+    // ── ABOUT ME / SELF-INTRODUCTION ──────────────────────────────────────────
+    case 'i am':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#EFF6FF" />
+          <g filter={`url(#${uid}-shadow)`}>
+            <MiniPerson uid={uid} cx={50} cy={58} scale={0.92} shirt="#2563EB" hair="#78350F" hairStyle="short" />
+          </g>
+          <circle cx="76" cy="24" r="10" fill="#FACC15" />
+          <text x="76" y="28" textAnchor="middle" fontSize="11" fontWeight="900" fill="#0D2B6B">I</text>
+        </g>
+      );
+
+    case 'my name is':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#FFF7ED" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Friendly kid name badge card */}
+            <rect x="13" y="25" width="74" height="50" rx="10" fill="#FFFFFF" stroke="#287CF5" strokeWidth="3" />
+            <rect x="13" y="25" width="74" height="17" rx="8" fill="#287CF5" />
+            <text x="50" y="37" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#FFFFFF">HELLO!</text>
+            <text x="50" y="61" textAnchor="middle" fontSize="13" fontWeight="800" fill="#0D2B6B">NAME</text>
+          </g>
+        </g>
+      );
+
+    case 'i like':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#FFF1F2" />
+          <g filter={`url(#${uid}-shadow)`}>
+            <path d="M50 78 C20 58 18 32 34 26 C42 23 48 29 50 35 C52 29 58 23 66 26 C82 32 80 58 50 78 Z" fill="#F43F5E" stroke="#9F1239" strokeWidth="2.5" />
+            <circle cx="38" cy="39" r="4" fill="#FECDD3" opacity="0.8" />
+          </g>
+        </g>
+      );
+
+    case 'i have':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#ECFDF5" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Happy gift box held with ribbon */}
+            <rect x="22" y="42" width="56" height="40" rx="6" fill="#34D399" stroke="#047857" strokeWidth="2.2" />
+            <rect x="18" y="32" width="64" height="13" rx="4" fill="#10B981" stroke="#047857" strokeWidth="2.2" />
+            <rect x="45" y="32" width="10" height="50" fill="#FACC15" />
+            <path d="M50 32 C38 18 28 24 38 32 M50 32 C62 18 72 24 62 32" fill="#FACC15" stroke="#B45309" strokeWidth="1.8" />
+          </g>
+        </g>
+      );
+
+    case 'i can':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#FEFCE8" />
+          <g filter={`url(#${uid}-shadow)`}>
+            <polygon points="50,14 60,36 84,39 66,55 71,79 50,67 29,79 34,55 16,39 40,36" fill="#FACC15" stroke="#B45309" strokeWidth="2.5" strokeLinejoin="round" />
+            <circle cx="43" cy="48" r="2.6" fill="#78350F" />
+            <circle cx="57" cy="48" r="2.6" fill="#78350F" />
+            <path d="M43 56 Q50 62 57 56" fill="none" stroke="#78350F" strokeWidth="2.4" strokeLinecap="round" />
+          </g>
+        </g>
+      );
+
+    case 'how old are you':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#F5F3FF" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Cheerful birthday cake with 6 lit candles */}
+            <rect x="19" y="54" width="62" height="28" rx="6" fill="#F472B6" stroke="#BE185D" strokeWidth="2.2" />
+            <path d="M19 60 Q28 69 37 60 Q46 69 55 60 Q64 69 73 60 Q79 65 81 60 V54 H19 Z" fill="#FFFFFF" />
+            {[29, 39, 50, 61, 71].map((x) => (
+              <g key={x}>
+                <rect x={x - 2.5} y="34" width="5" height="20" rx="2" fill="#38BDF8" stroke="#0284C7" strokeWidth="1.2" />
+                <ellipse cx={x} cy="29" rx="3" ry="5" fill="#FACC15" />
+              </g>
+            ))}
+          </g>
+        </g>
+      );
+
     default:
       return null;
   }

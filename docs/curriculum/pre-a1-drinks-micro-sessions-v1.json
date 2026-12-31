@@ -10,6 +10,7 @@
   "support_language": "Turkish",
   "cefr_design_label": "Pre-A1",
   "status": "integrated",
+  "unit_role": "spiral_review_and_extension",
   "design_principles": {
     "session_duration_minutes": {
       "min": 4,
@@ -35,13 +36,17 @@
           "id": "water",
           "en": "water",
           "tr": "su",
-          "pronunciation": "/ˈwɔːtər/"
+          "pronunciation": "/ˈwɔːtər/",
+          "spiral_review": true,
+          "introduced_in": "pre-a1-food-drinks-micro-sessions-v1"
         },
         {
           "id": "milk",
           "en": "milk",
           "tr": "süt",
-          "pronunciation": "/mɪlk/"
+          "pronunciation": "/mɪlk/",
+          "spiral_review": true,
+          "introduced_in": "pre-a1-food-drinks-micro-sessions-v1"
         }
       ],
       "timeline": [
@@ -117,7 +122,9 @@
           "id": "juice",
           "en": "juice",
           "tr": "meyve suyu",
-          "pronunciation": "/dʒuːs/"
+          "pronunciation": "/dʒuːs/",
+          "spiral_review": true,
+          "introduced_in": "pre-a1-food-drinks-micro-sessions-v1"
         },
         {
           "id": "tea",
@@ -205,7 +212,8 @@
           "id": "smoothie",
           "en": "smoothie",
           "tr": "meyveli içecek",
-          "pronunciation": "/ˈsmuːði/"
+          "pronunciation": "/ˈsmuːði/",
+          "optional_bonus": true
         }
       ],
       "timeline": [

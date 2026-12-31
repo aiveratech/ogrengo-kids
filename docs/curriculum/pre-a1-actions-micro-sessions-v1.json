@@ -1,7 +1,10 @@
 {
   "schema_version": "1.0.0",
   "content_id": "pre-a1-actions-micro-sessions-v1",
-  "title": "Actions and Movement",
+  "title": {
+    "en": "Actions and Movement",
+    "tr": "Eylemler ve Hareket"
+  },
   "domain": "vocabulary",
   "level_design_label": "Pre-A1",
   "target_age": {
@@ -45,7 +48,10 @@
   "sessions": [
     {
       "id": "actions-01",
-      "title": "Move and Go",
+      "title": {
+        "en": "Move and Go",
+        "tr": "Hareket Edelim"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "run",
@@ -145,7 +151,10 @@
     },
     {
       "id": "actions-02",
-      "title": "Everyday Actions",
+      "title": {
+        "en": "Everyday Actions",
+        "tr": "Günlük Eylemler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "sleep",
@@ -245,7 +254,10 @@
     },
     {
       "id": "actions-03",
-      "title": "What Are They Doing?",
+      "title": {
+        "en": "What Are They Doing?",
+        "tr": "Ne Yapıyorlar?"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "sit",
@@ -345,7 +357,10 @@
     },
     {
       "id": "actions-04",
-      "title": "Action Word Review",
+      "title": {
+        "en": "Action Word Review",
+        "tr": "Eylemleri Tekrar Edelim"
+      },
       "duration_seconds": 270,
       "new_targets": [],
       "review_targets": [

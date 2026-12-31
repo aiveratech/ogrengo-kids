@@ -17,11 +17,11 @@ import { CURRICULUM_UNITS, VOCABULARY_BANK } from '../src/data/curriculum.ts';
 
 const root = process.cwd();
 
-test('Pre-A1 Kids curriculum covers all 22 foundational categories without unitNumber collisions', () => {
-  assert.equal(PRE_A1_KIDS_UNITS.length, 22);
+test('Pre-A1 Kids curriculum covers all 25 foundational categories without unitNumber collisions', () => {
+  assert.equal(PRE_A1_KIDS_UNITS.length, 25);
 
   const unitNumbers = new Set(PRE_A1_KIDS_UNITS.map((u) => u.unitNumber));
-  assert.equal(unitNumbers.size, 22);
+  assert.equal(unitNumbers.size, 25);
 
   const expectedIds = [
     'u_kids_pre-a1-colors-micro-sessions-v1',
@@ -46,6 +46,9 @@ test('Pre-A1 Kids curriculum covers all 22 foundational categories without unitN
     'u_kids_pre-a1-greetings-micro-sessions-v1',
     'u_kids_pre-a1-basic-instructions-micro-sessions-v1',
     'u_kids_pre-a1-basic-opposites-micro-sessions-v1',
+    'u_kids_pre-a1-positions-micro-sessions-v1',
+    'u_kids_pre-a1-days-of-week-micro-sessions-v1',
+    'u_kids_pre-a1-about-me-micro-sessions-v1',
   ];
 
   const actualIds = new Set(PRE_A1_KIDS_UNITS.map((u) => u.id));
@@ -119,7 +122,7 @@ test('Every Pre-A1 micro-lesson includes an active Repeat After Me speaking exer
       assert.ok(hasSpeaking, `Lesson ${lesson.id} is missing an active speaking/pronunciation exercise`);
     }
   }
-  assert.equal(lessonCount, 88);
+  assert.equal(lessonCount, 100);
 });
 
 test('Every Pre-A1 vocabulary card provides a 3-5 word child-friendly example sentence', () => {
@@ -151,15 +154,56 @@ test('Legacy adult A1/A2 vocabulary terms are removed from Kids curriculum', () 
   }
 });
 
-test('All 22 Pre-A1 curriculum JSON files use unified top-level sessions schema and integrated status', () => {
+test('All 25 Pre-A1 curriculum JSON files use unified top-level sessions schema, integrated status, and bilingual titles', () => {
   const dir = join(root, 'docs', 'curriculum');
   const files = readdirSync(dir).filter((name) => /^pre-a1-.*-micro-sessions-v1\.json$/.test(name)).sort();
-  assert.equal(files.length, 22);
+  assert.equal(files.length, 25);
   for (const file of files) {
     const parsed = JSON.parse(readFileSync(join(dir, file), 'utf8'));
     assert.equal(parsed.status, 'integrated', `${file} should have status 'integrated'`);
     assert.ok(Array.isArray(parsed.sessions) && parsed.sessions.length === 4, `${file} must have 4 top-level sessions`);
     assert.equal('modules' in parsed, false, `${file} should not retain legacy modules wrapper`);
+    assert.ok(
+      parsed.title && typeof parsed.title === 'object' && typeof parsed.title.en === 'string' && typeof parsed.title.tr === 'string',
+      `${file} must store bilingual { en, tr } unit title`,
+    );
+    for (const session of parsed.sessions) {
+      assert.ok(
+        session.title && typeof session.title === 'object' && typeof session.title.en === 'string' && typeof session.title.tr === 'string',
+        `${file}/${session.id} must store bilingual { en, tr } session title`,
+      );
+    }
+  }
+});
+
+test('Weather includes cold, drinks marks spiral review, and optional bonus words are tagged in JSON and lexicon', () => {
+  const weatherUnit = PRE_A1_KIDS_UNITS.find((u) => u.id === 'u_kids_pre-a1-weather-micro-sessions-v1');
+  assert.ok(weatherUnit, 'Missing weather unit');
+  assert.ok(weatherUnit.vocabIds.includes('v_kids_cold'), 'Weather unit must include cold');
+  assert.ok(PRE_A1_KIDS_VOCAB.some((v) => v.term === 'cold'), 'PRE_A1_KIDS_VOCAB must include cold');
+
+  for (const bonusWord of ['smoothie', 'diamond', 'hexagon']) {
+    assert.equal(getPreA1WordMeta(bonusWord)?.isBonus, true, `${bonusWord} must have isBonus: true in lexicon`);
+  }
+
+  const drinksJson = JSON.parse(readFileSync(join(root, 'docs', 'curriculum', 'pre-a1-drinks-micro-sessions-v1.json'), 'utf8'));
+  assert.equal(drinksJson.unit_role, 'spiral_review_and_extension');
+  const drinkTargets = drinksJson.sessions.flatMap((s: { new_targets?: Array<Record<string, unknown>> }) => s.new_targets || []);
+  for (const word of ['water', 'milk', 'juice']) {
+    const entry = drinkTargets.find((t: Record<string, unknown>) => t.en === word);
+    assert.ok(entry, `Missing ${word} in drinks JSON`);
+    assert.equal(entry.spiral_review, true, `${word} must be tagged spiral_review: true`);
+    assert.equal(entry.introduced_in, 'pre-a1-food-drinks-micro-sessions-v1');
+  }
+  const smoothie = drinkTargets.find((t: Record<string, unknown>) => t.en === 'smoothie');
+  assert.equal(smoothie?.optional_bonus, true, 'smoothie must be tagged optional_bonus: true');
+
+  const shapesJson = JSON.parse(readFileSync(join(root, 'docs', 'curriculum', 'pre-a1-shapes-micro-sessions-v1.json'), 'utf8'));
+  const shapeTargets = shapesJson.sessions.flatMap((s: { new_targets?: Array<Record<string, unknown>> }) => s.new_targets || []);
+  for (const word of ['diamond', 'hexagon']) {
+    const entry = shapeTargets.find((t: Record<string, unknown>) => t.en === word);
+    assert.ok(entry && typeof entry === 'object', `Missing object entry for ${word} in shapes JSON`);
+    assert.equal(entry.optional_bonus, true, `${word} must be tagged optional_bonus: true`);
   }
 });
 

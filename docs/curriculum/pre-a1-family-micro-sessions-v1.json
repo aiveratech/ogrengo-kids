@@ -1,7 +1,10 @@
 {
   "schema_version": "1.0.0",
   "content_id": "pre-a1-family-micro-sessions-v1",
-  "title": "Family and Friends",
+  "title": {
+    "en": "Family and Friends",
+    "tr": "Aile ve Arkadaşlar"
+  },
   "domain": "vocabulary",
   "level_design_label": "Pre-A1",
   "target_age": {
@@ -50,7 +53,10 @@
   "sessions": [
     {
       "id": "family-01",
-      "title": "People in a Family",
+      "title": {
+        "en": "People in a Family",
+        "tr": "Ailedeki Kişiler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "mother",
@@ -150,7 +156,10 @@
     },
     {
       "id": "family-02",
-      "title": "Brothers and Babies",
+      "title": {
+        "en": "Brothers and Babies",
+        "tr": "Kardeşler ve Bebekler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "brother",
@@ -250,7 +259,10 @@
     },
     {
       "id": "family-03",
-      "title": "Grandfathers and Friends",
+      "title": {
+        "en": "Grandfathers and Friends",
+        "tr": "Dedeler ve Arkadaşlar"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "grandfather",
@@ -350,7 +362,10 @@
     },
     {
       "id": "family-04",
-      "title": "Family and Friends – Review",
+      "title": {
+        "en": "Family and Friends – Review",
+        "tr": "Aile ve Arkadaşları Tekrar Edelim"
+      },
       "duration_seconds": 270,
       "new_targets": [],
       "review_targets": [

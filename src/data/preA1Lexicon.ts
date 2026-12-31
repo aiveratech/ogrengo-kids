@@ -10,6 +10,7 @@ export interface PreA1WordMeta {
   tr: string;
   phonetic?: string;
   category?: string;
+  isBonus?: boolean;
   initialSound: PreA1PhonicsSound;
   exampleEn: string;
   exampleTr: string;
@@ -128,7 +129,7 @@ export const PRE_A1_WORD_LEXICON: Record<string, PreA1WordMeta> = {
   juice: { tr: 'Meyve suyu', phonetic: '/dʒuːs/', initialSound: PHONICS_SOUNDS.J, exampleEn: 'I like apple juice.', exampleTr: 'Elma suyunu severim.' },
   tea: { tr: 'Çay', phonetic: '/tiː/', initialSound: PHONICS_SOUNDS.T, exampleEn: 'Mom drinks warm tea.', exampleTr: 'Annem sıcak çay içer.' },
   lemonade: { tr: 'Limonata', phonetic: '/ˌleməˈneɪd/', initialSound: PHONICS_SOUNDS.L, exampleEn: 'Cold lemonade is nice.', exampleTr: 'Soğuk limonata güzeldir.' },
-  smoothie: { tr: 'Meyveli içecek', phonetic: '/ˈsmuːði/', initialSound: PHONICS_SOUNDS.S, exampleEn: 'This fruit smoothie is sweet.', exampleTr: 'Bu meyveli içecek tatlı.' },
+  smoothie: { tr: 'Meyveli içecek', phonetic: '/ˈsmuːði/', isBonus: true, initialSound: PHONICS_SOUNDS.S, exampleEn: 'This fruit smoothie is sweet.', exampleTr: 'Bu meyveli içecek tatlı.' },
 
   // Animals
   cat: { tr: 'Kedi', phonetic: '/kæt/', initialSound: PHONICS_SOUNDS.HARD_C, exampleEn: 'I see a cute cat.', exampleTr: 'Sevimli bir kedi görüyorum.' },
@@ -177,8 +178,8 @@ export const PRE_A1_WORD_LEXICON: Record<string, PreA1WordMeta> = {
   heart: { tr: 'Kalp', phonetic: '/hɑːrt/', initialSound: PHONICS_SOUNDS.H, exampleEn: 'I draw a red heart.', exampleTr: 'Kırmızı bir kalp çizerim.' },
   rectangle: { tr: 'Dikdörtgen', phonetic: '/ˈrektæŋɡəl/', initialSound: PHONICS_SOUNDS.R, exampleEn: 'My book is a rectangle.', exampleTr: 'Kitabım bir dikdörtgendir.' },
   oval: { tr: 'Oval', phonetic: '/ˈoʊvəl/', initialSound: PHONICS_SOUNDS.OW, exampleEn: 'An egg is an oval.', exampleTr: 'Yumurta bir ovaldir.' },
-  diamond: { tr: 'Eşkenar dörtgen', phonetic: '/ˈdaɪəmənd/', initialSound: PHONICS_SOUNDS.D, exampleEn: 'My kite is a diamond.', exampleTr: 'Uçurtmam eşkenar dörtgendir.' },
-  hexagon: { tr: 'Altıgen', phonetic: '/ˈheksəɡɑːn/', initialSound: PHONICS_SOUNDS.H, exampleEn: 'A hexagon has six sides.', exampleTr: 'Altıgenin altı kenarı vardır.' },
+  diamond: { tr: 'Eşkenar dörtgen', phonetic: '/ˈdaɪəmənd/', isBonus: true, initialSound: PHONICS_SOUNDS.D, exampleEn: 'My kite is a diamond.', exampleTr: 'Uçurtmam eşkenar dörtgendir.' },
+  hexagon: { tr: 'Altıgen', phonetic: '/ˈheksəɡɑːn/', isBonus: true, initialSound: PHONICS_SOUNDS.H, exampleEn: 'A hexagon has six sides.', exampleTr: 'Altıgenin altı kenarı vardır.' },
 
   // Numbers
   one: { tr: 'Bir', phonetic: '/wʌn/', initialSound: PHONICS_SOUNDS.W_ONE, exampleEn: 'I see one star.', exampleTr: 'Bir yıldız görüyorum.' },
@@ -272,6 +273,7 @@ export const PRE_A1_WORD_LEXICON: Record<string, PreA1WordMeta> = {
   windy: { tr: 'Rüzgarlı', phonetic: '/ˈwɪndi/', initialSound: PHONICS_SOUNDS.W, exampleEn: 'It is windy today.', exampleTr: 'Bugün hava rüzgarlı.' },
   snowy: { tr: 'Karlı', phonetic: '/ˈsnoʊi/', initialSound: PHONICS_SOUNDS.S, exampleEn: 'Snowy days are white.', exampleTr: 'Karlı günler bembeyazdır.' },
   hot: { tr: 'Sıcak', phonetic: '/hɑːt/', initialSound: PHONICS_SOUNDS.H, exampleEn: 'The summer sun is hot.', exampleTr: 'Yaz güneşi sıcaktır.' },
+  cold: { tr: 'Soğuk', phonetic: '/koʊld/', initialSound: PHONICS_SOUNDS.HARD_C, exampleEn: 'Snowy days are cold.', exampleTr: 'Karlı günler soğuktur.' },
 
   // Emotions
   happy: { tr: 'Mutlu', phonetic: '/ˈhæpi/', initialSound: PHONICS_SOUNDS.H, exampleEn: 'I feel happy today.', exampleTr: 'Bugün mutlu hissediyorum.' },
@@ -320,6 +322,31 @@ export const PRE_A1_WORD_LEXICON: Record<string, PreA1WordMeta> = {
   slow: { tr: 'Yavaş', phonetic: '/sloʊ/', initialSound: PHONICS_SOUNDS.S, exampleEn: 'The turtle walks slowly.', exampleTr: 'Kaplumbağa yavaş yürür.' },
   up: { tr: 'Yukarı', phonetic: '/ʌp/', initialSound: PHONICS_SOUNDS.UH, exampleEn: 'Look up at the stars!', exampleTr: 'Yukarı, yıldızlara bak!' },
   down: { tr: 'Aşağı', phonetic: '/daʊn/', initialSound: PHONICS_SOUNDS.D, exampleEn: 'Sit down and rest.', exampleTr: 'Otur ve dinlen.' },
+
+  // Positions (Bridge Unit)
+  in: { tr: 'İçinde', phonetic: '/ɪn/', initialSound: PHONICS_SOUNDS.IH, exampleEn: 'The ball is in the box.', exampleTr: 'Top kutunun içindedir.' },
+  on: { tr: 'Üstünde', phonetic: '/ɑːn/', initialSound: PHONICS_SOUNDS.AO, exampleEn: 'The ball is on the box.', exampleTr: 'Top kutunun üstündedir.' },
+  under: { tr: 'Altında', phonetic: '/ˈʌndər/', initialSound: PHONICS_SOUNDS.UH, exampleEn: 'The ball is under the table.', exampleTr: 'Top masanın altındadır.' },
+  near: { tr: 'Yakınında', phonetic: '/nɪr/', initialSound: PHONICS_SOUNDS.N, exampleEn: 'The cat is near the door.', exampleTr: 'Kedi kapının yakınındadır.' },
+  'next to': { tr: 'Bitişiğinde', phonetic: '/nekst tuː/', initialSound: PHONICS_SOUNDS.N, exampleEn: 'Sit next to your friend.', exampleTr: 'Arkadaşının bitişiğine otur.' },
+  behind: { tr: 'Arkasında', phonetic: '/bɪˈhaɪnd/', initialSound: PHONICS_SOUNDS.B, exampleEn: 'The teddy is behind the box.', exampleTr: 'Oyuncak ayı kutunun arkasında.' },
+
+  // Days of the Week (Bridge Unit)
+  monday: { tr: 'Pazartesi', phonetic: '/ˈmʌndeɪ/', initialSound: PHONICS_SOUNDS.M, exampleEn: 'School starts on Monday.', exampleTr: 'Okul pazartesi günü başlar.' },
+  tuesday: { tr: 'Salı', phonetic: '/ˈtuːzdeɪ/', initialSound: PHONICS_SOUNDS.T, exampleEn: 'We draw on Tuesday.', exampleTr: 'Salı günü resim çizeriz.' },
+  wednesday: { tr: 'Çarşamba', phonetic: '/ˈwenzdeɪ/', initialSound: PHONICS_SOUNDS.W, exampleEn: 'We sing on Wednesday.', exampleTr: 'Çarşamba günü şarkı söyleriz.' },
+  thursday: { tr: 'Perşembe', phonetic: '/ˈθɜːrzdeɪ/', initialSound: PHONICS_SOUNDS.TH, exampleEn: 'We read on Thursday.', exampleTr: 'Perşembe günü kitap okuruz.' },
+  friday: { tr: 'Cuma', phonetic: '/ˈfraɪdeɪ/', initialSound: PHONICS_SOUNDS.F, exampleEn: 'Friday is fun day!', exampleTr: 'Cuma çok eğlenceli gündür!' },
+  saturday: { tr: 'Cumartesi', phonetic: '/ˈsætərdeɪ/', initialSound: PHONICS_SOUNDS.S, exampleEn: 'We play on Saturday.', exampleTr: 'Cumartesi günü oyun oynarız.' },
+  sunday: { tr: 'Pazar', phonetic: '/ˈsʌndeɪ/', initialSound: PHONICS_SOUNDS.S, exampleEn: 'Sunday is family day.', exampleTr: 'Pazar aile günüdür.' },
+
+  // About Me / Self-Introduction (Bridge Unit)
+  'i am': { tr: 'Ben ...-im', phonetic: '/aɪ æm/', initialSound: PHONICS_SOUNDS.AY, exampleEn: 'I am happy today.', exampleTr: 'Bugün çok mutluyum.' },
+  'my name is': { tr: 'Benim adım ...', phonetic: '/maɪ neɪm ɪz/', initialSound: PHONICS_SOUNDS.M, exampleEn: 'My name is Deniz.', exampleTr: 'Benim adım Deniz.' },
+  'i like': { tr: 'Ben ... severim', phonetic: '/aɪ laɪk/', initialSound: PHONICS_SOUNDS.AY, exampleEn: 'I like red apples.', exampleTr: 'Kırmızı elmaları severim.' },
+  'i have': { tr: 'Benim ... var', phonetic: '/aɪ hæv/', initialSound: PHONICS_SOUNDS.AY, exampleEn: 'I have a blue ball.', exampleTr: 'Mavi bir topum var.' },
+  'i can': { tr: 'Ben ... yapabilirim', phonetic: '/aɪ kæn/', initialSound: PHONICS_SOUNDS.AY, exampleEn: 'I can jump high!', exampleTr: 'Yükseğe zıplayabilirim!' },
+  'how old are you': { tr: 'Kaç yaşındasın?', phonetic: '/haʊ oʊld ɑːr juː/', initialSound: PHONICS_SOUNDS.H, exampleEn: 'Hello! How old are you?', exampleTr: 'Merhaba! Kaç yaşındasın?' },
 };
 
 export function normalizePreA1Word(value: string): string {

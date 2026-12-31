@@ -28,7 +28,7 @@ export const ILLUSTRATED_WORD_SLUGS = [
   'ball', 'teddy', 'teddy bear', 'doll', 'blocks', 'kite', 'puzzle', 'robot',
   'car', 'bus', 'train', 'bike', 'plane', 'boat',
   // Nature, Weather & Places
-  'sun', 'sunny', 'moon', 'tree', 'flower', 'river', 'cloud', 'cloudy', 'rainy', 'windy', 'snowy', 'hot',
+  'sun', 'sunny', 'moon', 'tree', 'flower', 'river', 'cloud', 'cloudy', 'rainy', 'windy', 'snowy', 'hot', 'cold',
   'park', 'school', 'zoo', 'shop', 'beach',
   // Family & Body Parts
   'mother', 'father', 'sister', 'brother', 'baby', 'grandma', 'grandmother', 'grandpa', 'grandfather', 'friend', 'family', 'teacher',
@@ -40,6 +40,10 @@ export const ILLUSTRATED_WORD_SLUGS = [
   'hello', 'hi', 'goodbye', 'bye', 'please', 'thank you',
   'look', 'listen', 'point', 'open', 'close', 'stop',
   'big', 'small', 'fast', 'slow', 'up', 'down',
+  // Bridge Units: Positions, Days of Week, About Me
+  'in', 'on', 'under', 'near', 'next to', 'behind',
+  'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
+  'i am', 'my name is', 'i like', 'i have', 'i can', 'how old are you',
 ] as const;
 
 export function WordIllustration({ word, size = 'large', className = '', context = '' }: Props) {

@@ -178,10 +178,10 @@
     {
       "id": "weather-03",
       "title": {
-        "en": "Snowy and Hot",
-        "tr": "Karlı ve Sıcak"
+        "en": "Snowy, Hot and Cold",
+        "tr": "Karlı, Sıcak ve Soğuk"
       },
-      "duration_seconds": 270,
+      "duration_seconds": 330,
       "new_targets": [
         {
           "id": "snowy",
@@ -194,20 +194,26 @@
           "en": "hot",
           "tr": "sıcak",
           "pronunciation": "/hɑːt/"
+        },
+        {
+          "id": "cold",
+          "en": "cold",
+          "tr": "soğuk",
+          "pronunciation": "/koʊld/"
         }
       ],
       "timeline": [
         {
           "id": "welcome",
           "stage": "greeting",
-          "seconds": 30,
-          "teacher_en": "Winter snow and summer sun!",
-          "support_tr": "Kış karı ve yaz sıcağı!"
+          "seconds": 25,
+          "teacher_en": "Winter snow, hot sun, and cold wind!",
+          "support_tr": "Kış karı, sıcak güneş ve soğuk rüzgar!"
         },
         {
           "id": "model-snowy",
           "stage": "model",
-          "seconds": 45,
+          "seconds": 40,
           "target": "snowy",
           "teacher_en": "It is snowy!",
           "support_tr": "Hava karlı!"
@@ -215,15 +221,23 @@
         {
           "id": "model-hot",
           "stage": "model",
-          "seconds": 45,
+          "seconds": 40,
           "target": "hot",
           "teacher_en": "It is hot!",
           "support_tr": "Hava sıcak!"
         },
         {
+          "id": "model-cold",
+          "stage": "model",
+          "seconds": 40,
+          "target": "cold",
+          "teacher_en": "It is cold!",
+          "support_tr": "Hava soğuk!"
+        },
+        {
           "id": "guided-snowy",
           "stage": "guided_choice",
-          "seconds": 60,
+          "seconds": 50,
           "target": "snowy",
           "teacher_en": "Choose snowy.",
           "support_tr": "Karlı olanı seç.",
@@ -237,16 +251,30 @@
         {
           "id": "guided-hot",
           "stage": "guided_choice",
-          "seconds": 60,
+          "seconds": 50,
           "target": "hot",
           "teacher_en": "Choose hot.",
           "support_tr": "Sıcak olanı seç.",
           "options": [
             "hot",
-            "snowy"
+            "cold"
           ],
           "correct": "hot",
           "feedback_correct_en": "Great! Hot."
+        },
+        {
+          "id": "guided-cold",
+          "stage": "guided_choice",
+          "seconds": 55,
+          "target": "cold",
+          "teacher_en": "Choose cold.",
+          "support_tr": "Soğuk olanı seç.",
+          "options": [
+            "cold",
+            "hot"
+          ],
+          "correct": "cold",
+          "feedback_correct_en": "Yes! Cold."
         },
         {
           "id": "close",
@@ -271,7 +299,8 @@
         "cloudy",
         "windy",
         "snowy",
-        "hot"
+        "hot",
+        "cold"
       ],
       "timeline": [
         {
@@ -305,14 +334,16 @@
           "review_targets": [
             "windy",
             "snowy",
-            "hot"
+            "hot",
+            "cold"
           ],
           "teacher_en": "Listen and choose.",
           "support_tr": "Dinle ve seç.",
           "options": [
             "windy",
             "snowy",
-            "hot"
+            "hot",
+            "cold"
           ]
         },
         {

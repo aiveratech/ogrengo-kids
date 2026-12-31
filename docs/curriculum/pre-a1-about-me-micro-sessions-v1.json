@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-about-me-micro-sessions-v1",
+  "title": {
+    "en": "All About Me",
+    "tr": "Kendimi Tanıtıyorum"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "unit_role": "bridge_to_a1",
+  "design_principles": {
+    "session_duration_minutes": {
+      "min": 4,
+      "max": 6
+    },
+    "maximum_new_spoken_targets_per_session": 3,
+    "independent_reading_required": false,
+    "independent_writing_required": false,
+    "replay_learner_controlled": true,
+    "assessment": "formative_picture_choice",
+    "feedback": "warm_specific_non_punitive"
+  },
+  "sessions": [
+    {
+      "id": "about-me-01",
+      "title": {
+        "en": "I Am and My Name Is",
+        "tr": "Ben ve Benim Adım"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "i am",
+          "en": "i am",
+          "tr": "ben ...yim",
+          "pronunciation": "/aɪ æm/"
+        },
+        {
+          "id": "my name is",
+          "en": "my name is",
+          "tr": "benim adım",
+          "pronunciation": "/maɪ neɪm ɪz/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's say hello and introduce ourselves!",
+          "support_tr": "Merhaba deyip kendimizi tanıtalım!"
+        },
+        {
+          "id": "model-i-am",
+          "stage": "model",
+          "seconds": 45,
+          "target": "i am",
+          "teacher_en": "I am happy! I am six!",
+          "support_tr": "Ben mutluyum!"
+        },
+        {
+          "id": "model-my-name-is",
+          "stage": "model",
+          "seconds": 45,
+          "target": "my name is",
+          "teacher_en": "My name is Ogo!",
+          "support_tr": "Benim adım Ogo!"
+        },
+        {
+          "id": "guided-i-am",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "i am",
+          "teacher_en": "Listen and choose: I am.",
+          "support_tr": "Dinle ve 'I am' kartını seç.",
+          "options": [
+            "i am",
+            "my name is"
+          ],
+          "correct": "i am",
+          "feedback_correct_en": "Yes! I am."
+        },
+        {
+          "id": "guided-my-name-is",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "my name is",
+          "teacher_en": "Listen and choose: My name is.",
+          "support_tr": "Dinle ve 'My name is' kartını seç.",
+          "options": [
+            "my name is",
+            "i am"
+          ],
+          "correct": "my name is",
+          "feedback_correct_en": "Great! My name is."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Well done!",
+          "support_tr": "Harika!"
+        }
+      ]
+    },
+    {
+      "id": "about-me-02",
+      "title": {
+        "en": "I Like and I Have",
+        "tr": "Severim ve Sahibim"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "i like",
+          "en": "i like",
+          "tr": "severim",
+          "pronunciation": "/aɪ laɪk/"
+        },
+        {
+          "id": "i have",
+          "en": "i have",
+          "tr": "sahibim / var",
+          "pronunciation": "/aɪ hæv/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Share what you like and have!",
+          "support_tr": "Neleri sevdiğini ve nelerin olduğunu söyle!"
+        },
+        {
+          "id": "model-i-like",
+          "stage": "model",
+          "seconds": 45,
+          "target": "i like",
+          "teacher_en": "I like apples!",
+          "support_tr": "Elmayı severim!"
+        },
+        {
+          "id": "model-i-have",
+          "stage": "model",
+          "seconds": 45,
+          "target": "i have",
+          "teacher_en": "I have a book!",
+          "support_tr": "Bir kitabım var!"
+        },
+        {
+          "id": "guided-i-like",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "i like",
+          "teacher_en": "Find I like.",
+          "support_tr": "'Severim' kartını bul.",
+          "options": [
+            "i like",
+            "i have"
+          ],
+          "correct": "i like",
+          "feedback_correct_en": "Yes! I like."
+        },
+        {
+          "id": "guided-i-have",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "i have",
+          "teacher_en": "Find I have.",
+          "support_tr": "'Var / sahibim' kartını bul.",
+          "options": [
+            "i have",
+            "i like"
+          ],
+          "correct": "i have",
+          "feedback_correct_en": "Nice! I have."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "about-me-03",
+      "title": {
+        "en": "I Can and How Old Are You?",
+        "tr": "Yapabilirim ve Kaç Yaşındasın?"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "i can",
+          "en": "i can",
+          "tr": "yapabilirim",
+          "pronunciation": "/aɪ kæn/"
+        },
+        {
+          "id": "how old are you",
+          "en": "how old are you",
+          "tr": "kaç yaşındasın",
+          "pronunciation": "/haʊ oʊld ɑːr juː/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Say what you can do and ask ages!",
+          "support_tr": "Neler yapabildiğini söyle ve yaşını sor!"
+        },
+        {
+          "id": "model-i-can",
+          "stage": "model",
+          "seconds": 45,
+          "target": "i can",
+          "teacher_en": "I can jump!",
+          "support_tr": "Zıplayabilirim!"
+        },
+        {
+          "id": "model-how-old",
+          "stage": "model",
+          "seconds": 45,
+          "target": "how old are you",
+          "teacher_en": "How old are you?",
+          "support_tr": "Kaç yaşındasın?"
+        },
+        {
+          "id": "guided-i-can",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "i can",
+          "teacher_en": "Choose I can.",
+          "support_tr": "'Yapabilirim' kartını seç.",
+          "options": [
+            "i can",
+            "how old are you"
+          ],
+          "correct": "i can",
+          "feedback_correct_en": "Spot on! I can."
+        },
+        {
+          "id": "guided-how-old",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "how old are you",
+          "teacher_en": "Choose How old are you.",
+          "support_tr": "'Kaç yaşındasın' kartını seç.",
+          "options": [
+            "how old are you",
+            "i can"
+          ],
+          "correct": "how old are you",
+          "feedback_correct_en": "Awesome! How old are you?"
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Great work!",
+          "support_tr": "Harika çalışma!"
+        }
+      ]
+    },
+    {
+      "id": "about-me-04",
+      "title": {
+        "en": "All About Me Review",
+        "tr": "Kendimi Tanıtıyorum Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "i am",
+        "my name is",
+        "i like",
+        "i have",
+        "i can",
+        "how old are you"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review all six phrases!",
+          "support_tr": "Altı kalıbı tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "i am",
+            "my name is",
+            "i like"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "i am",
+            "my name is",
+            "i like"
+          ]
+        },
+        {
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "i have",
+            "i can",
+            "how old are you"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "i have",
+            "i can",
+            "how old are you"
+          ]
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "All About Me unit complete!",
+          "support_tr": "Kendimi Tanıtıyorum ünitesi tamamlandı!"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
+  ]
+}

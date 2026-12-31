@@ -1,7 +1,10 @@
 {
   "schema_version": "1.0.0",
   "content_id": "pre-a1-body-parts-micro-sessions-v1",
-  "title": "My Body",
+  "title": {
+    "en": "My Body",
+    "tr": "Vücudum"
+  },
   "domain": "vocabulary",
   "level_design_label": "Pre-A1",
   "target_age": {
@@ -49,7 +52,10 @@
   "sessions": [
     {
       "id": "body-01",
-      "title": "Face – Part 1",
+      "title": {
+        "en": "Face – Part 1",
+        "tr": "Yüz – 1. Bölüm"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "head",
@@ -149,7 +155,10 @@
     },
     {
       "id": "body-02",
-      "title": "Face – Part 2",
+      "title": {
+        "en": "Face – Part 2",
+        "tr": "Yüz – 2. Bölüm"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "nose",
@@ -249,7 +258,10 @@
     },
     {
       "id": "body-03",
-      "title": "Arms and Legs",
+      "title": {
+        "en": "Arms and Legs",
+        "tr": "Kollar ve Bacaklar"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "arms",
@@ -349,7 +361,10 @@
     },
     {
       "id": "body-04",
-      "title": "My Body – Review",
+      "title": {
+        "en": "My Body – Review",
+        "tr": "Vücudumuzu Tekrar Edelim"
+      },
       "duration_seconds": 270,
       "new_targets": [],
       "review_targets": [

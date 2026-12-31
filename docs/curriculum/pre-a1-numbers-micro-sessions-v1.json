@@ -1,7 +1,10 @@
 {
   "schema_version": "1.0.0",
   "content_id": "pre-a1-numbers-micro-sessions-v1",
-  "title": "Numbers 1–10",
+  "title": {
+    "en": "Numbers 1–10",
+    "tr": "1–10 Sayıları"
+  },
   "domain": "early_numeracy_and_english_vocabulary",
   "level_design_label": "Pre-A1",
   "target_age": {
@@ -55,7 +58,10 @@
   "sessions": [
     {
       "id": "numbers-01",
-      "title": "Numbers 1, 2 and 3",
+      "title": {
+        "en": "Numbers 1, 2 and 3",
+        "tr": "1, 2 ve 3"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "one",
@@ -163,7 +169,10 @@
     },
     {
       "id": "numbers-02",
-      "title": "Numbers 4, 5 and 6",
+      "title": {
+        "en": "Numbers 4, 5 and 6",
+        "tr": "4, 5 ve 6"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "four",
@@ -271,7 +280,10 @@
     },
     {
       "id": "numbers-03",
-      "title": "Numbers 7, 8 and 9",
+      "title": {
+        "en": "Numbers 7, 8 and 9",
+        "tr": "7, 8 ve 9"
+      },
       "duration_seconds": 240,
       "new_targets": [
         "seven",
@@ -371,7 +383,10 @@
     },
     {
       "id": "numbers-04",
-      "title": "Number 10 and Numbers 1–10 Review",
+      "title": {
+        "en": "Number 10 and Numbers 1–10 Review",
+        "tr": "10 Sayısı ve 1–10 Tekrar"
+      },
       "duration_seconds": 255,
       "new_targets": [
         "ten"

@@ -116,7 +116,10 @@
   "sessions": [
     {
       "id": "toys-01",
-      "title": "Things to Play With",
+      "title": {
+        "en": "Things to Play With",
+        "tr": "Oynayabileceğimiz Şeyler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "ball",
@@ -219,7 +222,10 @@
     },
     {
       "id": "toys-02",
-      "title": "Little Toy Vehicles",
+      "title": {
+        "en": "Little Toy Vehicles",
+        "tr": "Oyuncak Taşıtlar"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "car",
@@ -322,7 +328,10 @@
     },
     {
       "id": "toys-03",
-      "title": "More Playtime Words",
+      "title": {
+        "en": "More Playtime Words",
+        "tr": "Oyun Zamanı Kelimeleri"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "kite",
@@ -425,7 +434,10 @@
     },
     {
       "id": "toys-04",
-      "title": "Toys Review",
+      "title": {
+        "en": "Toys Review",
+        "tr": "Oyuncakları Tekrar Edelim"
+      },
       "duration_seconds": 270,
       "new_targets": [],
       "review_targets": [

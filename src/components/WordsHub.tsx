@@ -167,7 +167,14 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
             {getPreA1WordMeta(activeCard.vocab.term) && (
               <WordIllustration word={activeCard.vocab.term} size="large" context={activeCard.vocab.translationTr} />
             )}
-            <p className="font-display text-3xl font-bold text-[#0D2B6B]">{activeCard.vocab.term}</p>
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              <p className="font-display text-3xl font-bold text-[#0D2B6B]">{activeCard.vocab.term}</p>
+              {getPreA1WordMeta(activeCard.vocab.term)?.isBonus && (
+                <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#FFF7EB] text-[#B45309] border border-[#FFAB45]/40">
+                  Bonus
+                </span>
+              )}
+            </div>
             <p className="text-sm text-[#52678E]">{activeCard.vocab.phonetic} · {activeCard.vocab.partOfSpeech}</p>
             <button
               onClick={(e) => {
@@ -275,6 +282,11 @@ export function WordsHub({ state, onReviewCard }: WordsHubProps) {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-display font-bold text-sm text-[#0D2B6B]">{vocab.term}</span>
+                    {getPreA1WordMeta(vocab.term)?.isBonus && (
+                      <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-[#FFF7EB] text-[#B45309] border border-[#FFAB45]/40">
+                        Bonus
+                      </span>
+                    )}
                     <span className="text-xs text-[#52678E]">{vocab.phonetic}</span>
                   </div>
                   <p className="text-xs text-[#52678E] truncate">

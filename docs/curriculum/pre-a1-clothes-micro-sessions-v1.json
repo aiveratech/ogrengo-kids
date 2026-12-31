@@ -1,7 +1,10 @@
 {
   "schema_version": "1.0.0",
   "content_id": "pre-a1-clothes-micro-sessions-v1",
-  "title": "Clothes",
+  "title": {
+    "en": "Clothes",
+    "tr": "Giysiler"
+  },
   "domain": "everyday_english_vocabulary",
   "level_design_label": "Pre-A1",
   "target_age": {
@@ -123,7 +126,10 @@
   "sessions": [
     {
       "id": "clothes-01",
-      "title": "Everyday Clothes",
+      "title": {
+        "en": "Everyday Clothes",
+        "tr": "Günlük Giysiler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "shirt",
@@ -226,7 +232,10 @@
     },
     {
       "id": "clothes-02",
-      "title": "Shoes and Accessories",
+      "title": {
+        "en": "Shoes and Accessories",
+        "tr": "Ayakkabılar ve Aksesuarlar"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "shoes",
@@ -329,7 +338,10 @@
     },
     {
       "id": "clothes-03",
-      "title": "Clothes for Different Weather",
+      "title": {
+        "en": "Clothes for Different Weather",
+        "tr": "Farklı Havalara Uygun Giysiler"
+      },
       "duration_seconds": 300,
       "new_targets": [
         "coat",
@@ -432,7 +444,10 @@
     },
     {
       "id": "clothes-04",
-      "title": "Clothes Review",
+      "title": {
+        "en": "Clothes Review",
+        "tr": "Giysileri Tekrar Edelim"
+      },
       "duration_seconds": 270,
       "new_targets": [],
       "review_targets": [

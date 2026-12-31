@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-days-of-week-micro-sessions-v1",
+  "title": {
+    "en": "Days of the Week",
+    "tr": "Haftanın Günleri"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "unit_role": "bridge_to_a1",
+  "design_principles": {
+    "session_duration_minutes": {
+      "min": 4,
+      "max": 6
+    },
+    "maximum_new_spoken_targets_per_session": 3,
+    "independent_reading_required": false,
+    "independent_writing_required": false,
+    "replay_learner_controlled": true,
+    "assessment": "formative_picture_choice",
+    "feedback": "warm_specific_non_punitive"
+  },
+  "sessions": [
+    {
+      "id": "days-01",
+      "title": {
+        "en": "Monday, Tuesday, Wednesday",
+        "tr": "Pazartesi, Salı, Çarşamba"
+      },
+      "duration_seconds": 330,
+      "new_targets": [
+        {
+          "id": "monday",
+          "en": "monday",
+          "tr": "pazartesi",
+          "pronunciation": "/ˈmʌndeɪ/"
+        },
+        {
+          "id": "tuesday",
+          "en": "tuesday",
+          "tr": "salı",
+          "pronunciation": "/ˈtuːzdeɪ/"
+        },
+        {
+          "id": "wednesday",
+          "en": "wednesday",
+          "tr": "çarşamba",
+          "pronunciation": "/ˈwenzdeɪ/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 25,
+          "teacher_en": "Let's learn the first three days!",
+          "support_tr": "İlk üç günü öğrenelim!"
+        },
+        {
+          "id": "model-monday",
+          "stage": "model",
+          "seconds": 40,
+          "target": "monday",
+          "teacher_en": "Today is Monday!",
+          "support_tr": "Bugün Pazartesi!"
+        },
+        {
+          "id": "model-tuesday",
+          "stage": "model",
+          "seconds": 40,
+          "target": "tuesday",
+          "teacher_en": "Today is Tuesday!",
+          "support_tr": "Bugün Salı!"
+        },
+        {
+          "id": "model-wednesday",
+          "stage": "model",
+          "seconds": 40,
+          "target": "wednesday",
+          "teacher_en": "Today is Wednesday!",
+          "support_tr": "Bugün Çarşamba!"
+        },
+        {
+          "id": "guided-monday",
+          "stage": "guided_choice",
+          "seconds": 50,
+          "target": "monday",
+          "teacher_en": "Choose Monday.",
+          "support_tr": "Pazartesi gününü seç.",
+          "options": [
+            "monday",
+            "tuesday"
+          ],
+          "correct": "monday",
+          "feedback_correct_en": "Yes! Monday."
+        },
+        {
+          "id": "guided-tuesday",
+          "stage": "guided_choice",
+          "seconds": 50,
+          "target": "tuesday",
+          "teacher_en": "Choose Tuesday.",
+          "support_tr": "Salı gününü seç.",
+          "options": [
+            "tuesday",
+            "wednesday"
+          ],
+          "correct": "tuesday",
+          "feedback_correct_en": "Great! Tuesday."
+        },
+        {
+          "id": "guided-wednesday",
+          "stage": "guided_choice",
+          "seconds": 55,
+          "target": "wednesday",
+          "teacher_en": "Choose Wednesday.",
+          "support_tr": "Çarşamba gününü seç.",
+          "options": [
+            "wednesday",
+            "monday"
+          ],
+          "correct": "wednesday",
+          "feedback_correct_en": "Super! Wednesday."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Well done!",
+          "support_tr": "Harika!"
+        }
+      ]
+    },
+    {
+      "id": "days-02",
+      "title": {
+        "en": "Thursday and Friday",
+        "tr": "Perşembe ve Cuma"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "thursday",
+          "en": "thursday",
+          "tr": "perşembe",
+          "pronunciation": "/ˈθɜːrzdeɪ/"
+        },
+        {
+          "id": "friday",
+          "en": "friday",
+          "tr": "cuma",
+          "pronunciation": "/ˈfraɪdeɪ/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's learn Thursday and Friday!",
+          "support_tr": "Perşembe ve Cuma günlerini öğrenelim!"
+        },
+        {
+          "id": "model-thursday",
+          "stage": "model",
+          "seconds": 45,
+          "target": "thursday",
+          "teacher_en": "Today is Thursday!",
+          "support_tr": "Bugün Perşembe!"
+        },
+        {
+          "id": "model-friday",
+          "stage": "model",
+          "seconds": 45,
+          "target": "friday",
+          "teacher_en": "Today is Friday!",
+          "support_tr": "Bugün Cuma!"
+        },
+        {
+          "id": "guided-thursday",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "thursday",
+          "teacher_en": "Find Thursday.",
+          "support_tr": "Perşembe gününü bul.",
+          "options": [
+            "thursday",
+            "friday"
+          ],
+          "correct": "thursday",
+          "feedback_correct_en": "Yes! Thursday."
+        },
+        {
+          "id": "guided-friday",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "friday",
+          "teacher_en": "Find Friday.",
+          "support_tr": "Cuma gününü bul.",
+          "options": [
+            "friday",
+            "thursday"
+          ],
+          "correct": "friday",
+          "feedback_correct_en": "Nice! Friday."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "days-03",
+      "title": {
+        "en": "Saturday and Sunday",
+        "tr": "Cumartesi ve Pazar"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "saturday",
+          "en": "saturday",
+          "tr": "cumartesi",
+          "pronunciation": "/ˈsætərdeɪ/"
+        },
+        {
+          "id": "sunday",
+          "en": "sunday",
+          "tr": "pazar",
+          "pronunciation": "/ˈsʌndeɪ/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "It is weekend time!",
+          "support_tr": "Hafta sonu zamanı!"
+        },
+        {
+          "id": "model-saturday",
+          "stage": "model",
+          "seconds": 45,
+          "target": "saturday",
+          "teacher_en": "Today is Saturday!",
+          "support_tr": "Bugün Cumartesi!"
+        },
+        {
+          "id": "model-sunday",
+          "stage": "model",
+          "seconds": 45,
+          "target": "sunday",
+          "teacher_en": "Today is Sunday!",
+          "support_tr": "Bugün Pazar!"
+        },
+        {
+          "id": "guided-saturday",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "saturday",
+          "teacher_en": "Choose Saturday.",
+          "support_tr": "Cumartesi gününü seç.",
+          "options": [
+            "saturday",
+            "sunday"
+          ],
+          "correct": "saturday",
+          "feedback_correct_en": "Spot on! Saturday."
+        },
+        {
+          "id": "guided-sunday",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "sunday",
+          "teacher_en": "Choose Sunday.",
+          "support_tr": "Pazar gününü seç.",
+          "options": [
+            "sunday",
+            "saturday"
+          ],
+          "correct": "sunday",
+          "feedback_correct_en": "Awesome! Sunday."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Great work!",
+          "support_tr": "Harika çalışma!"
+        }
+      ]
+    },
+    {
+      "id": "days-04",
+      "title": {
+        "en": "Days of the Week Review",
+        "tr": "Haftanın Günleri Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review all seven days!",
+          "support_tr": "Haftanın yedi gününü tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "monday",
+            "tuesday",
+            "wednesday"
+          ],
+          "teacher_en": "Listen and choose the day.",
+          "support_tr": "Dinle ve günü seç.",
+          "options": [
+            "monday",
+            "tuesday",
+            "wednesday"
+          ]
+        },
+        {
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "teacher_en": "Listen and choose the day.",
+          "support_tr": "Dinle ve günü seç.",
+          "options": [
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ]
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Days unit complete!",
+          "support_tr": "Haftanın günleri ünitesi tamamlandı!"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
+  ]
+}

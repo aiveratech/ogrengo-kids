@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0.0",
+  "content_id": "pre-a1-positions-micro-sessions-v1",
+  "title": {
+    "en": "Where Is It?",
+    "tr": "Nerede? (Yer Edatları)"
+  },
+  "target_age_band": "5-7",
+  "language": "English",
+  "support_language": "Turkish",
+  "cefr_design_label": "Pre-A1",
+  "status": "integrated",
+  "unit_role": "bridge_to_a1",
+  "design_principles": {
+    "session_duration_minutes": {
+      "min": 4,
+      "max": 6
+    },
+    "maximum_new_spoken_targets_per_session": 3,
+    "independent_reading_required": false,
+    "independent_writing_required": false,
+    "replay_learner_controlled": true,
+    "assessment": "formative_picture_choice",
+    "feedback": "warm_specific_non_punitive"
+  },
+  "sessions": [
+    {
+      "id": "positions-01",
+      "title": {
+        "en": "In and On",
+        "tr": "İçinde ve Üstünde"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "in",
+          "en": "in",
+          "tr": "içinde",
+          "pronunciation": "/ɪn/"
+        },
+        {
+          "id": "on",
+          "en": "on",
+          "tr": "üstünde",
+          "pronunciation": "/ɑːn/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's find where the ball is!",
+          "support_tr": "Topun nerede olduğunu bulalım!"
+        },
+        {
+          "id": "model-in",
+          "stage": "model",
+          "seconds": 45,
+          "target": "in",
+          "teacher_en": "The ball is in the box!",
+          "support_tr": "Top kutunun içinde!"
+        },
+        {
+          "id": "model-on",
+          "stage": "model",
+          "seconds": 45,
+          "target": "on",
+          "teacher_en": "The ball is on the box!",
+          "support_tr": "Top kutunun üstünde!"
+        },
+        {
+          "id": "guided-in",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "in",
+          "teacher_en": "Listen and choose: in.",
+          "support_tr": "Dinle ve 'içinde' olanı seç.",
+          "options": [
+            "in",
+            "on"
+          ],
+          "correct": "in",
+          "feedback_correct_en": "Yes! In the box."
+        },
+        {
+          "id": "guided-on",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "on",
+          "teacher_en": "Listen and choose: on.",
+          "support_tr": "Dinle ve 'üstünde' olanı seç.",
+          "options": [
+            "on",
+            "in"
+          ],
+          "correct": "on",
+          "feedback_correct_en": "Great! On the box."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Well done!",
+          "support_tr": "Harika!"
+        }
+      ]
+    },
+    {
+      "id": "positions-02",
+      "title": {
+        "en": "Under and Near",
+        "tr": "Altında ve Yakınında"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "under",
+          "en": "under",
+          "tr": "altında",
+          "pronunciation": "/ˈʌndər/"
+        },
+        {
+          "id": "near",
+          "en": "near",
+          "tr": "yakınında",
+          "pronunciation": "/nɪr/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's look under and near!",
+          "support_tr": "Altına ve yakınına bakalım!"
+        },
+        {
+          "id": "model-under",
+          "stage": "model",
+          "seconds": 45,
+          "target": "under",
+          "teacher_en": "The ball is under the table!",
+          "support_tr": "Top masanın altında!"
+        },
+        {
+          "id": "model-near",
+          "stage": "model",
+          "seconds": 45,
+          "target": "near",
+          "teacher_en": "The ball is near the box!",
+          "support_tr": "Top kutunun yakınında!"
+        },
+        {
+          "id": "guided-under",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "under",
+          "teacher_en": "Listen and find: under.",
+          "support_tr": "Dinle ve 'altında' olanı bul.",
+          "options": [
+            "under",
+            "near"
+          ],
+          "correct": "under",
+          "feedback_correct_en": "Yes! Under."
+        },
+        {
+          "id": "guided-near",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "near",
+          "teacher_en": "Listen and find: near.",
+          "support_tr": "Dinle ve 'yakınında' olanı bul.",
+          "options": [
+            "near",
+            "under"
+          ],
+          "correct": "near",
+          "feedback_correct_en": "Nice! Near."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Good job!",
+          "support_tr": "Aferin!"
+        }
+      ]
+    },
+    {
+      "id": "positions-03",
+      "title": {
+        "en": "Next To and Behind",
+        "tr": "Yanında ve Arkasında"
+      },
+      "duration_seconds": 270,
+      "new_targets": [
+        {
+          "id": "next to",
+          "en": "next to",
+          "tr": "yanında",
+          "pronunciation": "/ˈnekst tuː/"
+        },
+        {
+          "id": "behind",
+          "en": "behind",
+          "tr": "arkasında",
+          "pronunciation": "/bɪˈhaɪnd/"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Two more fun place words!",
+          "support_tr": "İki eğlenceli yer kelimesi daha!"
+        },
+        {
+          "id": "model-next-to",
+          "stage": "model",
+          "seconds": 45,
+          "target": "next to",
+          "teacher_en": "The ball is next to the box!",
+          "support_tr": "Top kutunun yanında!"
+        },
+        {
+          "id": "model-behind",
+          "stage": "model",
+          "seconds": 45,
+          "target": "behind",
+          "teacher_en": "The ball is behind the box!",
+          "support_tr": "Top kutunun arkasında!"
+        },
+        {
+          "id": "guided-next-to",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "next to",
+          "teacher_en": "Choose next to.",
+          "support_tr": "'Yanında' olanı seç.",
+          "options": [
+            "next to",
+            "behind"
+          ],
+          "correct": "next to",
+          "feedback_correct_en": "Spot on! Next to."
+        },
+        {
+          "id": "guided-behind",
+          "stage": "guided_choice",
+          "seconds": 60,
+          "target": "behind",
+          "teacher_en": "Choose behind.",
+          "support_tr": "'Arkasında' olanı seç.",
+          "options": [
+            "behind",
+            "next to"
+          ],
+          "correct": "behind",
+          "feedback_correct_en": "Awesome! Behind."
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Great work!",
+          "support_tr": "Harika çalışma!"
+        }
+      ]
+    },
+    {
+      "id": "positions-04",
+      "title": {
+        "en": "Where Is It? Review",
+        "tr": "Yer Edatları Tekrarı"
+      },
+      "duration_seconds": 240,
+      "new_targets": [],
+      "review_targets": [
+        "in",
+        "on",
+        "under",
+        "near",
+        "next to",
+        "behind"
+      ],
+      "timeline": [
+        {
+          "id": "welcome",
+          "stage": "greeting",
+          "seconds": 30,
+          "teacher_en": "Let's review all six place words!",
+          "support_tr": "Altı yer kelimesini tekrar edelim!"
+        },
+        {
+          "id": "review-1",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "in",
+            "on",
+            "under"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "in",
+            "on",
+            "under"
+          ]
+        },
+        {
+          "id": "review-2",
+          "stage": "review",
+          "seconds": 90,
+          "review_targets": [
+            "near",
+            "next to",
+            "behind"
+          ],
+          "teacher_en": "Listen and choose.",
+          "support_tr": "Dinle ve seç.",
+          "options": [
+            "near",
+            "next to",
+            "behind"
+          ]
+        },
+        {
+          "id": "close",
+          "stage": "completion",
+          "seconds": 30,
+          "teacher_en": "Positions unit complete!",
+          "support_tr": "Yer edatları ünitesi tamamlandı!"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Integrated into the ÖğrenGo Kids Pre-A1 application runtime with interactive visuals, phonics, and speaking practice.",
+    "Not an official CEFR certification.",
+    "Formal external child-pedagogy specialist approval and live child/guardian usability pilot testing are still pending."
+  ]
+}

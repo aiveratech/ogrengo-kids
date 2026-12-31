@@ -833,6 +833,148 @@ export function renderWorldVisual(word: string, uid: string): ReactNode | null {
         </g>
       );
 
+    case 'cold':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#E0F2FE" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Blue thermometer showing low temperature */}
+            <rect x="43" y="16" width="14" height="48" rx="7" fill="#FFFFFF" stroke="#0284C7" strokeWidth="2.5" />
+            <circle cx="50" cy="70" r="13" fill="#0EA5E9" stroke="#0369A1" strokeWidth="2.5" />
+            <rect x="47" y="52" width="6" height="14" rx="3" fill="#0EA5E9" />
+            <circle cx="46" cy="66" r="3" fill="#BAE6FD" opacity="0.8" />
+            {/* Crisp snowflake sparkles */}
+            <g stroke="#0284C7" strokeWidth="2.5" strokeLinecap="round">
+              <path d="M24 28 V42 M17 35 H31 M19 30 L29 40 M29 30 L19 40" />
+              <path d="M76 24 V36 M70 30 H82 M72 26 L80 34 M80 26 L72 34" />
+            </g>
+            <circle cx="26" cy="62" r="3" fill="#7DD3FC" />
+            <circle cx="76" cy="58" r="3.5" fill="#7DD3FC" />
+          </g>
+        </g>
+      );
+
+    // ── POSITIONS (IN, ON, UNDER, NEAR, NEXT TO, BEHIND) ──────────────────────
+    case 'in':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#EFF6FF" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Open cardboard box with red ball sitting clearly INSIDE */}
+            <rect x="23" y="42" width="54" height="38" rx="4" fill="#FDE68A" stroke="#B45309" strokeWidth="2.2" />
+            <circle cx="50" cy="43" r="14" fill="#EF4444" stroke="#991B1B" strokeWidth="2.2" />
+            <circle cx="45" cy="38" r="3.5" fill="#FCA5A5" opacity="0.85" />
+            <rect x="23" y="49" width="54" height="31" rx="3" fill="#F59E0B" stroke="#B45309" strokeWidth="2.2" />
+            <path d="M23 49 L14 39 L40 39 L48 49" fill="#D97706" stroke="#B45309" strokeWidth="1.8" />
+            <path d="M77 49 L86 39 L60 39 L52 49" fill="#D97706" stroke="#B45309" strokeWidth="1.8" />
+          </g>
+        </g>
+      );
+
+    case 'on':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#ECFDF5" />
+          <g filter={`url(#${uid}-shadow)`}>
+            <rect x="22" y="49" width="56" height="33" rx="4" fill="#F59E0B" stroke="#B45309" strokeWidth="2.2" />
+            <path d="M22 57 H78" stroke="#D97706" strokeWidth="2" />
+            {/* Red ball resting cleanly ON TOP of the box */}
+            <circle cx="50" cy="35" r="14" fill="#EF4444" stroke="#991B1B" strokeWidth="2.2" />
+            <circle cx="45" cy="30" r="3.5" fill="#FCA5A5" opacity="0.85" />
+          </g>
+        </g>
+      );
+
+    case 'under':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#FEF3C7" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Wooden table above, red ball clearly UNDER it */}
+            <rect x="14" y="34" width="72" height="10" rx="4" fill="#B45309" stroke="#78350F" strokeWidth="2" />
+            <rect x="21" y="44" width="8" height="36" rx="2" fill="#92400E" />
+            <rect x="71" y="44" width="8" height="36" rx="2" fill="#92400E" />
+            <circle cx="50" cy="68" r="13" fill="#EF4444" stroke="#991B1B" strokeWidth="2.2" />
+            <circle cx="45" cy="63" r="3.2" fill="#FCA5A5" opacity="0.85" />
+          </g>
+        </g>
+      );
+
+    case 'near':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#EFF6FF" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Box on left, ball nearby on right with gentle proximity dashed line */}
+            <rect x="14" y="44" width="32" height="34" rx="4" fill="#F59E0B" stroke="#B45309" strokeWidth="2.2" />
+            <path d="M49 65 H61" stroke="#2563EB" strokeWidth="2.5" strokeDasharray="3 3" strokeLinecap="round" />
+            <circle cx="74" cy="65" r="13" fill="#EF4444" stroke="#991B1B" strokeWidth="2.2" />
+            <circle cx="69" cy="60" r="3.2" fill="#FCA5A5" opacity="0.85" />
+          </g>
+        </g>
+      );
+
+    case 'next to':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#F5F3FF" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Box and ball side-by-side touching closely */}
+            <rect x="19" y="42" width="34" height="36" rx="4" fill="#F59E0B" stroke="#B45309" strokeWidth="2.2" />
+            <circle cx="67" cy="64" r="14" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="2.2" />
+            <circle cx="62" cy="59" r="3.2" fill="#BAE6FD" opacity="0.85" />
+          </g>
+        </g>
+      );
+
+    case 'behind':
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#FFF1F2" />
+          <g filter={`url(#${uid}-shadow)`}>
+            {/* Red ball peeking out from BEHIND the box */}
+            <circle cx="62" cy="40" r="15" fill="#EF4444" stroke="#991B1B" strokeWidth="2.2" />
+            <circle cx="57" cy="35" r="3.2" fill="#FCA5A5" opacity="0.85" />
+            <rect x="20" y="42" width="48" height="38" rx="4" fill="#F59E0B" stroke="#B45309" strokeWidth="2.4" />
+            <path d="M20 52 H68" stroke="#D97706" strokeWidth="2" />
+          </g>
+        </g>
+      );
+
+    // ── DAYS OF THE WEEK ──────────────────────────────────────────────────────
+    case 'monday':
+    case 'tuesday':
+    case 'wednesday':
+    case 'thursday':
+    case 'friday':
+    case 'saturday':
+    case 'sunday': {
+      const dayMeta: Record<string, { short: string; color: string; num: string }> = {
+        monday: { short: 'MON', color: '#2563EB', num: '1' },
+        tuesday: { short: 'TUE', color: '#7C3AED', num: '2' },
+        wednesday: { short: 'WED', color: '#0891B2', num: '3' },
+        thursday: { short: 'THU', color: '#059669', num: '4' },
+        friday: { short: 'FRI', color: '#EA580C', num: '5' },
+        saturday: { short: 'SAT', color: '#DB2777', num: '6' },
+        sunday: { short: 'SUN', color: '#DC2626', num: '7' },
+      };
+      const meta = dayMeta[word];
+      return (
+        <g>
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#F8FAFC" />
+          <g filter={`url(#${uid}-shadow)`}>
+            <rect x="17" y="21" width="66" height="62" rx="9" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2.2" />
+            <path d="M17 30 Q17 21 26 21 H74 Q83 21 83 30 V42 H17 Z" fill={meta.color} />
+            {/* Calendar binder rings */}
+            <rect x="31" y="13" width="6" height="14" rx="3" fill="#475569" />
+            <rect x="63" y="13" width="6" height="14" rx="3" fill="#475569" />
+            <text x="50" y="36" textAnchor="middle" fontSize="13" fontWeight="800" fill="#FFFFFF">{meta.short}</text>
+            <text x="50" y="71" textAnchor="middle" fontSize="29" fontWeight="900" fill="#0D2B6B">{meta.num}</text>
+          </g>
+        </g>
+      );
+    }
+
     default:
       return null;
   }
