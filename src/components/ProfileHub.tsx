@@ -34,7 +34,6 @@ import { ACHIEVEMENTS, DAILY_MISSIONS, WEEKLY_LEAGUE_SAMPLE } from '../data/gami
 import { getTodayKey } from '../lib/storage';
 import { getStorageModeLabel } from '../lib/supabaseRepository';
 import {
-  createCheckoutSession,
   fetchBillingStatus,
   fetchLiveLeague,
   fetchMyClassrooms,
@@ -42,7 +41,6 @@ import {
   joinClassroomByCode,
   redeemReferralCode,
   requestParentalConsentCode,
-  startFreeTrial,
   trackProductEvent,
   verifyParentalConsentCode,
 } from '../lib/api';
@@ -52,6 +50,7 @@ import { OgoCharacter } from './OgoCharacter';
 import { OgoShopPanel } from './OgoShopPanel';
 import { FamilyProfileManager } from './FamilyProfileManager';
 import { ParentWeeklySummaryCard } from './ParentWeeklySummaryCard';
+import { SubscriptionPanel } from './SubscriptionPanel';
 
 interface ProfileHubProps {
   state: LearnerState;
@@ -123,8 +122,6 @@ export function ProfileHub({
   const [copiedCode, setCopiedCode] = useState(false);
 
   const [billing, setBilling] = useState<BillingStatusInfo | null>(null);
-  const [billingBusy, setBillingBusy] = useState(false);
-  const [billingNotice, setBillingNotice] = useState('');
 
   const [consentCodeInput, setConsentCodeInput] = useState('');
   const [consentDeclarationAccepted, setConsentDeclarationAccepted] = useState(false);
@@ -887,157 +884,15 @@ export function ProfileHub({
         </div>
       )}
 
-      {/* SUBSCRIPTION (7-Day Trial + Stripe Checkout Integration) */}
+      {/* SUBSCRIPTION (2027 Turkey Launch Plans + Parental Gate + Schools B2B) */}
       {activeSub === 'subscription' && (
-        <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-[#EAF2FD] border border-[#287CF5]/30 text-xs text-[#0D2B6B] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <strong>
-                {isTr ? 'Aktif Plan: ' : 'Current Plan: '}
-                {(billing?.tier || state.subscriptionTier).toUpperCase()} ({billing?.status || 'active'})
-              </strong>
-              {billing?.trialEndsAt && (
-                <span className="ml-2 text-[#287CF5]">
-                  · {isTr ? 'Deneme Bitiş:' : 'Trial Ends:'} {billing.trialEndsAt.slice(0, 10)}
-                </span>
-              )}
-              <p className="text-[#52678E] mt-0.5">
-                {billing?.stripeConfigured
-                  ? isTr
-                    ? 'Stripe ödeme altyapısı aktif. Güvenli ödeme sayfası üzerinden planını yükseltebilirsin.'
-                    : 'Stripe billing is active. Upgrade securely via Stripe Checkout.'
-                  : isTr
-                    ? '7 günlük ücretsiz Plus denemesini hemen başlatabilirsin. Canlı kart ödemesi Stripe anahtarları eklendiğinde aktifleşir.'
-                    : 'Start your 7-day free Plus trial immediately. Card checkout activates once Stripe keys are set.'}
-              </p>
-            </div>
-            {billingNotice && <span className="font-semibold text-[#287CF5]">{billingNotice}</span>}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              {
-                id: 'free' as const,
-                tier: 'Free',
-                featuresTr: ['Temel İngilizce dersler (Pre-A1 & A1)', 'Günlük kelime tekrarları', 'Günlük 60 AI sohbet mesajı', 'Temel ilerleme özeti'],
-                featuresEn: ['Core English lessons (Pre-A1 & A1)', 'Daily vocabulary review', '60 AI messages / day', 'Basic progress reports'],
-              },
-              {
-                id: 'plus' as const,
-                tier: 'Plus',
-                featuresTr: ['Günlük 200 AI konuşma & telaffuz', 'AI Akustik Fonem & Akıcılık Analizi', 'Sınırsız kelime tekrar planı', '7 Gün Ücretsiz Deneme hakkı'],
-                featuresEn: ['200 AI speaking & drills / day', 'AI Acoustic Phoneme & Fluency Check', 'Unlimited Smart Memory reviews', '7-day free trial eligible'],
-              },
-              {
-                id: 'pro' as const,
-                tier: 'Pro',
-                featuresTr: ['Günlük 500 AI öğretmen erişimi', 'Kişisel CEFR gelişim koçu & yol haritası', 'Sınıf / Okul B2B raporları', 'Öncelikli ses sentezleme hızı'],
-                featuresEn: ['500 AI tutor calls / day', 'Personal CEFR coaching & roadmap', 'Classroom / School B2B reports', 'Priority speech synthesis'],
-              },
-            ].map((p) => {
-              const current = (billing?.tier || state.subscriptionTier) === p.id;
-              return (
-                <div
-                  key={p.tier}
-                  className={`bg-white rounded-3xl border p-6 flex flex-col justify-between gap-5 ${
-                    current ? 'border-[#287CF5] ring-2 ring-[#287CF5]/20' : 'border-[#DCE6F5]'
-                  }`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-display text-xl font-bold text-[#0D2B6B]">{p.tier}</h3>
-                      {current && (
-                        <span className="text-xs font-bold text-[#287CF5]">{isTr ? 'Mevcut' : 'Active'}</span>
-                      )}
-                    </div>
-                    <ul className="space-y-2 text-xs text-[#52678E]">
-                      {(isTr ? p.featuresTr : p.featuresEn).map((f) => (
-                        <li key={f} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#19C6C5] shrink-0 mt-0.5" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {p.id === 'plus' && authEmail && (
-                    <div className="space-y-2">
-                      {(billing?.trialEligible ?? state.subscriptionTier === 'free') && (
-                        <button
-                          type="button"
-                          disabled={billingBusy}
-                          onClick={async () => {
-                            setBillingBusy(true);
-                            setBillingNotice('');
-                            try {
-                              const tr = await startFreeTrial();
-                              trackProductEvent('trial_started', { tier: 'plus' });
-                              setBillingNotice(isTr ? '7 günlük Plus denemen başladı!' : '7-day Plus trial activated!');
-                              const st = await fetchBillingStatus();
-                              setBilling(st);
-                              if (tr.ok) onSyncCloud?.();
-                            } catch (err) {
-                              setBillingNotice(err instanceof Error ? err.message : 'Deneme başlatılamadı.');
-                            } finally {
-                              setBillingBusy(false);
-                            }
-                          }}
-                          className="w-full min-h-[42px] rounded-xl bg-[#0D2B6B] hover:bg-[#173D8F] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
-                        >
-                          <Sparkles className="w-3.5 h-3.5" />
-                          {isTr ? '7 Gün Ücretsiz Dene' : 'Start 7-Day Free Trial'}
-                        </button>
-                      )}
-                      {billing?.stripeConfigured && (
-                        <button
-                          type="button"
-                          disabled={billingBusy}
-                          onClick={async () => {
-                            setBillingBusy(true);
-                            setBillingNotice('');
-                            try {
-                              trackProductEvent('checkout_clicked', { plan: 'plus' });
-                              const sess = await createCheckoutSession('plus');
-                              window.location.href = sess.url;
-                            } catch (err) {
-                              setBillingNotice(err instanceof Error ? err.message : 'Ödeme oturumu başlatılamadı.');
-                              setBillingBusy(false);
-                            }
-                          }}
-                          className="w-full min-h-[40px] rounded-xl bg-[#287CF5] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
-                        >
-                          {isTr ? 'Stripe ile Yükselt' : 'Upgrade with Stripe'}
-                        </button>
-                      )}
-                    </div>
-                  )}
-
-                  {p.id === 'pro' && authEmail && billing?.stripeConfigured && (
-                    <button
-                      type="button"
-                      disabled={billingBusy}
-                      onClick={async () => {
-                        setBillingBusy(true);
-                        setBillingNotice('');
-                        try {
-                          trackProductEvent('checkout_clicked', { plan: 'pro' });
-                          const sess = await createCheckoutSession('pro');
-                          window.location.href = sess.url;
-                        } catch (err) {
-                          setBillingNotice(err instanceof Error ? err.message : 'Ödeme oturumu başlatılamadı.');
-                          setBillingBusy(false);
-                        }
-                      }}
-                      className="w-full min-h-[42px] rounded-xl bg-[#287CF5] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
-                    >
-                      {isTr ? 'Pro Planına Geç' : 'Upgrade to Pro'}
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <SubscriptionPanel
+          state={state}
+          billing={billing}
+          authEmail={authEmail ?? null}
+          onBillingUpdated={setBilling}
+          onSyncCloud={onSyncCloud}
+        />
       )}
 
       {/* PARENTAL CONTROLS */}

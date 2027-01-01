@@ -292,8 +292,18 @@ export function startFreeTrial(): Promise<{ ok: boolean; tier: 'plus'; status: '
   return authenticatedRequest('/api/billing/start-trial', { method: 'POST', body: {} });
 }
 
-export function createCheckoutSession(plan: 'plus' | 'pro'): Promise<{ ok: boolean; url: string }> {
-  return authenticatedRequest('/api/billing/checkout-session', { method: 'POST', body: { plan } });
+export function createCheckoutSession(
+  plan: 'plus' | 'pro',
+  options?: { interval?: 'monthly' | 'annual'; founding?: boolean }
+): Promise<{ ok: boolean; url: string }> {
+  return authenticatedRequest('/api/billing/checkout-session', {
+    method: 'POST',
+    body: {
+      plan,
+      interval: options?.interval || 'annual',
+      founding: Boolean(options?.founding),
+    },
+  });
 }
 
 export function fetchLiveLeague(): Promise<{

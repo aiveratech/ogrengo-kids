@@ -38,8 +38,20 @@ const ADMIN_BOOTSTRAP_SECRET = (process.env.ADMIN_BOOTSTRAP_SECRET || '').trim()
 const STRIPE_SECRET_KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
 const STRIPE_WEBHOOK_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
 const STRIPE_PRICE_PLUS_MONTHLY = (process.env.STRIPE_PRICE_PLUS_MONTHLY || '').trim();
+const STRIPE_PRICE_PLUS_ANNUAL = (process.env.STRIPE_PRICE_PLUS_ANNUAL || '').trim();
+const STRIPE_PRICE_PLUS_FOUNDING = (process.env.STRIPE_PRICE_PLUS_FOUNDING || '').trim();
 const STRIPE_PRICE_PRO_MONTHLY = (process.env.STRIPE_PRICE_PRO_MONTHLY || '').trim();
-const STRIPE_CONFIGURED = Boolean(STRIPE_SECRET_KEY && (STRIPE_PRICE_PLUS_MONTHLY || STRIPE_PRICE_PRO_MONTHLY));
+const STRIPE_PRICE_PRO_ANNUAL = (process.env.STRIPE_PRICE_PRO_ANNUAL || '').trim();
+const STRIPE_PRICE_PRO_FOUNDING = (process.env.STRIPE_PRICE_PRO_FOUNDING || '').trim();
+const STRIPE_CONFIGURED = Boolean(
+  STRIPE_SECRET_KEY &&
+    (STRIPE_PRICE_PLUS_MONTHLY ||
+      STRIPE_PRICE_PLUS_ANNUAL ||
+      STRIPE_PRICE_PLUS_FOUNDING ||
+      STRIPE_PRICE_PRO_MONTHLY ||
+      STRIPE_PRICE_PRO_ANNUAL ||
+      STRIPE_PRICE_PRO_FOUNDING)
+);
 
 const SUPABASE_CONFIGURED = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const SERVICE_ROLE_CONFIGURED = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
@@ -111,9 +123,9 @@ const ipSessionBurstMap = new Map<string, number[]>();
 const parentalConsentIpBurstMap = new Map<string, number[]>();
 
 const DAILY_QUOTAS: Record<SubscriptionTier, { text: number; tts: number }> = {
-  free: { text: 60, tts: 25 },
-  plus: { text: 200, tts: 80 },
-  pro: { text: 500, tts: 200 },
+  free: { text: 10, tts: 15 },
+  plus: { text: 80, tts: 120 },
+  pro: { text: 200, tts: 300 },
 };
 
 function todayUtc(): string {
@@ -4878,7 +4890,20 @@ app.post('/api/billing/start-trial', requireAuth, async (req: AuthenticatedReque
 app.post('/api/billing/checkout-session', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
   const auth = req.auth!;
   const plan: SubscriptionTier = req.body?.plan === 'pro' ? 'pro' : 'plus';
-  const priceId = plan === 'pro' ? STRIPE_PRICE_PRO_MONTHLY : STRIPE_PRICE_PLUS_MONTHLY;
+  const interval: 'monthly' | 'annual' = req.body?.interval === 'monthly' ? 'monthly' : 'annual';
+  const founding = Boolean(req.body?.founding) && interval === 'annual';
+  const priceId =
+    plan === 'pro'
+      ? founding && STRIPE_PRICE_PRO_FOUNDING
+        ? STRIPE_PRICE_PRO_FOUNDING
+        : interval === 'annual' && STRIPE_PRICE_PRO_ANNUAL
+          ? STRIPE_PRICE_PRO_ANNUAL
+          : STRIPE_PRICE_PRO_MONTHLY
+      : founding && STRIPE_PRICE_PLUS_FOUNDING
+        ? STRIPE_PRICE_PLUS_FOUNDING
+        : interval === 'annual' && STRIPE_PRICE_PLUS_ANNUAL
+          ? STRIPE_PRICE_PLUS_ANNUAL
+          : STRIPE_PRICE_PLUS_MONTHLY;
 
   if (!STRIPE_SECRET_KEY || !priceId) {
     sendError(
@@ -4900,9 +4925,13 @@ app.post('/api/billing/checkout-session', requireAuth, async (req: Authenticated
     customer_email: auth.email || '',
     'metadata[user_id]': auth.userId,
     'metadata[tier]': plan,
+    'metadata[interval]': interval,
+    'metadata[founding]': founding ? 'true' : 'false',
     'subscription_data[metadata][user_id]': auth.userId,
     'subscription_data[metadata][tier]': plan,
-    success_url: `${origin}/?billing=success&plan=${plan}`,
+    'subscription_data[metadata][interval]': interval,
+    'subscription_data[metadata][founding]': founding ? 'true' : 'false',
+    success_url: `${origin}/?billing=success&plan=${plan}&interval=${interval}`,
     cancel_url: `${origin}/?billing=cancelled`,
   });
 
