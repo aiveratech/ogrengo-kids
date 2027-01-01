@@ -15,6 +15,7 @@ export interface PublicConfigStatus {
   aiConfigured: boolean;
   authMode: 'supabase_jwt' | 'local_preview_bearer' | 'production_unconfigured';
   initialSuperAdminEmail: string;
+  initialSuperAdminConfigured?: boolean;
   isProduction: boolean;
 }
 
@@ -23,6 +24,7 @@ export interface AdminStatusResponse {
   serviceRoleConfigured: boolean;
   hasActiveSuperAdmin: boolean;
   initialSuperAdminEmail: string;
+  initialSuperAdminConfigured?: boolean;
   bootstrapAllowed: boolean;
   connectionOk: boolean;
   tablesChecked?: Record<string, boolean>;

@@ -26,6 +26,7 @@ import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   sanitizeNotificationPreferences,
 } from './src/lib/notifications';
+import { pruneRateMap, sanitizeTelemetryProperties } from './server/securityHelpers';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -182,6 +183,7 @@ const userBurstMap = new Map<string, number[]>();
 const userDailyQuotaMap = new Map<string, { date: string; textCalls: number; ttsCalls: number }>();
 const ipSessionBurstMap = new Map<string, number[]>();
 const parentalConsentIpBurstMap = new Map<string, number[]>();
+const telemetryIpBurstMap = new Map<string, number[]>();
 
 const DAILY_QUOTAS: Record<SubscriptionTier, { text: number; tts: number }> = {
   free: { text: 10, tts: 15 },
@@ -269,6 +271,7 @@ function sendError(
 function checkWindowRate(map: Map<string, number[]>, key: string, maxPerMin: number): { allowed: boolean; retryAfterSec: number } {
   const now = Date.now();
   const windowMs = 60_000;
+  pruneRateMap(map, now, windowMs);
   const recent = (map.get(key) || []).filter((ts) => now - ts < windowMs);
   if (recent.length >= maxPerMin) {
     const oldest = recent[0];
@@ -980,7 +983,8 @@ app.get('/api/config/public', (_req, res) => {
       : IS_PROD
         ? 'production_unconfigured'
         : 'local_preview_bearer',
-    initialSuperAdminEmail: INITIAL_SUPER_ADMIN_EMAIL,
+    initialSuperAdminEmail: '',
+    initialSuperAdminConfigured: Boolean(INITIAL_SUPER_ADMIN_EMAIL),
     isProduction: IS_PROD,
   });
 });
@@ -1686,11 +1690,24 @@ app.post(
       return;
     }
 
-    const prompt = `You are a strict, encouraging British/American English phonetics & pronunciation examiner evaluating a Turkish ${cefrLevel} learner.
+    const isYoungChildLevel = cefrLevel === 'Pre-A1' || auth.ageGroup === 'child';
+    const prompt = isYoungChildLevel
+      ? `You are a warm, encouraging, child-friendly English pronunciation coach helping a Turkish 5–7 year old beginner (CEFR ${cefrLevel}).
+Listen carefully to the attached short audio recording. The child was asked to say:
+"${targetText}"
+
+Important rules for young learners:
+1. First decide whether understandable speech is actually present (speechDetected: true/false) and classify audioQuality as "clear", "noisy", or "silent".
+2. Be gentle and age-appropriate: young Turkish children are still developing English sounds like /th/, /w/, /v/, and word endings. Reward genuine attempts warmly without harsh criticism, while never pretending silent/noisy audio was pronounced clearly.
+3. If audio is silent or mostly background noise, set speechDetected to false, recognizedText to "", wpm to 0, scores to 0, and give a kind, playful Turkish & English retry prompt asking them to move closer to the microphone.
+4. Return ONLY valid JSON matching the schema. Keep feedback short, positive, and easy for a child and parent to understand.`
+      : `You are a supportive, accurate English phonetics & pronunciation examiner evaluating a Turkish ${cefrLevel} learner.
 Listen carefully to the attached audio recording. The learner was asked to say:
 "${targetText}"
 
+First decide whether understandable speech is present (speechDetected: true/false) and classify audioQuality as "clear", "noisy", or "silent".
 Evaluate acoustic articulation, phoneme accuracy (especially /th/, /w/, /v/, vowel length, word endings), speech rhythm/fluency, word stress, and estimate words per minute (wpm).
+If audio is silent or mostly noise, set speechDetected to false, recognizedText to "", wpm to 0, and scores to 0.
 Return ONLY valid JSON matching the schema. Do not inflate scores if speech is unclear or off-target.`;
 
     try {
@@ -1706,6 +1723,8 @@ Return ONLY valid JSON matching the schema. Do not inflate scores if speech is u
           schema: {
             type: 'object',
             properties: {
+              speechDetected: { type: 'boolean' },
+              audioQuality: { type: 'string', enum: ['clear', 'noisy', 'silent'] },
               recognizedText: { type: 'string' },
               clarityScore: { type: 'integer' },
               phonemeScore: { type: 'integer' },
@@ -1717,6 +1736,8 @@ Return ONLY valid JSON matching the schema. Do not inflate scores if speech is u
               missedWords: { type: 'array', items: { type: 'string' } },
             },
             required: [
+              'speechDetected',
+              'audioQuality',
               'recognizedText',
               'clarityScore',
               'phonemeScore',
@@ -1739,6 +1760,8 @@ Return ONLY valid JSON matching the schema. Do not inflate scores if speech is u
       }
 
       const parsed = JSON.parse(rawOut) as {
+        speechDetected?: boolean;
+        audioQuality?: string;
         recognizedText?: string;
         clarityScore?: number;
         phonemeScore?: number;
@@ -1752,21 +1775,50 @@ Return ONLY valid JSON matching the schema. Do not inflate scores if speech is u
 
       const clamp = (n: unknown, def = 70) =>
         typeof n === 'number' && Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : def;
-      const result = {
-        recognizedText: sanitizeText(parsed.recognizedText, 300) || '',
-        clarityScore: clamp(parsed.clarityScore, 75),
-        phonemeScore: clamp(parsed.phonemeScore, 75),
-        fluencyScore: clamp(parsed.fluencyScore, 75),
-        stressScore: clamp(parsed.stressScore, 75),
-        wpm: typeof parsed.wpm === 'number' && Number.isFinite(parsed.wpm) ? Math.max(20, Math.min(260, Math.round(parsed.wpm))) : 105,
-        feedbackEn: sanitizeText(parsed.feedbackEn, 300) || 'Keep practicing steady pacing.',
-        feedbackTurkish: sanitizeText(parsed.feedbackTurkish, 300) || 'Vurguları netleştirerek pratik yapmaya devam edin.',
-        missedWords: Array.isArray(parsed.missedWords)
-          ? parsed.missedWords.map((w) => sanitizeText(w, 60)).filter(Boolean).slice(0, 12)
-          : [],
-        assessmentMethod: 'acoustic_provider' as const,
-        acousticAvailable: true,
-      };
+      const recognizedText = sanitizeText(parsed.recognizedText, 300) || '';
+      const audioQuality: 'clear' | 'noisy' | 'silent' =
+        parsed.audioQuality === 'noisy' || parsed.audioQuality === 'silent' ? parsed.audioQuality : 'clear';
+      const speechDetected = parsed.speechDetected !== false && audioQuality !== 'silent' && recognizedText.length > 0;
+
+      const result = speechDetected
+        ? {
+            speechDetected: true,
+            audioQuality,
+            recognizedText,
+            clarityScore: clamp(parsed.clarityScore, 75),
+            phonemeScore: clamp(parsed.phonemeScore, 75),
+            fluencyScore: clamp(parsed.fluencyScore, 75),
+            stressScore: clamp(parsed.stressScore, 75),
+            wpm: typeof parsed.wpm === 'number' && Number.isFinite(parsed.wpm) ? Math.max(20, Math.min(260, Math.round(parsed.wpm))) : 90,
+            feedbackEn: sanitizeText(parsed.feedbackEn, 300) || 'Great try! Keep practicing at a calm pace.',
+            feedbackTurkish: sanitizeText(parsed.feedbackTurkish, 300) || 'Harika deneme! Sakin bir ritimle tekrar etmeye devam et.',
+            missedWords: Array.isArray(parsed.missedWords)
+              ? parsed.missedWords.map((w) => sanitizeText(w, 60)).filter(Boolean).slice(0, 12)
+              : [],
+            assessmentMethod: 'acoustic_provider' as const,
+            acousticAvailable: true,
+          }
+        : {
+            speechDetected: false,
+            audioQuality,
+            recognizedText: '',
+            clarityScore: 0,
+            phonemeScore: 0,
+            fluencyScore: 0,
+            stressScore: 0,
+            wpm: 0,
+            feedbackEn:
+              audioQuality === 'noisy'
+                ? 'We heard some background noise. Move closer to the microphone and try once more!'
+                : 'We could not hear your voice clearly. Come a bit closer and try again!',
+            feedbackTurkish:
+              audioQuality === 'noisy'
+                ? 'Arka planda biraz gürültü vardı. Mikrofona yaklaşıp tekrar dener misin?'
+                : 'Sesini tam duyamadık. Mikrofona biraz daha yaklaşıp tekrar dener misin?',
+            missedWords: [],
+            assessmentMethod: 'acoustic_provider' as const,
+            acousticAvailable: true,
+          };
 
       if (supabaseAdmin) {
         const ins006 = await supabaseAdmin.from('pronunciation_results').insert({
@@ -3022,7 +3074,8 @@ app.get('/api/admin/status', async (_req, res) => {
       supabaseConfigured: SUPABASE_CONFIGURED,
       serviceRoleConfigured: SERVICE_ROLE_CONFIGURED,
       hasActiveSuperAdmin: false,
-      initialSuperAdminEmail: INITIAL_SUPER_ADMIN_EMAIL,
+      initialSuperAdminEmail: '',
+      initialSuperAdminConfigured: Boolean(INITIAL_SUPER_ADMIN_EMAIL),
       bootstrapAllowed: false,
       connectionOk: false,
       error: !SUPABASE_CONFIGURED
@@ -3038,14 +3091,16 @@ app.get('/api/admin/status', async (_req, res) => {
       .eq('role', 'admin')
       .eq('account_status', 'active');
     if (error) {
+      console.error('[/api/admin/status] db error:', error.message);
       res.json({
         supabaseConfigured: true,
         serviceRoleConfigured: true,
         hasActiveSuperAdmin: false,
-        initialSuperAdminEmail: INITIAL_SUPER_ADMIN_EMAIL,
+        initialSuperAdminEmail: '',
+        initialSuperAdminConfigured: Boolean(INITIAL_SUPER_ADMIN_EMAIL),
         bootstrapAllowed: false,
         connectionOk: false,
-        error: error.message,
+        error: IS_PROD ? 'Veritabanı bağlantı kontrolü başarısız oldu.' : error.message,
       });
       return;
     }
@@ -3054,19 +3109,26 @@ app.get('/api/admin/status', async (_req, res) => {
       supabaseConfigured: true,
       serviceRoleConfigured: true,
       hasActiveSuperAdmin: adminCount > 0,
-      initialSuperAdminEmail: INITIAL_SUPER_ADMIN_EMAIL,
+      initialSuperAdminEmail: '',
+      initialSuperAdminConfigured: Boolean(INITIAL_SUPER_ADMIN_EMAIL),
       bootstrapAllowed: adminCount === 0,
       connectionOk: true,
     });
   } catch (err) {
+    console.error('[/api/admin/status] unexpected error:', err instanceof Error ? err.message : 'unknown');
     res.json({
       supabaseConfigured: true,
       serviceRoleConfigured: true,
       hasActiveSuperAdmin: false,
-      initialSuperAdminEmail: INITIAL_SUPER_ADMIN_EMAIL,
+      initialSuperAdminEmail: '',
+      initialSuperAdminConfigured: Boolean(INITIAL_SUPER_ADMIN_EMAIL),
       bootstrapAllowed: false,
       connectionOk: false,
-      error: err instanceof Error ? err.message : 'Supabase connection error',
+      error: IS_PROD
+        ? 'Veritabanı bağlantı kontrolü başarısız oldu.'
+        : err instanceof Error
+          ? err.message
+          : 'Supabase connection error',
     });
   }
 });
@@ -6319,7 +6381,14 @@ app.post('/api/social/referral/redeem', requireAuth, async (req: AuthenticatedRe
       sendError(res, 409, 'ALREADY_REDEEMED', 'You have already redeemed a referral code.', 'Daha önce bir davet kodu kullandınız.');
       return;
     }
-    sendError(res, 500, 'REFERRAL_FAILED', redErr.message, 'Davet kodu uygulanamadı.');
+    console.error('[/api/social/referral/redeem] insert error:', redErr.message);
+    sendError(
+      res,
+      500,
+      'REFERRAL_FAILED',
+      IS_PROD ? 'Referral code could not be redeemed.' : redErr.message,
+      'Davet kodu uygulanamadı.'
+    );
     return;
   }
 
@@ -6634,6 +6703,19 @@ const ALLOWED_TELEMETRY_EVENTS = new Set([
 ]);
 
 app.post('/api/telemetry/event', async (req: Request, res: Response) => {
+  const burst = checkWindowRate(telemetryIpBurstMap, hashIp(req.ip || 'unknown'), 40);
+  if (!burst.allowed) {
+    res.setHeader('Retry-After', String(burst.retryAfterSec));
+    sendError(
+      res,
+      429,
+      'RATE_LIMITED',
+      'Too many telemetry events. Please slow down.',
+      'Çok fazla olay gönderildi. Lütfen biraz bekleyin.'
+    );
+    return;
+  }
+
   const eventName = sanitizeText(req.body?.eventName, 80);
   if (!ALLOWED_TELEMETRY_EVENTS.has(eventName)) {
     res.json({ ok: false, ignored: true });
@@ -6652,14 +6734,19 @@ app.post('/api/telemetry/event', async (req: Request, res: Response) => {
     if (authCtx?.userId && isUuid(authCtx.userId)) userId = authCtx.userId;
   }
   const anonymousId = sanitizeText(req.body?.anonymousId, 64) || null;
-  const properties = req.body?.properties && typeof req.body.properties === 'object' ? req.body.properties : {};
+  const properties = sanitizeTelemetryProperties(req.body?.properties);
 
-  await supabaseAdmin.from('product_events').insert({
+  const { error: insertErr } = await supabaseAdmin.from('product_events').insert({
     user_id: userId,
     anonymous_id: anonymousId,
     event_name: eventName,
     properties,
   });
+  if (insertErr) {
+    console.error('[/api/telemetry/event] insert error:', insertErr.message);
+    res.json({ ok: false, persisted: false });
+    return;
+  }
 
   res.json({ ok: true, persisted: true });
 });

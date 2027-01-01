@@ -250,6 +250,8 @@ export interface AcousticPronunciationResponse {
   missedWords: string[];
   assessmentMethod: 'acoustic_provider';
   acousticAvailable: boolean;
+  speechDetected?: boolean;
+  audioQuality?: 'clear' | 'noisy' | 'silent';
 }
 
 export function evaluatePronunciationAudio(payload: {
