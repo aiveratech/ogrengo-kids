@@ -14,14 +14,14 @@ import {
 import { playCelebrationSound, playTapSound } from '../lib/soundFx';
 import { OgoCharacter } from './OgoCharacter';
 import { AmbientParticles, AnimatedCounter, EASE_OUT_EXPO, SPRING_PLAYFUL } from './motion/MotionPrimitives';
-import roomSky from '../assets/images/ogo_room_sky_1798754588425.jpg';
-import roomMeadow from '../assets/images/ogo_room_meadow_1798754587218.jpg';
-import roomBeach from '../assets/images/ogo_room_beach_1798754587943.jpg';
-import roomLibrary from '../assets/images/ogo_room_library_1798754587844.jpg';
-import roomSpace from '../assets/images/ogo_room_space_1798754588678.jpg';
-import roomCastle from '../assets/images/ogo_room_castle_1798754589680.jpg';
-import roomBedroom from '../assets/images/story_bg_bedroom_1798754069526.jpg';
-import roomClassroom from '../assets/images/story_bg_classroom_1798754069688.jpg';
+import roomSky from '../assets/images/ogo_room_sky_1798754588425.webp';
+import roomMeadow from '../assets/images/ogo_room_meadow_1798754587218.webp';
+import roomBeach from '../assets/images/ogo_room_beach_1798754587943.webp';
+import roomLibrary from '../assets/images/ogo_room_library_1798754587844.webp';
+import roomSpace from '../assets/images/ogo_room_space_1798754588678.webp';
+import roomCastle from '../assets/images/ogo_room_castle_1798754589680.webp';
+import roomBedroom from '../assets/images/story_bg_bedroom_1798754069526.webp';
+import roomClassroom from '../assets/images/story_bg_classroom_1798754069688.webp';
 
 const ROOM_IMAGES: Record<OgoRoomId, string> = {
   sky: roomSky,

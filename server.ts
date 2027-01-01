@@ -1580,6 +1580,19 @@ app.post(
   '/api/ai/evaluate-pronunciation-audio',
   requireAuth,
   enforceChildSafety,
+  (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    if (req.auth!.tier === 'free') {
+      sendError(
+        res,
+        403,
+        'UPGRADE_REQUIRED',
+        'Acoustic pronunciation analysis requires a Plus or Family plan.',
+        'Akustik telaffuz analizi için Plus veya Aile (Pro) planı gerekir.'
+      );
+      return;
+    }
+    next();
+  },
   enforceUserAiQuota('text'),
   async (req: AuthenticatedRequest, res: Response) => {
     if (!getApiKeyOrFail(res)) return;
@@ -2296,10 +2309,11 @@ async function buildAuthoritativeLearningState(adminClient: SupabaseClient, user
   };
 }
 
-// GET & PUT multi-child family profiles (up to 4 sibling profiles per family account)
+// GET & PUT multi-child family profiles (1 profile for Free/Plus, up to 4 sibling profiles for Family/Pro)
 app.get('/api/family/profiles', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  const maxProfiles = req.auth!.tier === 'pro' ? 4 : 1;
   if (!supabaseAdmin) {
-    res.json({ ok: true, configured: false, profiles: [] });
+    res.json({ ok: true, configured: false, profiles: [], maxProfiles });
     return;
   }
   try {
@@ -2310,21 +2324,33 @@ app.get('/api/family/profiles', requireAuth, async (req: AuthenticatedRequest, r
       .order('created_at', { ascending: true })
       .limit(4);
     if (error) {
-      res.json({ ok: true, configured: false, profiles: [], migrationPending: true });
+      res.json({ ok: true, configured: false, profiles: [], maxProfiles, migrationPending: true });
       return;
     }
-    res.json({ ok: true, configured: true, profiles: data || [] });
+    res.json({ ok: true, configured: true, profiles: data || [], maxProfiles });
   } catch {
-    res.json({ ok: true, configured: false, profiles: [] });
+    res.json({ ok: true, configured: false, profiles: [], maxProfiles });
   }
 });
 
 app.put('/api/family/profiles', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
-  if (!supabaseAdmin) {
-    res.json({ ok: true, configured: false, savedCount: 0 });
+  const maxProfiles = req.auth!.tier === 'pro' ? 4 : 1;
+  const incomingProfiles = Array.isArray(req.body?.profiles) ? req.body.profiles : [];
+  if (incomingProfiles.length > maxProfiles) {
+    sendError(
+      res,
+      403,
+      'UPGRADE_REQUIRED',
+      `Your current plan supports up to ${maxProfiles} child profile(s). Upgrade to Family (Pro) for up to 4 profiles.`,
+      `Mevcut planınızda en fazla ${maxProfiles} çocuk profili desteklenir. 4 çocuk profili için Aile (Pro) planına geçebilirsiniz.`
+    );
     return;
   }
-  const rawProfiles = Array.isArray(req.body?.profiles) ? req.body.profiles.slice(0, 4) : [];
+  if (!supabaseAdmin) {
+    res.json({ ok: true, configured: false, savedCount: 0, maxProfiles });
+    return;
+  }
+  const rawProfiles = incomingProfiles.slice(0, maxProfiles);
   const ownerId = req.auth!.userId;
   const rows = rawProfiles
     .map((p: Record<string, unknown>) => {

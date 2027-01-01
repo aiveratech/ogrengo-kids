@@ -137,9 +137,10 @@ if (await exists(manifestPath)) {
   }
 }
 
-// 3. Verify every raster image in public/assets and public root icons
+// 3. Verify every raster image in public/assets, src/assets/images, and public root icons
 const rasterFiles = [
   ...(await listFilesRecursive('public/assets')),
+  ...(await listFilesRecursive('src/assets/images')),
   'public/pwa-192x192.png',
   'public/pwa-512x512.png',
   'public/apple-touch-icon.png',

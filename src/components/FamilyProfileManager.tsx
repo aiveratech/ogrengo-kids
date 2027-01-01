@@ -23,6 +23,7 @@ export function FamilyProfileManager({
   onRemove,
 }: FamilyProfileManagerProps) {
   const isTr = activeState.profile.uiLang === 'tr';
+  const allowedProfiles = activeState.subscriptionTier === 'pro' ? MAX_FAMILY_PROFILES : 1;
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [ageGroup, setAgeGroup] = useState<AgeGroup>('child');
@@ -94,10 +95,18 @@ export function FamilyProfileManager({
               {isTr ? 'Aile Profilleri' : 'Family Profiles'}
             </h2>
             <p className="text-xs text-[#52678E] tabular-nums">
-              {profiles.length} / {MAX_FAMILY_PROFILES}{' '}
+              {profiles.length} / {allowedProfiles}{' '}
               {isTr
-                ? 'çocuk profili · Her kardeşin kendi ilerlemesi ve Ogo dolabı ayrı saklanır.'
-                : 'profiles · Each sibling keeps independent progress and Ogo wardrobe.'}
+                ? `çocuk profili · ${
+                    activeState.subscriptionTier === 'pro'
+                      ? 'Her kardeşin kendi ilerlemesi ve Ogo dolabı ayrı saklanır.'
+                      : '4 çocuk profili Aile (Pro) planıyla açılır.'
+                  }`
+                : `profiles · ${
+                    activeState.subscriptionTier === 'pro'
+                      ? 'Each sibling keeps independent progress and Ogo wardrobe.'
+                      : 'Upgrade to Family (Pro) to unlock up to 4 child profiles.'
+                  }`}
             </p>
           </div>
         </div>
@@ -112,7 +121,7 @@ export function FamilyProfileManager({
             <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
             {isTr ? 'Buluta Eşitle' : 'Sync Cloud'}
           </button>
-          {profiles.length < MAX_FAMILY_PROFILES && !adding && (
+          {profiles.length < allowedProfiles && !adding && (
             <button
               type="button"
               onClick={() => setAdding(true)}

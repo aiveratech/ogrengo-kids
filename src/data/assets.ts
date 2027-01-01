@@ -1,11 +1,11 @@
 import type { CEFRLevel, TeacherId } from '../types';
 
 export const BRAND_ASSETS = {
-  ogo: '/src/assets/images/ogo_mascot_1798405137822.jpg',
-  emma: '/src/assets/images/teacher_emma_kids_1798746713810.jpg',
-  alex: '/src/assets/images/teacher_alex_kids_1798746713494.jpg',
-  globeHero: '/src/assets/images/welcome_globe_hero_1798405140136.jpg',
-  mapBanner: '/src/assets/images/learning_map_banner_1798405140295.jpg',
+  ogo: '/src/assets/images/ogo_mascot_1798405137822.webp',
+  emma: '/src/assets/images/teacher_emma_kids_1798746713810.webp',
+  alex: '/src/assets/images/teacher_alex_kids_1798746713494.webp',
+  globeHero: '/src/assets/images/welcome_globe_hero_1798405140136.webp',
+  mapBanner: '/src/assets/images/learning_map_banner_1798405140295.webp',
 } as const;
 
 export const OGO_SPRITE_ASSETS = {

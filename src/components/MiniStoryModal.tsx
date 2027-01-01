@@ -9,12 +9,12 @@ import { TEACHERS } from '../data/assets';
 import { WordIllustration } from './WordIllustration';
 import { CelebrationBurst } from './CelebrationBurst';
 import { AmbientParticles, type AmbientTheme, EASE_OUT_EXPO, SPRING_PLAYFUL } from './motion/MotionPrimitives';
-import bgMeadow from '../assets/images/story_bg_meadow_1798754069968.jpg';
-import bgPark from '../assets/images/story_bg_park_1798754069510.jpg';
-import bgBedroom from '../assets/images/story_bg_bedroom_1798754069526.jpg';
-import bgMarket from '../assets/images/story_bg_market_1798754069934.jpg';
-import bgClassroom from '../assets/images/story_bg_classroom_1798754069688.jpg';
-import bgBeach from '../assets/images/story_bg_beach_1798754070144.jpg';
+import bgMeadow from '../assets/images/story_bg_meadow_1798754069968.webp';
+import bgPark from '../assets/images/story_bg_park_1798754069510.webp';
+import bgBedroom from '../assets/images/story_bg_bedroom_1798754069526.webp';
+import bgMarket from '../assets/images/story_bg_market_1798754069934.webp';
+import bgClassroom from '../assets/images/story_bg_classroom_1798754069688.webp';
+import bgBeach from '../assets/images/story_bg_beach_1798754070144.webp';
 
 function resolveSceneBackdrop(storyId: string, sceneText: string, words: string[]): string {
   const hay = `${storyId} ${sceneText} ${words.join(' ')}`.toLocaleLowerCase('en-US');
