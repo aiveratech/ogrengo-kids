@@ -22,6 +22,7 @@ export type ProfileSubView =
   | 'family'
   | 'courses'
   | 'subscription'
+  | 'notifications'
   | 'settings'
   | 'parental'
   | 'admin';
@@ -228,6 +229,17 @@ export interface BillingStatusInfo {
   status: 'active' | 'trialing' | 'past_due' | 'cancelled';
   provider?: string;
   stripeConfigured: boolean;
+  region?: 'TR' | 'GLOBAL';
+  providers?: {
+    stripe: boolean;
+    google_play: boolean;
+    iyzico: boolean;
+    paytr: boolean;
+  };
+  billingInterval?: 'monthly' | 'yearly' | null;
+  currency?: 'TRY' | 'EUR' | 'USD';
+  autoRenew?: boolean;
+  lastVerifiedAt?: string | null;
   trialEndsAt: string | null;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd?: boolean;

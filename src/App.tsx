@@ -23,7 +23,17 @@ import {
   syncActiveProfileSnapshot,
   type FamilyRegistry,
 } from './lib/familyProfiles';
-import { configureSessionIdentity, clearMemorySession, setExternalAuthToken, syncSessionSafety, trackProductEvent } from './lib/api';
+import {
+  configureSessionIdentity,
+  clearMemorySession,
+  deleteCloudNotification,
+  fetchCloudNotifications,
+  markCloudNotificationsRead,
+  saveCloudNotificationPreferences,
+  setExternalAuthToken,
+  syncSessionSafety,
+  trackProductEvent,
+} from './lib/api';
 import { adminApi } from './lib/adminApi';
 import {
   ensureSupabaseConfigLoaded,
@@ -49,6 +59,25 @@ import { WordsHub } from './components/WordsHub';
 import { ProfileHub } from './components/ProfileHub';
 import { AdminPortal } from './components/AdminPortal';
 import { PWAInstallButton, PWAOfflineAndUpdateBanner } from './components/PWAStatus';
+import {
+  NotificationBellButton,
+  NotificationCenterModal,
+  NotificationToast,
+} from './components/NotificationCenter';
+import {
+  buildSmartNotifications,
+  countUnreadNotifications,
+  getLocalDateKey,
+  isWithinQuietHours,
+  loadNotificationStore,
+  mergeNotifications,
+  saveNotificationStore,
+  shouldFireDailyReminder,
+  showBrowserNotification,
+  type AppNotification,
+  type NotificationPreferences,
+  type NotificationStore,
+} from './lib/notifications';
 import { PageTransition, SPRING_PLAYFUL } from './components/motion/MotionPrimitives';
 
 function evaluateAchievements(next: LearnerState): LearnerState {
@@ -98,6 +127,12 @@ export default function App() {
   const [authCallbackNotice, setAuthCallbackNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [postSignOutStep, setPostSignOutStep] = useState<'splash' | 'auth'>('splash');
+  const [notifStore, setNotifStore] = useState<NotificationStore>(() =>
+    loadNotificationStore(familyRegistry.activeProfileId)
+  );
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [activeToast, setActiveToast] = useState<AppNotification | null>(null);
+  const prevEarnedAchievementsRef = useRef<string[]>(state.earnedAchievements);
   const cloudHydratedRef = useRef(false);
   const callbackHandledRef = useRef(false);
   const syncTimerRef = useRef<number | null>(null);
@@ -233,6 +268,260 @@ export default function App() {
     );
     configureSessionIdentity(state.profile.id, state.profile.ageGroup);
   }, [state]);
+
+  // Reload per-profile notification store when active child profile switches
+  useEffect(() => {
+    setNotifStore(loadNotificationStore(familyRegistry.activeProfileId));
+    prevEarnedAchievementsRef.current = state.earnedAchievements;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [familyRegistry.activeProfileId]);
+
+  // Persist notifications per active family profile
+  useEffect(() => {
+    saveNotificationStore(familyRegistry.activeProfileId, notifStore);
+  }, [familyRegistry.activeProfileId, notifStore]);
+
+  // Auto-dismiss notification toast after 4.5s
+  useEffect(() => {
+    if (!activeToast) return;
+    const t = window.setTimeout(() => setActiveToast(null), 4500);
+    return () => window.clearTimeout(t);
+  }, [activeToast]);
+
+  const pushNotification = (item: AppNotification, showToastNow = true) => {
+    setNotifStore((prev) => {
+      if (!prev.preferences.inAppEnabled) return prev;
+      const merged = mergeNotifications(prev.notifications, [item]);
+      return { ...prev, notifications: merged };
+    });
+    if (showToastNow && notifStore.preferences.inAppEnabled) {
+      setActiveToast(item);
+      if (
+        notifStore.preferences.browserPushEnabled &&
+        !isWithinQuietHours(new Date(), notifStore.preferences)
+      ) {
+        const isTr = state.profile.uiLang === 'tr';
+        showBrowserNotification(
+          isTr ? item.titleTr : item.titleEn,
+          isTr ? item.bodyTr : item.bodyEn,
+          item.dedupeKey || item.id
+        );
+      }
+    }
+  };
+
+  // Evaluate smart reminders from real learner state (review due, streak, daily goal, parent summary)
+  useEffect(() => {
+    if (!state.profile.onboardingCompleted) return;
+    const smart = buildSmartNotifications(state, notifStore.preferences, new Date());
+    if (smart.length === 0) return;
+    setNotifStore((prev) => {
+      const merged = mergeNotifications(prev.notifications, smart);
+      return merged.length === prev.notifications.length ? prev : { ...prev, notifications: merged };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    state.profile.onboardingCompleted,
+    state.currentStreak,
+    state.todayXp,
+    state.profile.dailyGoalXp,
+    notifStore.preferences.inAppEnabled,
+    notifStore.preferences.streakReminders,
+    notifStore.preferences.reviewReminders,
+    notifStore.preferences.parentWeeklySummary,
+    notifStore.preferences.quietHoursEnabled,
+  ]);
+
+  // Lightweight 60s daily study reminder checker (respects quiet hours & goal completion)
+  useEffect(() => {
+    if (!state.profile.onboardingCompleted) return;
+    const checkReminder = () => {
+      const now = new Date();
+      setNotifStore((prev) => {
+        if (
+          !shouldFireDailyReminder(
+            now,
+            prev.preferences,
+            state.todayXp,
+            state.profile.dailyGoalXp,
+            prev.lastDailyReminderDate
+          )
+        ) {
+          return prev;
+        }
+        const todayKey = getLocalDateKey(now);
+        const reminder: AppNotification = {
+          id: `notif-daily-${todayKey}`,
+          dedupeKey: `daily_reminder:${todayKey}`,
+          category: 'lesson',
+          titleTr: 'Bugünkü mini ders zamanı!',
+          titleEn: 'Time for today’s mini lesson!',
+          bodyTr: 'Ogo seni bekliyor. 3 dakikalık eğlenceli bir dersle günlük hedefine ulaş.',
+          bodyEn: 'Ogo is waiting! Finish one fun 3-minute lesson to hit your daily goal.',
+          actionTab: 'learn',
+          isRead: false,
+          createdAt: now.toISOString(),
+        };
+        setActiveToast(reminder);
+        if (prev.preferences.browserPushEnabled) {
+          const isTr = state.profile.uiLang === 'tr';
+          showBrowserNotification(
+            isTr ? reminder.titleTr : reminder.titleEn,
+            isTr ? reminder.bodyTr : reminder.bodyEn,
+            reminder.dedupeKey
+          );
+        }
+        return {
+          ...prev,
+          lastDailyReminderDate: todayKey,
+          notifications: mergeNotifications(prev.notifications, [reminder]),
+        };
+      });
+    };
+    checkReminder();
+    const timer = window.setInterval(checkReminder, 60_000);
+    return () => window.clearInterval(timer);
+  }, [state.profile.onboardingCompleted, state.todayXp, state.profile.dailyGoalXp, state.profile.uiLang]);
+
+  // Emit real achievement notifications whenever a new badge is unlocked
+  useEffect(() => {
+    const prevIds = new Set(prevEarnedAchievementsRef.current);
+    const newlyUnlocked = state.earnedAchievements.filter((id) => !prevIds.has(id));
+    prevEarnedAchievementsRef.current = state.earnedAchievements;
+    if (newlyUnlocked.length === 0 || !notifStore.preferences.achievementAlerts) return;
+    for (const achId of newlyUnlocked) {
+      pushNotification({
+        id: `notif-ach-${achId}`,
+        dedupeKey: `achievement:${achId}`,
+        category: 'achievement',
+        titleTr: 'Yeni rozet kazandın!',
+        titleEn: 'New badge unlocked!',
+        bodyTr: 'Tebrikler! Rozetler bölümünden yeni başarını görebilirsin.',
+        bodyEn: 'Congratulations! Check your new badge in the Badges tab.',
+        actionTab: 'profile',
+        actionSub: 'achievements',
+        isRead: false,
+        createdAt: new Date().toISOString(),
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.earnedAchievements]);
+
+  // Hydrate cloud notifications & preferences once authenticated
+  useEffect(() => {
+    if (!authEmail) return;
+    let active = true;
+    void fetchCloudNotifications()
+      .then((res) => {
+        if (!active || !res.configured) return;
+        setNotifStore((prev) => ({
+          ...prev,
+          notifications: mergeNotifications(prev.notifications, res.notifications || []),
+          preferences: res.preferences ? res.preferences : prev.preferences,
+        }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [authEmail]);
+
+  const handleMarkNotificationRead = (id: string) => {
+    setNotifStore((prev) => ({
+      ...prev,
+      notifications: prev.notifications.map((n) =>
+        n.id === id ? { ...n, isRead: true, readAt: new Date().toISOString() } : n
+      ),
+    }));
+    if (authEmail) {
+      void markCloudNotificationsRead({ id }).catch(() => {});
+    }
+  };
+
+  const handleMarkAllNotificationsRead = () => {
+    const nowIso = new Date().toISOString();
+    setNotifStore((prev) => ({
+      ...prev,
+      notifications: prev.notifications.map((n) =>
+        n.isRead ? n : { ...n, isRead: true, readAt: nowIso }
+      ),
+    }));
+    if (authEmail) {
+      void markCloudNotificationsRead({ all: true }).catch(() => {});
+    }
+  };
+
+  const handleDeleteNotification = (id: string) => {
+    setNotifStore((prev) => ({
+      ...prev,
+      notifications: prev.notifications.filter((n) => n.id !== id),
+    }));
+    if (authEmail) {
+      void deleteCloudNotification(id).catch(() => {});
+    }
+  };
+
+  const handleUpdateNotificationPreferences = (patch: Partial<NotificationPreferences>) => {
+    setNotifStore((prev) => {
+      const nextPrefs = { ...prev.preferences, ...patch };
+      if (authEmail) {
+        void saveCloudNotificationPreferences(nextPrefs).catch(() => {});
+      }
+      return { ...prev, preferences: nextPrefs };
+    });
+  };
+
+  const handleSyncNotificationsCloud = async (): Promise<string> => {
+    const isTr = state.profile.uiLang === 'tr';
+    if (!authEmail) {
+      return isTr
+        ? 'Bulut eşitleme için önce hesabına giriş yap.'
+        : 'Sign in first to sync notifications.';
+    }
+    try {
+      const saveRes = await saveCloudNotificationPreferences(notifStore.preferences);
+      const listRes = await fetchCloudNotifications();
+      if (listRes.configured) {
+        setNotifStore((prev) => ({
+          ...prev,
+          notifications: mergeNotifications(prev.notifications, listRes.notifications || []),
+          preferences: listRes.preferences ? listRes.preferences : prev.preferences,
+        }));
+      }
+      if (saveRes.migrationPending || listRes.migrationPending) {
+        return isTr
+          ? 'Bulut bildirim tablosu hazır değil (014 migrasyonu uygulanmadı). Bildirimler cihazda güvende.'
+          : 'Cloud notification table pending migration (014). Alerts remain saved on this device.';
+      }
+      return saveRes.configured
+        ? isTr
+          ? 'Bildirimler ve tercihler bulutla eşitlendi.'
+          : 'Notifications and preferences synced.'
+        : isTr
+          ? 'Bulut bağlantısı kapalı; bildirimler bu cihazda saklanıyor.'
+          : 'Cloud sync unavailable; alerts stay stored locally.';
+    } catch {
+      return isTr
+        ? 'Buluta ulaşılamadı; bildirimler cihazda güvende.'
+        : 'Could not reach cloud; alerts remain on this device.';
+    }
+  };
+
+  const handleSendSampleNotification = () => {
+    pushNotification({
+      id: `notif-sample-${Date.now()}`,
+      category: 'system',
+      titleTr: 'ÖğrenGo Kids · Örnek Bildirim',
+      titleEn: 'ÖğrenGo Kids · Sample Alert',
+      bodyTr: 'Bildirim merkezi hazır! Günlük derslerin, rozetlerin ve veli özetlerin burada görünecek.',
+      bodyEn: 'Notification center is ready! Daily lessons, badges, and parent updates appear here.',
+      actionTab: 'learn',
+      isRead: false,
+      createdAt: new Date().toISOString(),
+    });
+  };
+
+  const unreadNotificationsCount = countUnreadNotifications(notifStore.notifications);
 
   // Automatically sync non-XP user preferences only (XP/progress/missions flow strictly via /api/learning/*).
   useEffect(() => {
@@ -648,6 +937,21 @@ export default function App() {
       score: result.score,
     });
 
+    if (notifStore.preferences.achievementAlerts) {
+      pushNotification({
+        id: `notif-lesson-${result.lessonId}-${Date.now()}`,
+        dedupeKey: `lesson_done:${result.lessonId}:${getLocalDateKey()}`,
+        category: 'lesson',
+        titleTr: `Ders tamamlandı! (%${result.score})`,
+        titleEn: `Lesson completed! (${result.score}%)`,
+        bodyTr: `Harika iş! Bir sonraki mikro ders seni Öğrenme Haritasında bekliyor.`,
+        bodyEn: `Great job! Your next micro-lesson is waiting on the Learning Map.`,
+        actionTab: 'learn',
+        isRead: false,
+        createdAt: new Date().toISOString(),
+      });
+    }
+
     if (isRemoteAuth) {
       learningSync.enqueueLessonComplete({
         lessonId: result.lessonId,
@@ -967,6 +1271,11 @@ export default function App() {
               onInstalled={() => trackProductEvent('pwa_installed', { surface: 'sidebar' })}
             />
           </div>
+          <NotificationBellButton
+            unreadCount={unreadNotificationsCount}
+            lang={state.profile.uiLang}
+            onClick={() => setNotifOpen(true)}
+          />
           <button
             onClick={handleSignOut}
             disabled={signingOut}
@@ -991,6 +1300,12 @@ export default function App() {
           <PWAInstallButton
             lang={state.profile.uiLang}
             onInstalled={() => trackProductEvent('pwa_installed', { surface: 'mobile_header' })}
+          />
+          <NotificationBellButton
+            compact
+            unreadCount={unreadNotificationsCount}
+            lang={state.profile.uiLang}
+            onClick={() => setNotifOpen(true)}
           />
           <span className="inline-flex items-center gap-1 text-[#F59724]">
             <Flame className="w-4 h-4" />
@@ -1135,6 +1450,12 @@ export default function App() {
               signingOut={signingOut}
               syncStatusText={syncStatusText}
               authEmail={authEmail}
+              notificationPreferences={notifStore.preferences}
+              unreadNotificationsCount={unreadNotificationsCount}
+              onUpdateNotificationPreferences={handleUpdateNotificationPreferences}
+              onOpenNotificationsCenter={() => setNotifOpen(true)}
+              onSendSampleNotification={handleSendSampleNotification}
+              onSyncNotificationsCloud={handleSyncNotificationsCloud}
             />
           )}
           </PageTransition>
@@ -1184,6 +1505,45 @@ export default function App() {
         })}
       </nav>
       )}
+      <NotificationCenterModal
+        open={notifOpen}
+        notifications={notifStore.notifications}
+        lang={state.profile.uiLang}
+        onClose={() => setNotifOpen(false)}
+        onMarkRead={handleMarkNotificationRead}
+        onMarkAllRead={handleMarkAllNotificationsRead}
+        onDelete={handleDeleteNotification}
+        onOpenSettings={() => {
+          setActiveLessonId(null);
+          setActiveTab('profile');
+          setProfileSub('notifications');
+        }}
+        onNavigate={(tab, sub, lessonId) => {
+          if (lessonId) {
+            setActiveLessonId(lessonId);
+            return;
+          }
+          setActiveLessonId(null);
+          setActiveTab(tab);
+          if (tab === 'profile' && sub) setProfileSub(sub);
+        }}
+      />
+      <NotificationToast
+        notification={activeToast}
+        lang={state.profile.uiLang}
+        onDismiss={() => setActiveToast(null)}
+        onOpen={(n) => {
+          handleMarkNotificationRead(n.id);
+          setActiveToast(null);
+          if (n.actionLessonId) {
+            setActiveLessonId(n.actionLessonId);
+          } else if (n.actionTab) {
+            setActiveLessonId(null);
+            setActiveTab(n.actionTab);
+            if (n.actionTab === 'profile' && n.actionSub) setProfileSub(n.actionSub);
+          }
+        }}
+      />
       <PWAOfflineAndUpdateBanner lang={state.profile.uiLang} />
     </div>
     </MotionConfig>

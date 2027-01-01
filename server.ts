@@ -8,6 +8,24 @@ import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { CURRICULUM_UNITS, VOCABULARY_BANK } from './src/data/curriculum';
+import {
+  buildCheckoutOrderRef,
+  buildIyzipayV2AuthHeader,
+  buildPaytrTokenHash,
+  buildPeriodEndIso,
+  mapGooglePlaySubscriptionState,
+  resolveActiveBillingRegion,
+  timingSafeEqualStrings,
+  validateGooglePlayVerifyPayload,
+  validateIyzipayBaseUrl,
+  validateTurkishCheckoutPayload,
+  verifyPaytrCallbackHash,
+} from './server/billingHelpers';
+import { resolveBillingProduct, safeExternalCheckoutUrl } from './src/lib/billingProviders';
+import {
+  DEFAULT_NOTIFICATION_PREFERENCES,
+  sanitizeNotificationPreferences,
+} from './src/lib/notifications';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,13 +53,43 @@ const INITIAL_SUPER_ADMIN_EMAIL = (
   process.env.INITIAL_SUPER_ADMIN_EMAIL || 'nurullahyasarny@gmail.com'
 ).trim().toLowerCase();
 const ADMIN_BOOTSTRAP_SECRET = (process.env.ADMIN_BOOTSTRAP_SECRET || '').trim();
+const DEFAULT_BILLING_REGION = resolveActiveBillingRegion(process.env.DEFAULT_BILLING_REGION);
+
+// Google Play Billing (server-side only; never exposed to browser bundle)
+const GOOGLE_PLAY_PACKAGE_NAME = (process.env.GOOGLE_PLAY_PACKAGE_NAME || '').trim();
+const GOOGLE_PLAY_SERVICE_ACCOUNT_RAW = (process.env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON || '').trim();
+const GOOGLE_PLAY_PUBSUB_SECRET = (process.env.GOOGLE_PLAY_PUBSUB_SECRET || '').trim();
+const GOOGLE_PLAY_CONFIGURED = Boolean(GOOGLE_PLAY_PACKAGE_NAME && GOOGLE_PLAY_SERVICE_ACCOUNT_RAW);
+
+// iyzico (Turkey local cards & Checkout Form)
+const IYZICO_API_KEY = (process.env.IYZICO_API_KEY || '').trim();
+const IYZICO_SECRET_KEY = (process.env.IYZICO_SECRET_KEY || '').trim();
+const IYZICO_BASE_URL_SAFE = validateIyzipayBaseUrl(process.env.IYZICO_BASE_URL);
+const IYZICO_CONFIGURED = Boolean(IYZICO_API_KEY && IYZICO_SECRET_KEY && IYZICO_BASE_URL_SAFE);
+
+// PayTR (Turkey local cards & iFrame API)
+const PAYTR_MERCHANT_ID = (process.env.PAYTR_MERCHANT_ID || '').trim();
+const PAYTR_MERCHANT_KEY = (process.env.PAYTR_MERCHANT_KEY || '').trim();
+const PAYTR_MERCHANT_SALT = (process.env.PAYTR_MERCHANT_SALT || '').trim();
+const PAYTR_TEST_MODE: '0' | '1' = (process.env.PAYTR_TEST_MODE ?? '1').trim() === '0' ? '0' : '1';
+const PAYTR_CONFIGURED = Boolean(PAYTR_MERCHANT_ID && PAYTR_MERCHANT_KEY && PAYTR_MERCHANT_SALT);
+
+// Stripe (Global / fallback card payments)
 const STRIPE_SECRET_KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
 const STRIPE_WEBHOOK_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
 const STRIPE_PRICE_PLUS_MONTHLY = (process.env.STRIPE_PRICE_PLUS_MONTHLY || '').trim();
-const STRIPE_PRICE_PLUS_ANNUAL = (process.env.STRIPE_PRICE_PLUS_ANNUAL || '').trim();
+const STRIPE_PRICE_PLUS_ANNUAL = (
+  process.env.STRIPE_PRICE_PLUS_ANNUAL ||
+  process.env.STRIPE_PRICE_PLUS_YEARLY ||
+  ''
+).trim();
 const STRIPE_PRICE_PLUS_FOUNDING = (process.env.STRIPE_PRICE_PLUS_FOUNDING || '').trim();
 const STRIPE_PRICE_PRO_MONTHLY = (process.env.STRIPE_PRICE_PRO_MONTHLY || '').trim();
-const STRIPE_PRICE_PRO_ANNUAL = (process.env.STRIPE_PRICE_PRO_ANNUAL || '').trim();
+const STRIPE_PRICE_PRO_ANNUAL = (
+  process.env.STRIPE_PRICE_PRO_ANNUAL ||
+  process.env.STRIPE_PRICE_PRO_YEARLY ||
+  ''
+).trim();
 const STRIPE_PRICE_PRO_FOUNDING = (process.env.STRIPE_PRICE_PRO_FOUNDING || '').trim();
 const STRIPE_CONFIGURED = Boolean(
   STRIPE_SECRET_KEY &&
@@ -52,6 +100,19 @@ const STRIPE_CONFIGURED = Boolean(
       STRIPE_PRICE_PRO_ANNUAL ||
       STRIPE_PRICE_PRO_FOUNDING)
 );
+
+function getBillingProvidersPayload() {
+  return {
+    ok: true,
+    region: DEFAULT_BILLING_REGION,
+    providers: {
+      stripe: STRIPE_CONFIGURED,
+      google_play: GOOGLE_PLAY_CONFIGURED,
+      iyzico: IYZICO_CONFIGURED,
+      paytr: PAYTR_CONFIGURED,
+    },
+  };
+}
 
 const SUPABASE_CONFIGURED = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const SERVICE_ROLE_CONFIGURED = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
@@ -848,8 +909,16 @@ app.post(
 
 const jsonParserDefault = express.json({ limit: '512kb' });
 const jsonParserAudio = express.json({ limit: '3mb' });
+const urlencodedBillingCallback = express.urlencoded({ extended: false, limit: '64kb' });
 app.use((req: Request, res: Response, next: NextFunction) => {
   if (req.path === '/api/billing/stripe-webhook') return next();
+  if (req.path === '/api/billing/paytr/callback' || req.path === '/api/billing/iyzico/callback') {
+    const ct = String(req.headers['content-type'] || '').toLowerCase();
+    if (ct.includes('application/x-www-form-urlencoded')) {
+      return urlencodedBillingCallback(req, res, next);
+    }
+    return jsonParserDefault(req, res, next);
+  }
   if (req.path === '/api/ai/evaluate-pronunciation-audio' || req.path === '/api/ai/transcribe-speech') return jsonParserAudio(req, res, next);
   return jsonParserDefault(req, res, next);
 });
@@ -4791,12 +4860,21 @@ app.post('/api/auth/parental-consent/verify', requireAuth, async (req: Authentic
   res.json({ ok: true, consentVerified: true });
 });
 
-// Billing Status, One-Time 7-Day Trial & Stripe Checkout Session
+// Public provider availability (boolean flags only; never leaks secrets or merchant IDs)
+app.get('/api/billing/providers', (_req: Request, res: Response) => {
+  res.json(getBillingProvidersPayload());
+});
+
+// Billing Status, One-Time 7-Day Trial & Multi-Provider Checkout Endpoints
 app.get('/api/billing/status', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
   const auth = req.auth!;
   let tier: SubscriptionTier = auth.tier || 'free';
   let status = 'active';
   let provider = 'none';
+  let billingInterval: 'monthly' | 'yearly' | null = null;
+  let currency: 'TRY' | 'EUR' | 'USD' = DEFAULT_BILLING_REGION === 'TR' ? 'TRY' : 'USD';
+  let autoRenew = true;
+  let lastVerifiedAt: string | null = null;
   let trialEndsAt: string | null = null;
   let currentPeriodEnd: string | null = null;
   let cancelAtPeriodEnd = false;
@@ -4806,7 +4884,9 @@ app.get('/api/billing/status', requireAuth, async (req: AuthenticatedRequest, re
     const [subRes, trialEvtRes] = await Promise.all([
       supabaseAdmin
         .from('subscriptions')
-        .select('tier, status, billing_provider, trial_ends_at, current_period_end, cancel_at_period_end')
+        .select(
+          'tier, status, provider, billing_provider, billing_interval, currency, auto_renew, last_verified_at, trial_ends_at, current_period_end, cancel_at_period_end'
+        )
         .eq('user_id', auth.userId)
         .maybeSingle(),
       supabaseAdmin
@@ -4816,7 +4896,7 @@ app.get('/api/billing/status', requireAuth, async (req: AuthenticatedRequest, re
         .maybeSingle(),
     ]);
 
-    if (subRes.error && subRes.error.code === 'PGRST204') {
+    if (subRes.error && (subRes.error.code === 'PGRST204' || subRes.error.code === '42703')) {
       const legacy = await supabaseAdmin
         .from('subscriptions')
         .select('tier, status, billing_provider, current_period_end')
@@ -4831,7 +4911,18 @@ app.get('/api/billing/status', requireAuth, async (req: AuthenticatedRequest, re
     } else if (subRes.data) {
       tier = (subRes.data.tier as SubscriptionTier) || 'free';
       status = (subRes.data.status as string) || 'active';
-      provider = (subRes.data.billing_provider as string) || 'none';
+      provider =
+        (subRes.data.provider as string) || (subRes.data.billing_provider as string) || 'none';
+      billingInterval =
+        subRes.data.billing_interval === 'monthly' || subRes.data.billing_interval === 'yearly'
+          ? subRes.data.billing_interval
+          : null;
+      currency =
+        subRes.data.currency === 'EUR' || subRes.data.currency === 'USD'
+          ? subRes.data.currency
+          : 'TRY';
+      autoRenew = subRes.data.auto_renew !== false;
+      lastVerifiedAt = (subRes.data.last_verified_at as string) || null;
       trialEndsAt = (subRes.data.trial_ends_at as string) || null;
       currentPeriodEnd = (subRes.data.current_period_end as string) || null;
       cancelAtPeriodEnd = Boolean(subRes.data.cancel_at_period_end);
@@ -4841,16 +4932,906 @@ app.get('/api/billing/status', requireAuth, async (req: AuthenticatedRequest, re
     if (tier !== 'free') trialEligible = false;
   }
 
+  const providersMeta = getBillingProvidersPayload();
   res.json({
     tier,
     status,
     provider,
     stripeConfigured: STRIPE_CONFIGURED,
+    region: providersMeta.region,
+    providers: providersMeta.providers,
+    billingInterval,
+    currency,
+    autoRenew,
+    lastVerifiedAt,
     trialEndsAt,
     currentPeriodEnd,
     cancelAtPeriodEnd,
     trialEligible,
   });
+});
+
+// Helper: load Google Play service account JSON from env (raw JSON or absolute server file path)
+function loadGooglePlayServiceAccount(): { client_email: string; private_key: string; token_uri?: string } | null {
+  if (!GOOGLE_PLAY_SERVICE_ACCOUNT_RAW) return null;
+  try {
+    const rawContent = GOOGLE_PLAY_SERVICE_ACCOUNT_RAW.startsWith('{')
+      ? GOOGLE_PLAY_SERVICE_ACCOUNT_RAW
+      : fs.readFileSync(path.resolve(GOOGLE_PLAY_SERVICE_ACCOUNT_RAW), 'utf8');
+    const parsed = JSON.parse(rawContent) as {
+      client_email?: string;
+      private_key?: string;
+      token_uri?: string;
+    };
+    if (!parsed.client_email || !parsed.private_key) return null;
+    return {
+      client_email: parsed.client_email,
+      private_key: parsed.private_key.replace(/\\n/g, '\n'),
+      token_uri: 'https://oauth2.googleapis.com/token',
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchGooglePlayAccessToken(): Promise<string> {
+  const sa = loadGooglePlayServiceAccount();
+  if (!sa) {
+    throw new Error('GOOGLE_PLAY_SERVICE_ACCOUNT_INVALID');
+  }
+  const nowSec = Math.floor(Date.now() / 1000);
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
+  const claim = Buffer.from(
+    JSON.stringify({
+      iss: sa.client_email,
+      scope: 'https://www.googleapis.com/auth/androidpublisher',
+      aud: 'https://oauth2.googleapis.com/token',
+      iat: nowSec,
+      exp: nowSec + 3600,
+    })
+  ).toString('base64url');
+  const signingInput = `${header}.${claim}`;
+  const signer = crypto.createSign('RSA-SHA256');
+  signer.update(signingInput);
+  signer.end();
+  const signature = signer.sign(sa.private_key, 'base64url');
+  const assertion = `${signingInput}.${signature}`;
+
+  const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    }).toString(),
+  });
+  const tokenJson = (await tokenRes.json().catch(() => ({}))) as { access_token?: string };
+  if (!tokenRes.ok || !tokenJson.access_token) {
+    throw new Error('GOOGLE_PLAY_OAUTH_FAILED');
+  }
+  return tokenJson.access_token;
+}
+
+async function verifyGooglePlaySubscriptionV2(params: {
+  packageName: string;
+  purchaseToken: string;
+}): Promise<{
+  productId: string | null;
+  subscriptionState: string;
+  expiryTime: string | null;
+  autoRenew: boolean;
+  externalOrderId: string | null;
+}> {
+  const accessToken = await fetchGooglePlayAccessToken();
+  const apiUrl = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${encodeURIComponent(
+    params.packageName
+  )}/purchases/subscriptionsv2/tokens/${encodeURIComponent(params.purchaseToken)}`;
+
+  const playRes = await fetch(apiUrl, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  const data = (await playRes.json().catch(() => ({}))) as {
+    subscriptionState?: string;
+    latestOrderId?: string;
+    lineItems?: Array<{
+      productId?: string;
+      expiryTime?: string;
+      autoRenewingPlan?: { autoRenewEnabled?: boolean };
+    }>;
+  };
+  if (!playRes.ok) {
+    throw new Error(`GOOGLE_PLAY_API_${playRes.status}`);
+  }
+  const firstItem = Array.isArray(data.lineItems) ? data.lineItems[0] : undefined;
+  return {
+    productId: firstItem?.productId || null,
+    subscriptionState: data.subscriptionState || 'SUBSCRIPTION_STATE_UNSPECIFIED',
+    expiryTime: firstItem?.expiryTime || null,
+    autoRenew: Boolean(firstItem?.autoRenewingPlan?.autoRenewEnabled),
+    externalOrderId: data.latestOrderId || null,
+  };
+}
+
+// Helper: upsert subscription record with backward compatibility if migration 013 isn't applied yet
+async function upsertMultiProviderSubscription(
+  adminClient: SupabaseClient,
+  record: {
+    userId: string;
+    tier: SubscriptionTier;
+    status: 'active' | 'trialing' | 'past_due' | 'cancelled';
+    provider: 'stripe' | 'google_play' | 'iyzico' | 'paytr' | 'trial';
+    externalCustomerId?: string | null;
+    externalSubscriptionId?: string | null;
+    billingInterval?: 'monthly' | 'yearly' | null;
+    currency?: 'TRY' | 'EUR' | 'USD';
+    autoRenew?: boolean;
+    currentPeriodEnd?: string | null;
+    cancelAtPeriodEnd?: boolean;
+  }
+) {
+  const nowIso = new Date().toISOString();
+  const fullPayload = {
+    user_id: record.userId,
+    tier: record.tier,
+    status: record.status,
+    provider: record.provider,
+    billing_provider: record.provider,
+    external_customer_id: record.externalCustomerId || null,
+    external_subscription_id: record.externalSubscriptionId || null,
+    billing_interval: record.billingInterval || null,
+    currency: record.currency || 'TRY',
+    auto_renew: record.autoRenew !== false,
+    last_verified_at: nowIso,
+    current_period_end: record.currentPeriodEnd || null,
+    cancel_at_period_end: Boolean(record.cancelAtPeriodEnd),
+    updated_at: nowIso,
+  };
+  const res = await adminClient.from('subscriptions').upsert(fullPayload, { onConflict: 'user_id' });
+  if (res.error && (res.error.code === 'PGRST204' || res.error.code === '42703')) {
+    return adminClient.from('subscriptions').upsert(
+      {
+        user_id: record.userId,
+        tier: record.tier,
+        status: record.status,
+        billing_provider: record.provider,
+        external_subscription_id: record.externalSubscriptionId || null,
+        current_period_end: record.currentPeriodEnd || null,
+        updated_at: nowIso,
+      },
+      { onConflict: 'user_id' }
+    );
+  }
+  return res;
+}
+
+// POST /api/billing/google-play/verify
+app.post('/api/billing/google-play/verify', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  const validated = validateGooglePlayVerifyPayload(req.body);
+  if (!validated.ok) {
+    sendError(res, 400, validated.code, validated.en, validated.tr);
+    return;
+  }
+  if (!GOOGLE_PLAY_CONFIGURED) {
+    sendError(
+      res,
+      503,
+      'GOOGLE_PLAY_NOT_CONFIGURED',
+      'Google Play Billing service account credentials are not configured on the server.',
+      'Google Play Billing doğrulama anahtarları sunucuda henüz yapılandırılmamış.'
+    );
+    return;
+  }
+  const adminClient = requireServiceRole(res);
+  if (!adminClient) return;
+  const auth = req.auth!;
+  if (auth.authMode !== 'supabase') {
+    sendError(
+      res,
+      403,
+      'SUPABASE_AUTH_REQUIRED',
+      'Sign in to verify your Google Play purchase.',
+      'Google Play satın alımını doğrulamak için giriş yapın.'
+    );
+    return;
+  }
+
+  const pkg = GOOGLE_PLAY_PACKAGE_NAME;
+  if (validated.packageName && validated.packageName !== pkg) {
+    sendError(
+      res,
+      400,
+      'INVALID_PACKAGE_NAME',
+      'Package name does not match server configuration.',
+      'Uygulama paket adı sunucu yapılandırmasıyla eşleşmiyor.'
+    );
+    return;
+  }
+
+  try {
+    const playInfo = await verifyGooglePlaySubscriptionV2({
+      packageName: pkg,
+      purchaseToken: validated.purchaseToken,
+    });
+    const verifiedProduct =
+      (playInfo.productId && resolveBillingProduct(playInfo.productId)) || validated.product;
+    const mapped = mapGooglePlaySubscriptionState(playInfo.subscriptionState);
+    const tokenHash = crypto.createHash('sha256').update(validated.purchaseToken).digest('hex').slice(0, 32);
+    const eventKey = `gplay:${tokenHash}:${playInfo.externalOrderId || playInfo.subscriptionState}`;
+
+    const effectiveTier: SubscriptionTier = mapped.entitled ? verifiedProduct.plan : 'free';
+    await upsertMultiProviderSubscription(adminClient, {
+      userId: auth.userId,
+      tier: effectiveTier,
+      status: mapped.status,
+      provider: 'google_play',
+      externalSubscriptionId: validated.purchaseToken,
+      billingInterval: verifiedProduct.interval,
+      currency: 'TRY',
+      autoRenew: playInfo.autoRenew,
+      currentPeriodEnd: playInfo.expiryTime,
+      cancelAtPeriodEnd: !playInfo.autoRenew,
+    });
+
+    // Idempotent ledger write
+    const { data: existingEvt } = await adminClient
+      .from('billing_events')
+      .select('id')
+      .eq('external_event_id', eventKey)
+      .maybeSingle();
+    if (!existingEvt?.id) {
+      await adminClient.from('billing_events').insert({
+        user_id: auth.userId,
+        provider: 'google_play',
+        external_event_id: eventKey,
+        event_type: `google_play.${playInfo.subscriptionState.toLowerCase()}`,
+        tier: effectiveTier,
+        amount_cents: mapped.entitled ? verifiedProduct.amountKurus : 0,
+        currency: 'TRY',
+        payload: {
+          productId: verifiedProduct.productId,
+          orderId: playInfo.externalOrderId,
+          expiryTime: playInfo.expiryTime,
+          autoRenew: playInfo.autoRenew,
+        },
+      });
+    }
+
+    res.json({
+      ok: true,
+      tier: effectiveTier,
+      status: mapped.status,
+      billingInterval: verifiedProduct.interval,
+      expiryTime: playInfo.expiryTime,
+      autoRenew: playInfo.autoRenew,
+    });
+  } catch (err) {
+    console.error('[google-play/verify]', err instanceof Error ? err.message : 'unknown');
+    sendError(
+      res,
+      502,
+      'GOOGLE_PLAY_VERIFY_FAILED',
+      'Could not verify subscription with Google Play Developer API.',
+      'Google Play aboneliği şu anda doğrulanamadı.'
+    );
+  }
+});
+
+// POST /api/billing/google-play/webhook (Pub/Sub Real-Time Developer Notifications)
+app.post('/api/billing/google-play/webhook', async (req: Request, res: Response) => {
+  if (!GOOGLE_PLAY_PUBSUB_SECRET) {
+    sendError(
+      res,
+      503,
+      'GOOGLE_PLAY_WEBHOOK_NOT_CONFIGURED',
+      'GOOGLE_PLAY_PUBSUB_SECRET is not configured.',
+      'Sunucuda GOOGLE_PLAY_PUBSUB_SECRET yapılandırılmamış.'
+    );
+    return;
+  }
+  const authHeader = String(req.headers.authorization || '');
+  const bearerSecret = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const querySecret = typeof req.query.secret === 'string' ? req.query.secret.trim() : '';
+  const headerSecret = String(req.headers['x-pubsub-secret'] || '').trim();
+  const providedSecret = headerSecret || bearerSecret || querySecret;
+
+  if (!timingSafeEqualStrings(providedSecret, GOOGLE_PLAY_PUBSUB_SECRET)) {
+    sendError(res, 401, 'INVALID_WEBHOOK_SECRET', 'Invalid Pub/Sub secret.', 'Geçersiz Pub/Sub anahtarı.');
+    return;
+  }
+
+  const adminClient = requireServiceRole(res);
+  if (!adminClient) return;
+
+  const message = req.body?.message as { data?: string; messageId?: string } | undefined;
+  const messageId = sanitizeText(message?.messageId, 120);
+  if (!message?.data || !messageId) {
+    res.json({ received: true, ignored: true });
+    return;
+  }
+
+  const externalEventId = `gplay_rtdn:${messageId}`;
+  const { data: existing } = await adminClient
+    .from('billing_events')
+    .select('id')
+    .eq('external_event_id', externalEventId)
+    .maybeSingle();
+  if (existing?.id) {
+    res.json({ received: true, deduplicated: true });
+    return;
+  }
+
+  let decoded: {
+    packageName?: string;
+    subscriptionNotification?: {
+      notificationType?: number;
+      purchaseToken?: string;
+      subscriptionId?: string;
+    };
+  };
+  try {
+    decoded = JSON.parse(Buffer.from(message.data, 'base64').toString('utf8'));
+  } catch {
+    sendError(res, 400, 'INVALID_RTDN_DATA', 'Malformed Pub/Sub payload.', 'Bozuk RTDN verisi.');
+    return;
+  }
+
+  const subNotif = decoded.subscriptionNotification;
+  const purchaseToken = sanitizeText(subNotif?.purchaseToken, 4096);
+  const pkg = sanitizeText(decoded.packageName, 160) || GOOGLE_PLAY_PACKAGE_NAME;
+  if (!purchaseToken || !subNotif) {
+    res.json({ received: true, ignored: true });
+    return;
+  }
+
+  // Locate owning subscription by external_subscription_id
+  const { data: subRow } = await adminClient
+    .from('subscriptions')
+    .select('user_id, tier')
+    .eq('external_subscription_id', purchaseToken)
+    .maybeSingle();
+
+  let targetTier: SubscriptionTier = (subRow?.tier as SubscriptionTier) || 'free';
+  let status: 'active' | 'trialing' | 'past_due' | 'cancelled' = 'active';
+  let expiryTime: string | null = null;
+  let autoRenew = true;
+
+  if (GOOGLE_PLAY_CONFIGURED && pkg) {
+    try {
+      const playInfo = await verifyGooglePlaySubscriptionV2({ packageName: pkg, purchaseToken });
+      const mapped = mapGooglePlaySubscriptionState(playInfo.subscriptionState);
+      const product = playInfo.productId ? resolveBillingProduct(playInfo.productId) : null;
+      status = mapped.status;
+      targetTier = mapped.entitled ? (product?.plan || targetTier) : 'free';
+      expiryTime = playInfo.expiryTime;
+      autoRenew = playInfo.autoRenew;
+      if (subRow?.user_id) {
+        await upsertMultiProviderSubscription(adminClient, {
+          userId: subRow.user_id as string,
+          tier: targetTier,
+          status,
+          provider: 'google_play',
+          externalSubscriptionId: purchaseToken,
+          billingInterval: product?.interval || null,
+          currency: 'TRY',
+          autoRenew,
+          currentPeriodEnd: expiryTime,
+          cancelAtPeriodEnd: !autoRenew,
+        });
+      }
+    } catch (err) {
+      console.error('[google-play/webhook verify]', err instanceof Error ? err.message : 'unknown');
+    }
+  }
+
+  await adminClient.from('billing_events').insert({
+    user_id: (subRow?.user_id as string) || null,
+    provider: 'google_play',
+    external_event_id: externalEventId,
+    event_type: `rtdn.type_${Number(subNotif.notificationType) || 0}`,
+    tier: subRow?.user_id ? targetTier : null,
+    amount_cents: 0,
+    currency: 'TRY',
+    payload: {
+      notificationType: subNotif.notificationType || null,
+      subscriptionId: subNotif.subscriptionId || null,
+      status,
+      expiryTime,
+    },
+  });
+
+  res.json({ received: true });
+});
+
+// POST /api/billing/tr/checkout (Server-authoritative TRY pricing for iyzico & PayTR)
+app.post('/api/billing/tr/checkout', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  const validated = validateTurkishCheckoutPayload(req.body);
+  if (!validated.ok) {
+    sendError(res, 400, validated.code, validated.en, validated.tr);
+    return;
+  }
+
+  const { provider, product } = validated;
+  if (provider === 'iyzico' && !IYZICO_CONFIGURED) {
+    sendError(
+      res,
+      503,
+      'PROVIDER_NOT_CONFIGURED',
+      'iyzico credentials are not configured on the server.',
+      'iyzico ödeme anahtarları sunucuda henüz yapılandırılmamış.'
+    );
+    return;
+  }
+  if (provider === 'paytr' && !PAYTR_CONFIGURED) {
+    sendError(
+      res,
+      503,
+      'PROVIDER_NOT_CONFIGURED',
+      'PayTR credentials are not configured on the server.',
+      'PayTR ödeme anahtarları sunucuda henüz yapılandırılmamış.'
+    );
+    return;
+  }
+
+  const adminClient = requireServiceRole(res);
+  if (!adminClient) return;
+  const auth = req.auth!;
+  if (auth.authMode !== 'supabase') {
+    sendError(
+      res,
+      403,
+      'SUPABASE_AUTH_REQUIRED',
+      'Please sign in to start checkout.',
+      'Ödeme başlatmak için lütfen giriş yapın.'
+    );
+    return;
+  }
+
+  const orderRef = buildCheckoutOrderRef(provider === 'iyzico' ? 'IYZ' : 'PTR');
+  const origin = PUBLIC_APP_URL || `${req.protocol}://${req.get('host') || 'localhost:3000'}`;
+  const rawIp = String(req.headers['x-forwarded-for'] || req.ip || '127.0.0.1').split(',')[0].trim();
+  const userIp = /^[0-9a-fA-F.:]+$/.test(rawIp) ? rawIp : '127.0.0.1';
+  const buyerEmail = auth.email || 'veli@ogrengo.local';
+
+  // Persist authoritative server order before contacting gateway
+  const insertOrder = await adminClient.from('billing_checkout_orders').insert({
+    order_ref: orderRef,
+    user_id: auth.userId,
+    provider,
+    tier: product.plan,
+    billing_interval: product.interval,
+    currency: 'TRY',
+    amount_minor: product.amountKurus,
+    status: 'pending',
+  });
+  if (insertOrder.error) {
+    sendError(
+      res,
+      500,
+      'CHECKOUT_ORDER_ERROR',
+      'Could not initialize checkout order record.',
+      'Ödeme siparişi başlatılamadı (013 veritabanı migrasyonunu kontrol edin).'
+    );
+    return;
+  }
+
+  if (provider === 'iyzico') {
+    const uriPath = '/payment/iyzipos/checkoutform/initialize/auth/ecom';
+    const priceStr = product.priceTry.toFixed(2);
+    const payloadObj = {
+      locale: 'tr',
+      conversationId: orderRef,
+      price: priceStr,
+      paidPrice: priceStr,
+      currency: 'TRY',
+      basketId: orderRef,
+      paymentGroup: 'SUBSCRIPTION',
+      callbackUrl: `${origin}/api/billing/iyzico/callback`,
+      buyer: {
+        id: auth.userId,
+        name: 'OgrenGo',
+        surname: 'Veli',
+        email: buyerEmail,
+        identityNumber: '11111111111',
+        registrationAddress: 'Istanbul, Turkiye',
+        ip: userIp,
+        city: 'Istanbul',
+        country: 'Turkey',
+      },
+      billingAddress: {
+        contactName: 'OgrenGo Veli',
+        city: 'Istanbul',
+        country: 'Turkey',
+        address: 'Istanbul, Turkiye',
+      },
+      basketItems: [
+        {
+          id: product.productId,
+          name: product.labelTr,
+          category1: 'Education',
+          itemType: 'VIRTUAL',
+          price: priceStr,
+        },
+      ],
+    };
+    const bodyJson = JSON.stringify(payloadObj);
+    const randomKey = crypto.randomBytes(8).toString('hex');
+    const authHeader = buildIyzipayV2AuthHeader({
+      apiKey: IYZICO_API_KEY,
+      secretKey: IYZICO_SECRET_KEY,
+      uriPath,
+      bodyJson,
+      randomKey,
+    });
+
+    try {
+      const iyzRes = await fetch(`${IYZICO_BASE_URL_SAFE}${uriPath}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: authHeader,
+          'x-iyzi-rnd': randomKey,
+        },
+        body: bodyJson,
+      });
+      const iyzJson = (await iyzRes.json().catch(() => ({}))) as {
+        status?: string;
+        token?: string;
+        paymentPageUrl?: string;
+        errorMessage?: string;
+      };
+      const checkoutUrl = safeExternalCheckoutUrl(iyzJson.paymentPageUrl);
+      if (!iyzRes.ok || iyzJson.status !== 'success' || !iyzJson.token || !checkoutUrl) {
+        await adminClient.from('billing_checkout_orders').update({ status: 'failed' }).eq('order_ref', orderRef);
+        sendError(
+          res,
+          502,
+          'IYZICO_INIT_FAILED',
+          iyzJson.errorMessage || 'Could not initialize iyzico checkout form.',
+          iyzJson.errorMessage || 'iyzico ödeme formu başlatılamadı.'
+        );
+        return;
+      }
+      await adminClient
+        .from('billing_checkout_orders')
+        .update({ provider_token: iyzJson.token, updated_at: new Date().toISOString() })
+        .eq('order_ref', orderRef);
+
+      res.json({
+        ok: true,
+        provider: 'iyzico',
+        orderRef,
+        plan: product.plan,
+        interval: product.interval,
+        currency: 'TRY',
+        amountTry: product.priceTry,
+        checkoutUrl,
+        sandbox: IYZICO_BASE_URL_SAFE!.includes('sandbox'),
+      });
+      return;
+    } catch {
+      await adminClient.from('billing_checkout_orders').update({ status: 'failed' }).eq('order_ref', orderRef);
+      sendError(res, 502, 'IYZICO_NETWORK_ERROR', 'Could not reach iyzico.', 'iyzico sunucusuna ulaşılamadı.');
+      return;
+    }
+  }
+
+  // PayTR iFrame Token Initialization
+  const userBasketBase64 = Buffer.from(
+    JSON.stringify([[product.labelTr, product.priceTry.toFixed(2), 1]]),
+    'utf8'
+  ).toString('base64');
+  const noInstallment: '0' | '1' = '1';
+  const maxInstallment = '0';
+  const paytrToken = buildPaytrTokenHash({
+    merchantId: PAYTR_MERCHANT_ID,
+    merchantKey: PAYTR_MERCHANT_KEY,
+    merchantSalt: PAYTR_MERCHANT_SALT,
+    userIp,
+    merchantOid: orderRef,
+    email: buyerEmail,
+    paymentAmountKurus: product.amountKurus,
+    userBasketBase64,
+    noInstallment,
+    maxInstallment,
+    currency: 'TL',
+    testMode: PAYTR_TEST_MODE,
+  });
+
+  const formParams = new URLSearchParams({
+    merchant_id: PAYTR_MERCHANT_ID,
+    user_ip: userIp,
+    merchant_oid: orderRef,
+    email: buyerEmail,
+    payment_amount: String(product.amountKurus),
+    paytr_token: paytrToken,
+    user_basket: userBasketBase64,
+    debug_on: PAYTR_TEST_MODE,
+    no_installment: noInstallment,
+    max_installment: maxInstallment,
+    user_name: 'OgrenGo Veli',
+    user_address: 'Istanbul, Turkiye',
+    user_phone: '05000000000',
+    merchant_ok_url: `${origin}/?billing=success&provider=paytr&plan=${product.plan}`,
+    merchant_fail_url: `${origin}/?billing=cancelled&provider=paytr`,
+    timeout_limit: '30',
+    currency: 'TL',
+    test_mode: PAYTR_TEST_MODE,
+  });
+
+  try {
+    const ptrRes = await fetch('https://www.paytr.com/odeme/api/get-token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: formParams.toString(),
+    });
+    const ptrJson = (await ptrRes.json().catch(() => ({}))) as {
+      status?: string;
+      token?: string;
+      reason?: string;
+    };
+    if (!ptrRes.ok || ptrJson.status !== 'success' || !ptrJson.token) {
+      await adminClient.from('billing_checkout_orders').update({ status: 'failed' }).eq('order_ref', orderRef);
+      sendError(
+        res,
+        502,
+        'PAYTR_INIT_FAILED',
+        ptrJson.reason || 'Could not obtain PayTR iframe token.',
+        ptrJson.reason || 'PayTR ödeme oturumu başlatılamadı.'
+      );
+      return;
+    }
+
+    const iframeUrl = safeExternalCheckoutUrl(`https://www.paytr.com/odeme/guvenli/${encodeURIComponent(ptrJson.token)}`);
+    await adminClient
+      .from('billing_checkout_orders')
+      .update({ provider_token: ptrJson.token, updated_at: new Date().toISOString() })
+      .eq('order_ref', orderRef);
+
+    res.json({
+      ok: true,
+      provider: 'paytr',
+      orderRef,
+      plan: product.plan,
+      interval: product.interval,
+      currency: 'TRY',
+      amountTry: product.priceTry,
+      iframeToken: ptrJson.token,
+      checkoutUrl: iframeUrl || undefined,
+      sandbox: PAYTR_TEST_MODE === '1',
+    });
+  } catch {
+    await adminClient.from('billing_checkout_orders').update({ status: 'failed' }).eq('order_ref', orderRef);
+    sendError(res, 502, 'PAYTR_NETWORK_ERROR', 'Could not reach PayTR.', 'PayTR sunucusuna ulaşılamadı.');
+  }
+});
+
+// POST /api/billing/iyzico/callback (verifies via iyzico retrieve API + idempotent ledger)
+app.post('/api/billing/iyzico/callback', async (req: Request, res: Response) => {
+  if (!IYZICO_CONFIGURED) {
+    sendError(res, 503, 'PROVIDER_NOT_CONFIGURED', 'iyzico not configured.', 'iyzico yapılandırılmamış.');
+    return;
+  }
+  const adminClient = requireServiceRole(res);
+  if (!adminClient) return;
+
+  const token = sanitizeText(req.body?.token, 200);
+  if (!token) {
+    sendError(res, 400, 'MISSING_TOKEN', 'Missing iyzico callback token.', 'iyzico token eksik.');
+    return;
+  }
+
+  const externalEventId = `iyzico:${token}`;
+  const { data: existingEvt } = await adminClient
+    .from('billing_events')
+    .select('id')
+    .eq('external_event_id', externalEventId)
+    .maybeSingle();
+  if (existingEvt?.id) {
+    res.json({ received: true, deduplicated: true });
+    return;
+  }
+
+  const { data: order } = await adminClient
+    .from('billing_checkout_orders')
+    .select('order_ref, user_id, tier, billing_interval, amount_minor, status')
+    .eq('provider', 'iyzico')
+    .eq('provider_token', token)
+    .maybeSingle();
+  if (!order) {
+    sendError(res, 404, 'ORDER_NOT_FOUND', 'Checkout order not found.', 'Ödeme siparişi bulunamadı.');
+    return;
+  }
+  if (order.status === 'paid') {
+    res.json({ received: true, deduplicated: true });
+    return;
+  }
+
+  const uriPath = '/payment/iyzipos/checkoutform/auth/ecom/detail';
+  const bodyJson = JSON.stringify({ locale: 'tr', conversationId: order.order_ref, token });
+  const randomKey = crypto.randomBytes(8).toString('hex');
+  const authHeader = buildIyzipayV2AuthHeader({
+    apiKey: IYZICO_API_KEY,
+    secretKey: IYZICO_SECRET_KEY,
+    uriPath,
+    bodyJson,
+    randomKey,
+  });
+
+  try {
+    const verifyRes = await fetch(`${IYZICO_BASE_URL_SAFE}${uriPath}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: authHeader,
+        'x-iyzi-rnd': randomKey,
+      },
+      body: bodyJson,
+    });
+    const detail = (await verifyRes.json().catch(() => ({}))) as {
+      status?: string;
+      paymentStatus?: string;
+      paymentId?: string;
+      paidPrice?: string | number;
+      currency?: string;
+      conversationId?: string;
+    };
+
+    const paidKurus = Math.round(Number(detail.paidPrice || 0) * 100);
+    const verifiedSuccess =
+      verifyRes.ok &&
+      detail.status === 'success' &&
+      detail.paymentStatus === 'SUCCESS' &&
+      paidKurus === Number(order.amount_minor) &&
+      String(detail.currency || '').toUpperCase() === 'TRY';
+
+    if (verifiedSuccess) {
+      const interval = order.billing_interval === 'monthly' ? 'monthly' : 'yearly';
+      const tier: SubscriptionTier = order.tier === 'pro' ? 'pro' : 'plus';
+      await upsertMultiProviderSubscription(adminClient, {
+        userId: order.user_id as string,
+        tier,
+        status: 'active',
+        provider: 'iyzico',
+        externalSubscriptionId: sanitizeText(detail.paymentId, 120) || token,
+        billingInterval: interval,
+        currency: 'TRY',
+        autoRenew: true,
+        currentPeriodEnd: buildPeriodEndIso(interval),
+        cancelAtPeriodEnd: false,
+      });
+      await adminClient
+        .from('billing_checkout_orders')
+        .update({ status: 'paid', updated_at: new Date().toISOString() })
+        .eq('order_ref', order.order_ref);
+    } else {
+      await adminClient
+        .from('billing_checkout_orders')
+        .update({ status: 'failed', updated_at: new Date().toISOString() })
+        .eq('order_ref', order.order_ref);
+    }
+
+    await adminClient.from('billing_events').insert({
+      user_id: order.user_id as string,
+      provider: 'iyzico',
+      external_event_id: externalEventId,
+      event_type: verifiedSuccess ? 'iyzico.payment.succeeded' : 'iyzico.payment.failed',
+      tier: verifiedSuccess ? (order.tier as SubscriptionTier) : null,
+      amount_cents: verifiedSuccess ? Number(order.amount_minor) : 0,
+      currency: 'TRY',
+      payload: {
+        orderRef: order.order_ref,
+        paymentId: detail.paymentId || null,
+        paymentStatus: detail.paymentStatus || null,
+      },
+    });
+
+    const origin = PUBLIC_APP_URL || `${req.protocol}://${req.get('host') || 'localhost:3000'}`;
+    if (String(req.headers.accept || '').includes('text/html')) {
+      res.redirect(
+        verifiedSuccess
+          ? `${origin}/?billing=success&provider=iyzico&plan=${order.tier}`
+          : `${origin}/?billing=cancelled&provider=iyzico`
+      );
+      return;
+    }
+    res.json({ received: true, paid: verifiedSuccess });
+  } catch (err) {
+    console.error('[iyzico/callback]', err instanceof Error ? err.message : 'unknown');
+    sendError(res, 502, 'IYZICO_VERIFY_FAILED', 'Could not verify iyzico payment.', 'iyzico ödemesi doğrulanamadı.');
+  }
+});
+
+// POST /api/billing/paytr/callback (HMAC-SHA256 verification + plain-text "OK" response)
+app.post('/api/billing/paytr/callback', async (req: Request, res: Response) => {
+  if (!PAYTR_CONFIGURED) {
+    res.status(503).send('PAYTR_NOT_CONFIGURED');
+    return;
+  }
+  const adminClient = requireServiceRole(res);
+  if (!adminClient) return;
+
+  const merchantOid = sanitizeText(req.body?.merchant_oid, 120);
+  const status = sanitizeText(req.body?.status, 30);
+  const totalAmount = sanitizeText(req.body?.total_amount, 30);
+  const receivedHash = sanitizeText(req.body?.hash, 200);
+
+  const hashValid = verifyPaytrCallbackHash({
+    merchantOid,
+    status,
+    totalAmount,
+    receivedHash,
+    merchantKey: PAYTR_MERCHANT_KEY,
+    merchantSalt: PAYTR_MERCHANT_SALT,
+  });
+  if (!hashValid) {
+    res.status(400).send('PAYTR notification failed: bad hash');
+    return;
+  }
+
+  const externalEventId = `paytr:${merchantOid}:${status}`;
+  const { data: existingEvt } = await adminClient
+    .from('billing_events')
+    .select('id')
+    .eq('external_event_id', externalEventId)
+    .maybeSingle();
+  if (existingEvt?.id) {
+    res.type('text/plain').send('OK');
+    return;
+  }
+
+  const { data: order } = await adminClient
+    .from('billing_checkout_orders')
+    .select('order_ref, user_id, tier, billing_interval, amount_minor, status')
+    .eq('provider', 'paytr')
+    .eq('order_ref', merchantOid)
+    .maybeSingle();
+  if (!order) {
+    res.status(404).send('ORDER_NOT_FOUND');
+    return;
+  }
+
+  const amountNum = Number(totalAmount);
+  const paidOk = status === 'success' && Number.isFinite(amountNum) && amountNum === Number(order.amount_minor);
+
+  if (paidOk && order.status !== 'paid') {
+    const interval = order.billing_interval === 'monthly' ? 'monthly' : 'yearly';
+    const tier: SubscriptionTier = order.tier === 'pro' ? 'pro' : 'plus';
+    await upsertMultiProviderSubscription(adminClient, {
+      userId: order.user_id as string,
+      tier,
+      status: 'active',
+      provider: 'paytr',
+      externalSubscriptionId: merchantOid,
+      billingInterval: interval,
+      currency: 'TRY',
+      autoRenew: true,
+      currentPeriodEnd: buildPeriodEndIso(interval),
+      cancelAtPeriodEnd: false,
+    });
+    await adminClient
+      .from('billing_checkout_orders')
+      .update({ status: 'paid', updated_at: new Date().toISOString() })
+      .eq('order_ref', merchantOid);
+  } else if (!paidOk && order.status === 'pending') {
+    await adminClient
+      .from('billing_checkout_orders')
+      .update({ status: 'failed', updated_at: new Date().toISOString() })
+      .eq('order_ref', merchantOid);
+  }
+
+  await adminClient.from('billing_events').insert({
+    user_id: order.user_id as string,
+    provider: 'paytr',
+    external_event_id: externalEventId,
+    event_type: paidOk ? 'paytr.payment.succeeded' : 'paytr.payment.failed',
+    tier: paidOk ? (order.tier as SubscriptionTier) : null,
+    amount_cents: paidOk ? Number(order.amount_minor) : 0,
+    currency: 'TRY',
+    payload: { merchantOid, status, totalAmount },
+  });
+
+  res.type('text/plain').send('OK');
 });
 
 app.post('/api/billing/start-trial', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
@@ -4910,7 +5891,198 @@ app.post('/api/billing/start-trial', requireAuth, async (req: AuthenticatedReque
     payload: { trialEndsAt: endsAt },
   });
 
+  // Non-blocking in-app notification for the trial start (ignores if migration 014 isn't applied yet)
+  await adminClient
+    .from('notifications')
+    .insert({
+      user_id: auth.userId,
+      category: 'billing',
+      title_tr: '7 günlük Plus denemen başladı',
+      title_en: 'Your 7-day Plus trial started',
+      body_tr: `Bitiş tarihi: ${endsAt.slice(0, 10)}. Süre dolmadan önce hatırlatacağız.`,
+      body_en: `Ends on ${endsAt.slice(0, 10)}. We will remind you before it ends.`,
+      action_tab: 'profile',
+      action_sub: 'subscription',
+      dedupe_key: `trial_started:${auth.userId}`,
+    })
+    .then(() => {}, () => {});
+
   res.json({ ok: true, tier: 'plus', status: 'trialing', trialEndsAt: endsAt });
+});
+
+// Notification Center & Parent-Controlled Preferences API
+app.get('/api/notifications', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  if (!supabaseAdmin || req.auth!.authMode !== 'supabase') {
+    res.json({
+      ok: true,
+      configured: false,
+      notifications: [],
+      preferences: DEFAULT_NOTIFICATION_PREFERENCES,
+    });
+    return;
+  }
+  const userId = req.auth!.userId;
+  try {
+    const [notifRes, prefRes] = await Promise.all([
+      supabaseAdmin
+        .from('notifications')
+        .select(
+          'id, category, title_tr, title_en, body_tr, body_en, action_tab, action_sub, action_lesson_id, dedupe_key, is_read, read_at, created_at'
+        )
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(60),
+      supabaseAdmin
+        .from('notification_preferences')
+        .select(
+          'in_app_enabled, browser_push_enabled, daily_reminder_enabled, daily_reminder_time, streak_reminders, review_reminders, achievement_alerts, parent_weekly_summary, billing_reminders, quiet_hours_enabled, quiet_hours_start, quiet_hours_end'
+        )
+        .eq('user_id', userId)
+        .maybeSingle(),
+    ]);
+
+    if (notifRes.error && (notifRes.error.code === '42P01' || notifRes.error.code === 'PGRST205')) {
+      res.json({
+        ok: true,
+        configured: false,
+        migrationPending: true,
+        notifications: [],
+        preferences: DEFAULT_NOTIFICATION_PREFERENCES,
+      });
+      return;
+    }
+
+    const notifications = (notifRes.data || []).map((row) => ({
+      id: String(row.id),
+      category: String(row.category),
+      titleTr: String(row.title_tr),
+      titleEn: String(row.title_en),
+      bodyTr: String(row.body_tr),
+      bodyEn: String(row.body_en),
+      actionTab: row.action_tab || undefined,
+      actionSub: row.action_sub || undefined,
+      actionLessonId: row.action_lesson_id || undefined,
+      dedupeKey: row.dedupe_key || undefined,
+      isRead: Boolean(row.is_read),
+      readAt: row.read_at || null,
+      createdAt: String(row.created_at),
+    }));
+
+    const p = prefRes.data;
+    const preferences = p
+      ? sanitizeNotificationPreferences({
+          inAppEnabled: Boolean(p.in_app_enabled),
+          browserPushEnabled: Boolean(p.browser_push_enabled),
+          dailyReminderEnabled: Boolean(p.daily_reminder_enabled),
+          dailyReminderTime: String(p.daily_reminder_time),
+          streakReminders: Boolean(p.streak_reminders),
+          reviewReminders: Boolean(p.review_reminders),
+          achievementAlerts: Boolean(p.achievement_alerts),
+          parentWeeklySummary: Boolean(p.parent_weekly_summary),
+          billingReminders: Boolean(p.billing_reminders),
+          quietHoursEnabled: Boolean(p.quiet_hours_enabled),
+          quietHoursStart: String(p.quiet_hours_start),
+          quietHoursEnd: String(p.quiet_hours_end),
+        })
+      : { ...DEFAULT_NOTIFICATION_PREFERENCES };
+
+    res.json({ ok: true, configured: true, notifications, preferences });
+  } catch {
+    res.json({
+      ok: true,
+      configured: false,
+      notifications: [],
+      preferences: DEFAULT_NOTIFICATION_PREFERENCES,
+    });
+  }
+});
+
+app.post('/api/notifications/read', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  if (!supabaseAdmin || req.auth!.authMode !== 'supabase') {
+    res.json({ ok: true, configured: false });
+    return;
+  }
+  const userId = req.auth!.userId;
+  const markAll = Boolean(req.body?.all);
+  const singleId = sanitizeText(req.body?.id, 80);
+  const nowIso = new Date().toISOString();
+
+  try {
+    if (markAll) {
+      await supabaseAdmin
+        .from('notifications')
+        .update({ is_read: true, read_at: nowIso })
+        .eq('user_id', userId)
+        .eq('is_read', false);
+    } else if (isUuid(singleId)) {
+      await supabaseAdmin
+        .from('notifications')
+        .update({ is_read: true, read_at: nowIso })
+        .eq('user_id', userId)
+        .eq('id', singleId);
+    }
+    res.json({ ok: true, configured: true });
+  } catch {
+    res.json({ ok: false, configured: false });
+  }
+});
+
+app.put('/api/notifications/preferences', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  if (!supabaseAdmin || req.auth!.authMode !== 'supabase') {
+    res.json({ ok: true, configured: false });
+    return;
+  }
+  const prefs = sanitizeNotificationPreferences(req.body);
+  try {
+    const { error } = await supabaseAdmin.from('notification_preferences').upsert(
+      {
+        user_id: req.auth!.userId,
+        in_app_enabled: prefs.inAppEnabled,
+        browser_push_enabled: prefs.browserPushEnabled,
+        daily_reminder_enabled: prefs.dailyReminderEnabled,
+        daily_reminder_time: prefs.dailyReminderTime,
+        streak_reminders: prefs.streakReminders,
+        review_reminders: prefs.reviewReminders,
+        achievement_alerts: prefs.achievementAlerts,
+        parent_weekly_summary: prefs.parentWeeklySummary,
+        billing_reminders: prefs.billingReminders,
+        quiet_hours_enabled: prefs.quietHoursEnabled,
+        quiet_hours_start: prefs.quietHoursStart,
+        quiet_hours_end: prefs.quietHoursEnd,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id' }
+    );
+    if (error) {
+      res.json({ ok: false, configured: false, migrationPending: true });
+      return;
+    }
+    res.json({ ok: true, configured: true, preferences: prefs });
+  } catch {
+    res.json({ ok: false, configured: false });
+  }
+});
+
+app.delete('/api/notifications/:id', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  if (!supabaseAdmin || req.auth!.authMode !== 'supabase') {
+    res.json({ ok: true, configured: false });
+    return;
+  }
+  const id = sanitizeText(req.params.id, 80);
+  if (!isUuid(id)) {
+    res.json({ ok: true, configured: true });
+    return;
+  }
+  try {
+    await supabaseAdmin
+      .from('notifications')
+      .delete()
+      .eq('user_id', req.auth!.userId)
+      .eq('id', id);
+    res.json({ ok: true, configured: true });
+  } catch {
+    res.json({ ok: false, configured: false });
+  }
 });
 
 app.post('/api/billing/checkout-session', requireAuth, async (req: AuthenticatedRequest, res: Response) => {

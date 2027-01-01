@@ -306,6 +306,64 @@ export function createCheckoutSession(
   });
 }
 
+export async function getBillingProviders(): Promise<import('./billingProviders').BillingProvidersStatus> {
+  const res = await fetch(apiUrl('/api/billing/providers'));
+  const data = (await res.json().catch(() => ({}))) as import('./billingProviders').BillingProvidersStatus & {
+    error?: string;
+    errorTr?: string;
+    errorCode?: string;
+  };
+  if (!res.ok) {
+    throw new ApiClientError(
+      res.status,
+      data.errorCode || 'PROVIDERS_FETCH_FAILED',
+      data.error || 'Could not load billing providers.',
+      data.errorTr || 'Ödeme sağlayıcı bilgisi alınamadı.'
+    );
+  }
+  return data;
+}
+
+export function verifyGooglePlayPurchase(payload: {
+  productId: string;
+  purchaseToken: string;
+  packageName?: string;
+}): Promise<{
+  ok: boolean;
+  tier: 'plus' | 'pro';
+  status: 'active' | 'trialing' | 'past_due' | 'cancelled';
+  billingInterval: 'monthly' | 'yearly';
+  expiryTime: string | null;
+  autoRenew: boolean;
+}> {
+  return authenticatedRequest('/api/billing/google-play/verify', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
+export function createTurkishCheckout(payload: {
+  provider: 'iyzico' | 'paytr';
+  plan: 'plus' | 'pro';
+  interval: 'monthly' | 'yearly';
+}): Promise<{
+  ok: boolean;
+  provider: 'iyzico' | 'paytr';
+  orderRef: string;
+  plan: 'plus' | 'pro';
+  interval: 'monthly' | 'yearly';
+  currency: 'TRY';
+  amountTry: number;
+  checkoutUrl?: string;
+  iframeToken?: string;
+  sandbox?: boolean;
+}> {
+  return authenticatedRequest('/api/billing/tr/checkout', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
 export function fetchLiveLeague(): Promise<{
   ok: boolean;
   leagueHiddenByParentalControl: boolean;
@@ -444,4 +502,43 @@ export async function fetchCloudFamilyProfiles(): Promise<{
     method: 'GET',
   });
 }
+
+export async function fetchCloudNotifications(): Promise<{
+  ok: boolean;
+  configured: boolean;
+  notifications: import('./notifications').AppNotification[];
+  preferences: import('./notifications').NotificationPreferences | null;
+  migrationPending?: boolean;
+}> {
+  return authenticatedRequest('/api/notifications', { method: 'GET' });
+}
+
+export async function markCloudNotificationsRead(
+  payload: { id?: string; all?: boolean }
+): Promise<{ ok: boolean; configured: boolean }> {
+  return authenticatedRequest('/api/notifications/read', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
+export async function saveCloudNotificationPreferences(
+  preferences: import('./notifications').NotificationPreferences
+): Promise<{ ok: boolean; configured: boolean; preferences?: import('./notifications').NotificationPreferences; migrationPending?: boolean }> {
+  return authenticatedRequest('/api/notifications/preferences', {
+    method: 'PUT',
+    body: preferences,
+  });
+}
+
+export async function deleteCloudNotification(id: string): Promise<{ ok: boolean; configured: boolean }> {
+  const token = await ensureBearerToken();
+  const res = await fetch(apiUrl(`/api/notifications/${encodeURIComponent(id)}`), {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; configured?: boolean };
+  return { ok: Boolean(res.ok && data.ok), configured: Boolean(data.configured) };
+}
+
 

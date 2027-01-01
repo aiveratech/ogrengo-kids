@@ -26,6 +26,7 @@ import {
   KeyRound,
   Shirt,
   Users,
+  Bell,
 } from 'lucide-react';
 import type { AgeGroup, BillingStatusInfo, ClassroomSummary, FamilyProfileMeta, LearnerState, LeagueStandingRow, OgoShopState, ProfileSubView, TeacherId, UILanguage } from '../types';
 import { LANGUAGE_ROADMAP, TEACHERS } from '../data/assets';
@@ -51,6 +52,11 @@ import { OgoShopPanel } from './OgoShopPanel';
 import { FamilyProfileManager } from './FamilyProfileManager';
 import { ParentWeeklySummaryCard } from './ParentWeeklySummaryCard';
 import { SubscriptionPanel } from './SubscriptionPanel';
+import { NotificationSettingsPanel } from './NotificationSettingsPanel';
+import {
+  DEFAULT_NOTIFICATION_PREFERENCES,
+  type NotificationPreferences,
+} from '../lib/notifications';
 
 interface ProfileHubProps {
   state: LearnerState;
@@ -73,6 +79,12 @@ interface ProfileHubProps {
   signingOut?: boolean;
   syncStatusText?: string;
   authEmail?: string | null;
+  notificationPreferences?: NotificationPreferences;
+  unreadNotificationsCount?: number;
+  onUpdateNotificationPreferences?: (patch: Partial<NotificationPreferences>) => void;
+  onOpenNotificationsCenter?: () => void;
+  onSendSampleNotification?: () => void;
+  onSyncNotificationsCloud?: () => Promise<string>;
 }
 
 export function ProfileHub({
@@ -96,6 +108,12 @@ export function ProfileHub({
   signingOut = false,
   syncStatusText,
   authEmail,
+  notificationPreferences = DEFAULT_NOTIFICATION_PREFERENCES,
+  unreadNotificationsCount = 0,
+  onUpdateNotificationPreferences,
+  onOpenNotificationsCenter,
+  onSendSampleNotification,
+  onSyncNotificationsCloud,
 }: ProfileHubProps) {
   const isTr = state.profile.uiLang === 'tr';
   const [confirmReset, setConfirmReset] = useState(false);
@@ -216,6 +234,7 @@ export function ProfileHub({
     { id: 'achievements', labelTr: 'Rozetler', labelEn: 'Badges', icon: Award },
     { id: 'courses', labelTr: 'Diller', labelEn: 'Courses', icon: Globe },
     { id: 'subscription', labelTr: 'Üyelik', labelEn: 'Plans', icon: CreditCard },
+    { id: 'notifications', labelTr: 'Bildirimler', labelEn: 'Alerts', icon: Bell },
     { id: 'parental', labelTr: 'Ebeveyn', labelEn: 'Parental', icon: ShieldCheck },
     { id: 'settings', labelTr: 'Ayarlar', labelEn: 'Settings', icon: Settings },
     ...(canManageContent ? [{ id: 'admin' as ProfileSubView, labelTr: 'Yönetim', labelEn: 'CMS Arch', icon: Database }] : []),
@@ -892,6 +911,20 @@ export function ProfileHub({
           authEmail={authEmail ?? null}
           onBillingUpdated={setBilling}
           onSyncCloud={onSyncCloud}
+        />
+      )}
+
+      {/* NOTIFICATIONS & REMINDERS */}
+      {activeSub === 'notifications' && (
+        <NotificationSettingsPanel
+          lang={state.profile.uiLang}
+          preferences={notificationPreferences}
+          unreadCount={unreadNotificationsCount}
+          authEmail={authEmail}
+          onUpdate={(patch) => onUpdateNotificationPreferences?.(patch)}
+          onOpenCenter={() => onOpenNotificationsCenter?.()}
+          onSendSampleNotification={() => onSendSampleNotification?.()}
+          onSyncCloud={onSyncNotificationsCloud}
         />
       )}
 
